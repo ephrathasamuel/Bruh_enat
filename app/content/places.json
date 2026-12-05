@@ -1,0 +1,130 @@
+{
+  "regions": [
+    {
+      "slug": "addis-ababa",
+      "en": "Addis Ababa",
+      "am": "አዲስ አበባ",
+      "kind": "city",
+      "level2Label": "Zone or sub city",
+      "capital": "Addis Ababa",
+      "level2": []
+    },
+    {
+      "slug": "afar",
+      "en": "Afar",
+      "am": "አፋር",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Afar",
+      "level2": []
+    },
+    {
+      "slug": "amhara",
+      "en": "Amhara",
+      "am": "አማራ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Amhara",
+      "level2": []
+    },
+    {
+      "slug": "benishangul-gumuz",
+      "en": "Benishangul Gumuz",
+      "am": "ቤንሻንጉል ጉሙዝ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Benishangul Gumuz",
+      "level2": []
+    },
+    {
+      "slug": "central-ethiopia",
+      "en": "Central Ethiopia",
+      "am": "ማዕከላዊ ኢትዮጵያ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Central Ethiopia",
+      "level2": []
+    },
+    {
+      "slug": "dire-dawa",
+      "en": "Dire Dawa",
+      "am": "ድሬ ዳዋ",
+      "kind": "city",
+      "level2Label": "Zone or sub city",
+      "capital": "Dire Dawa",
+      "level2": []
+    },
+    {
+      "slug": "gambella",
+      "en": "Gambella",
+      "am": "ጋምቤላ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Gambella",
+      "level2": []
+    },
+    {
+      "slug": "harari",
+      "en": "Harari",
+      "am": "ሀረሪ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Harari",
+      "level2": []
+    },
+    {
+      "slug": "oromia",
+      "en": "Oromia",
+      "am": "ኦሮሚያ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Oromia",
+      "level2": []
+    },
+    {
+      "slug": "sidama",
+      "en": "Sidama",
+      "am": "ሲዳማ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Sidama",
+      "level2": []
+    },
+    {
+      "slug": "somali",
+      "en": "Somali",
+      "am": "ሶማሌ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Somali",
+      "level2": []
+    },
+    {
+      "slug": "south-ethiopia",
+      "en": "South Ethiopia",
+      "am": "ደቡብ ኢትዮጵያ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "South Ethiopia",
+      "level2": []
+    },
+    {
+      "slug": "south-west-ethiopia",
+      "en": "South West Ethiopia",
+      "am": "ደቡብ ምዕራብ ኢትዮጵያ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "South West Ethiopia",
+      "level2": []
+    },
+    {
+      "slug": "tigray",
+      "en": "Tigray",
+      "am": "ትግራይ",
+      "kind": "region",
+      "level2Label": "Zone or sub city",
+      "capital": "Tigray",
+      "level2": []
+    }
+  ]
+}

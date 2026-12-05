@@ -489,5 +489,13 @@
   "online.s6": "ትሕቲ 18 ዓመት ዲኺ? ንእትኣምንዮ ዓቢ ሰብ ንገሪ ወይ ናብ 7711 ደውሊ።",
   "online.law": "ብሕታዊ ስእልታት ካልእ ሰብ ምክፋል ወይ ኣብ ኦንላይን ምፍርራሕ ኣብ ኢትዮጵያ ገበን ክኸውን ይኽእል። EWLA ንደቂ ኣንስትዮ ነጻ ሕጋዊ ምኽሪ ይህብ።",
   "online.send": "ናብ ኣገልግሎት ብሕታዊ መልእኽቲ ስደዲ",
-  "online.note": "ኣብ መዘኻኸሪየይ ጽሓፍዮ"
+  "online.note": "ኣብ መዘኻኸሪየይ ጽሓፍዮ",
+  "dir.useLocation": "ቦታይ ተጠቐም",
+  "dir.locationUsed": "ቀረባ ቦታ ተመሪጹ። ቦታኻ ኣይተመዝገበን ኣይተሰደደን።",
+  "dir.loading": "ናይ ከባቢ ቦታታት ይጽዕነ...",
+  "dir.officialNameHidden": "ስም ኣቕሓት ስለ ውሕድነትኻ ተሰዊሩ",
+  "dir.need.health": "ኣገልግሎት ጥዕና",
+  "dir.need.psychosocial": "ክትዛረብዎ ሰብ",
+  "dir.need.legal": "ሕጊ ሓገዝ",
+  "dir.need.safety": "ውሑስ ቦታ"
 }
