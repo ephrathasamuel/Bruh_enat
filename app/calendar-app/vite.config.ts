@@ -56,6 +56,7 @@ export default defineConfig({
   server: { fs: { allow: ['..'] } }, // the app reads ../shared and ../content
   test: {
     environment: 'node',
+    testTimeout: 30_000, // staff passwords use 600k PBKDF2 rounds; slow under parallel load
     dir: '..', // tests in calendar-app and in shared/
     include: ['calendar-app/src/**/*.test.ts', 'calendar-app/src/**/*.test.tsx', 'calendar-app/api/**/*.test.ts', 'shared/**/*.test.ts'],
     exclude: ['**/node_modules/**'],
