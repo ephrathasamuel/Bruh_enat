@@ -62,6 +62,25 @@ describe('Telegram alert routes', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('allows one send per active link during the cooldown even with concurrent different IDs', async () => {
+    let time = 1_700_000_000_000;
+    const now = () => time;
+    const storage = memoryKv(now);
+    const code = await makeLinkCode(101, secret, time);
+    const send = vi.fn<TelegramSend>().mockResolvedValue('sent');
+    const handle = createAlertHandler({ storage, send, linkSecret: secret, now });
+    const body = { codes: [code], phrase: 'Fictional cooldown message' };
+    const responses = await Promise.all([id, id2].map(async (attempt) =>
+      (await handle(request({ ...body, id: attempt }))).json()));
+    expect(responses).toContainEqual({ sent: 1, failed: 0, unknown: 0 });
+    expect(responses).toContainEqual({ sent: 0, failed: 1, unknown: 0 });
+    expect(send).toHaveBeenCalledTimes(1);
+    time += 120_000;
+    const later = await handle(request({ ...body, id: 'fictional-alert-5555555555' }));
+    expect(await later.json()).toEqual({ sent: 1, failed: 0, unknown: 0 });
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+
   it('reports unknown delivery honestly and skips repeated chats and requests', async () => {
     const send = vi.fn<TelegramSend>().mockResolvedValue('unknown');
     const [first, second] = await Promise.all([makeLinkCode(101, secret), makeLinkCode(101, secret)]);

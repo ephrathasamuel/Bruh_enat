@@ -5,8 +5,10 @@ import { readTelegramRequest, telegramReply, telegramSender, type TelegramResult
 
 const keyspace = 'bruh:{alert-v1}:';
 const revokedKey = (id: string) => keyspace + 'revoked:' + id;
+const cooldownKey = (id: string) => keyspace + 'cooldown:' + id;
 const receiptKey = (id: string) => keyspace + 'receipt:' + createHash('sha256').update(id).digest('hex');
 const pending = 'pending';
+const cooldownMs = 120_000;
 type Result = { sent: number; failed: number; unknown: number };
 
 function codesFrom(body: Record<string, unknown>): string[] | null {
@@ -28,6 +30,19 @@ function repeated(value: string) {
 }
 
 interface AlertDependencies { storage: Kv; linkSecret: string; send: TelegramSend; now?: () => number }
+
+async function claimDestination(storage: Kv, group: TelegramLink[], at: number): Promise<boolean> {
+  const live = group.filter((link) => link.expiresAt > at);
+  if (!live.length) return false;
+  const states = await storage.read(live.flatMap(({ id }) => [revokedKey(id), cooldownKey(id)]));
+  const eligible = live.filter((_, index) => states[index * 2] === null);
+  if (!eligible.length || live.some((_, index) => states[index * 2] === null && states[index * 2 + 1] !== null)) return false;
+
+  return storage.compareAndWrite(
+    eligible.flatMap(({ id }) => [{ key: revokedKey(id), value: null }, { key: cooldownKey(id), value: null }]),
+    eligible.map(({ id, expiresAt }) => ({ key: cooldownKey(id), value: '1', expiresAt: Math.min(expiresAt, at + cooldownMs) })),
+  );
+}
 
 export function createAlertHandler({ storage, linkSecret, send, now = Date.now }: AlertDependencies) {
   return async (request: Request): Promise<Response> => {
@@ -83,8 +98,7 @@ export function createAlertHandler({ storage, linkSecret, send, now = Date.now }
       }
       const results = await Promise.all([...destinations].map(async ([chatId, group]): Promise<TelegramResult> => {
         try {
-          const revoked = await storage.read(group.map(({ id }) => revokedKey(id)));
-          if (!group.some((link, index) => revoked[index] === null && link.expiresAt > now())) return 'failed';
+          if (!await claimDestination(storage, group, now())) return 'failed';
           return await send(chatId, message);
         } catch {
           return 'unknown';
