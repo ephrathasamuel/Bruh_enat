@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { onAssistLang, savedAssistLang } from '../shell/assist';
 import { makeCode } from '../../../shared/report';
 import { verifiedPhones, type ChatService } from '../../../shared/chat/retrieve';
 import { contactStep, fillScreen, lookupNode, SCREEN_MS, SHORT_CODE, verifiedReferralText, type UssdLang, type UssdMenus, type UssdNode } from './session';
@@ -31,7 +32,76 @@ const strings = {
   invalidOption: 'Choose one of the options on the screen.',
 };
 
-function t(key: keyof typeof strings) { return strings[key]; }
+// Page words in every menu language (owner 5 Dec): the page and the phone menu change together.
+const pageWords: Record<UssdLang, Record<keyof typeof strings, string>> = {
+  en: strings,
+  am: {
+    title: 'የUSSD ሙከራ',
+    licence: 'ሙከራ ብቻ። እውነተኛ አገልግሎት ከኢትዮ ቴሌኮም ፈቃድ ያለው አጭር ቁጥር ያስፈልገዋል። ጥሪም መልእክትም አይላክም።',
+    synthetic: 'ልብ ወለድ መረጃ ብቻ ይጠቀሙ።',
+    language: 'የምናሌ ቋንቋ',
+    missing: 'የተተረጎመው ምናሌ በዚህ ስሪት ውስጥ የለም።',
+    referralsUnavailable: 'በዚህ ማሳያ ምናሌ ውስጥ የተረጋገጠ ስልክ ቁጥር የለም።',
+    prompt: 'የማሳያ ምናሌውን ለመክፈት *123# ይደውሉ።',
+    entry: 'የመደወያ ኮድ፣ የምናሌ ምርጫ ወይም የማሳያ ቁጥር',
+    submit: 'ላክ',
+    end: 'ክፍለ ጊዜውን ጨርስ',
+    again: 'እንደገና ጀምር',
+    expired: 'ክፍለ ጊዜው አልቋል። ለመቀጠል እንደገና ይደውሉ።',
+    invalidCode: 'የማሳያ ኮዱን *123# ያስገቡ።',
+    invalidOption: 'በማያ ገጹ ላይ ካሉት ምርጫዎች አንዱን ይምረጡ።',
+  },
+  om: {
+    title: 'Fakkeenya USSD',
+    licence: 'Fakkeenya qofa. Tajaajilli dhugaa koodii gabaabaa hayyama Itiyoo Telekoom qabu barbaada. Bilbilli ykn ergaan hin ergamu.',
+    synthetic: 'Odeeffannoo fakkeessaa qofa fayyadami.',
+    language: 'Afaan baafataa',
+    missing: 'Baafanni hiikame kun gulaallii kana keessa hin jiru.',
+    referralsUnavailable: 'Baafata fakkeenyaa kana keessa lakkoofsi bilbilaa mirkanaa’e hin jiru.',
+    prompt: 'Baafata fakkeenyaa banuuf *123# bilbili.',
+    entry: 'Koodii bilbilaa, filannoo baafataa ykn lakkoofsa fakkeenyaa',
+    submit: 'Ergi',
+    end: 'Yeroo xumuri',
+    again: 'Irra deebi’ii jalqabi',
+    expired: 'Yeroon kun xumurameera. Itti fufuuf irra deebi’ii bilbili.',
+    invalidCode: 'Koodii fakkeenyaa *123# galchi.',
+    invalidOption: 'Filannoowwan fuula irra jiran keessaa tokko filadhu.',
+  },
+  ti: {
+    title: 'ፈተነ USSD',
+    licence: 'ፈተነ ጥራይ። ሓቀኛ ኣገልግሎት ካብ ኢትዮ ቴሌኮም ፍቓድ ዘለዎ ሓጺር ቁጽሪ የድልዮ። ጻውዒት ወይ መልእኽቲ ኣይለኣኽን።',
+    synthetic: 'ልብ ወለድ ሓበሬታ ጥራይ ተጠቐሙ።',
+    language: 'ቋንቋ ዝርዝር',
+    missing: 'እቲ ዝተተርጎመ ዝርዝር ኣብዚ ስሪት የለን።',
+    referralsUnavailable: 'ኣብዚ ናይ መርኣያ ዝርዝር ዝተረጋገጸ ቁጽሪ ተሌፎን የለን።',
+    prompt: 'ናይ መርኣያ ዝርዝር ንምኽፋት *123# ደውሉ።',
+    entry: 'ኮድ መደወሊ፣ ምርጫ ዝርዝር ወይ ናይ መርኣያ ቁጽሪ',
+    submit: 'ስደድ',
+    end: 'ግዜ ኣብቅዕ',
+    again: 'እንደገና ጀምር',
+    expired: 'እዚ ግዜ ተወዲኡ። ንምቕጻል እንደገና ደውሉ።',
+    invalidCode: 'ናይ መርኣያ ኮድ *123# ኣእትዉ።',
+    invalidOption: 'ካብቶም ኣብ ስክሪን ዘለዉ ምርጫታት ሓደ ምረጹ።',
+  },
+  so: {
+    title: 'Tijaabada USSD',
+    licence: 'Tijaabo keliya. Adeeg dhab ah wuxuu u baahan yahay koodh gaaban oo shati ka haysta Ethio Telecom. Wax wicitaan ah ama fariin ah lama dirayo.',
+    synthetic: 'Isticmaal macluumaad khayaali ah oo keliya.',
+    language: 'Luqadda liiska',
+    missing: 'Liiska la turjumay kuma jiro noocan.',
+    referralsUnavailable: 'Liiskan tusaalaha ah kuma jiraan lambarro taleefan oo la hubiyay.',
+    prompt: 'Wac *123# si aad u furto liiska tusaalaha.',
+    entry: 'Koodka wacitaanka, doorashada liiska ama lambarka tusaalaha',
+    submit: 'Dir',
+    end: 'Dhammee fadhiga',
+    again: 'Dib u bilow',
+    expired: 'Fadhigan wuu dhacay. Mar kale wac si aad u sii wadato.',
+    invalidCode: 'Geli koodka tusaalaha *123#.',
+    invalidOption: 'Dooro mid ka mid ah doorashooyinka shaashadda.',
+  },
+};
+
+function t(lang: UssdLang, key: keyof typeof strings) { return pageWords[lang][key]; }
 
 const languageNames: { code: UssdLang; name: string }[] = [
   { code: 'am', name: 'አማርኛ' }, { code: 'om', name: 'Afaan Oromoo' },
@@ -63,7 +133,7 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
       setPhone((active) => active?.deadline === deadline ? null : active);
       setFinished(false);
       setInput('');
-      setNotice(t('expired'));
+      setNotice(t(lang, 'expired'));
     }
     const timer = window.setTimeout(expire, Math.max(0, deadline - Date.now()));
     document.addEventListener('visibilitychange', expire);
@@ -88,11 +158,11 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
     if (phone && Date.now() >= phone.deadline) {
       setPhone(null);
       setInput('');
-      setNotice(t('expired'));
+      setNotice(t(lang, 'expired'));
       return;
     }
     if (!phone && typed !== SHORT_CODE) {
-      setNotice(t('invalidCode'));
+      setNotice(t(lang, 'invalidCode'));
       return;
     }
     if (!phone) {
@@ -103,7 +173,7 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
     }
     const next = contactStep(menu, phone.node, typed, contact);
     if (!next) {
-      setNotice(t('invalidOption'));
+      setNotice(t(lang, 'invalidOption'));
       return;
     }
     setContact(next.contact);
@@ -113,17 +183,17 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
     setNotice('');
   }
 
-  if (!menu?.root) return <p role="status">{t('missing')}</p>;
+  if (!menu?.root) return <p role="status">{t(lang, 'missing')}</p>;
 
   const screenText = phone?.node.id === 'talk' ? verifiedReferralText(phone.node.text, allowedNumbers) : phone?.node.text;
   return <div className="ussd-phone">
-    <p className="ussd-screen" role="status" lang={screenText ? lang : 'en'}>
-      {phone ? (screenText ? fillScreen(screenText, phone.reference, contact) : t('referralsUnavailable')) : t('prompt')}
+    <p className="ussd-screen" role="status" lang={lang}>
+      {phone ? (screenText ? fillScreen(screenText, phone.reference, contact) : t(lang, 'referralsUnavailable')) : t(lang, 'prompt')}
     </p>
     {notice && <p className="ussd-notice" role="status">{notice}</p>}
-    {finished ? <button type="button" onClick={restart}>{t('again')}</button> :
+    {finished ? <button type="button" onClick={restart}>{t(lang, 'again')}</button> :
       <form onSubmit={submit}>
-        <label htmlFor="ussd-entry">{t('entry')}</label>
+        <label htmlFor="ussd-entry">{t(lang, 'entry')}</label>
         <input id="ussd-entry" ref={inputRef} value={input} maxLength={13} inputMode={phone ? 'numeric' : 'tel'}
           autoComplete="off" autoCorrect="off" spellCheck={false}
           onChange={(event) => setInput(event.target.value.replace(/[^0-9*#]/g, ''))} />
@@ -131,23 +201,21 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
           {keys.map((key) => <button type="button" key={key} onClick={() => setInput((value) => (value + key).slice(0, 13))}>{key}</button>)}
         </div>
         <div className="ussd-actions">
-          <button type="submit" disabled={!input}>{t('submit')}</button>
-          <button type="button" onClick={restart}>{t('end')}</button>
+          <button type="submit" disabled={!input}>{t(lang, 'submit')}</button>
+          <button type="button" onClick={restart}>{t(lang, 'end')}</button>
         </div>
       </form>}
   </div>;
 }
 
 export function UssdDemo() {
-  const [lang, setLang] = useState<UssdLang>('en');
-  return <main className="ussd-demo">
-    <div className="staff-top"><h1>{t('title')}</h1><PageTools words={STAFF_TOOL_WORDS.en} /></div>
-    <p>{t('licence')}</p>
-    <p>{t('synthetic')}</p>
-    <label htmlFor="ussd-language">{t('language')}</label>
-    <select id="ussd-language" value={lang} onChange={(event) => setLang(event.target.value as UssdLang)}>
-      {languageNames.map(({ code, name }) => <option key={code} lang={code} value={code}>{name}</option>)}
-    </select>
+  const [lang, setLang] = useState<UssdLang>(() => savedAssistLang() ?? 'en');
+  useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
+  const langs = languageNames.map(({ code, name }) => [code, name] as const);
+  return <main className="ussd-demo" lang={lang}>
+    <div className="staff-top"><h1>{t(lang, 'title')}</h1><PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={langs} onLang={(l) => setLang(l)} /></div>
+    <p>{t(lang, 'licence')}</p>
+    <p>{t(lang, 'synthetic')}</p>
     <UssdPhone key={lang} lang={lang} />
   </main>;
 }
