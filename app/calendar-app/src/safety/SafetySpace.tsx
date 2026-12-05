@@ -19,7 +19,8 @@ import { LearnPage } from './learn/LearnPage';
 import { SafetyPlanScreen, SendToPerson } from './SafetyPlan';
 import { AskAi, Assistant } from './Assistant';
 import type { SentReport } from '../../../shared/types';
-import { t } from '../i18n/t';
+import { LANGS, t } from '../i18n/t';
+import type { Lang } from '../../../shared/types';
 import { QuietPin } from './QuietPin';
 import { Icon } from '../ui/Icon';
 
@@ -44,9 +45,10 @@ function Card({ id }: { id: string }) {
 interface Props {
   session: SafetySession; voice: VoiceStore; evidence: BlockStore;
   onLock(): void; onQuickExit(): void; onWiped(): void; expectLeave(): void;
+  lang: Lang; onLangChange(l: Lang): void;
 }
 
-export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onWiped, expectLeave }: Props) {
+export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onWiped, expectLeave, lang, onLangChange }: Props) {
   const [data, setData] = useState<SafetyData | null>(null);
   const [view, setView] = useState<View>('home');
   const [sure, setSure] = useState(false);
@@ -63,7 +65,14 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
   if (!data) return <p role="status">…</p>;
 
   const go = (v: View) => { setSure(false); setSent(null); setView(v); };
-  const exit = <button type="button" className="exit" onClick={onQuickExit}>{t('safety.quickExit')}</button>;
+  const exit = (
+    <div className="bar-end">
+      <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as Lang)}>
+        {LANGS.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
+      </select>
+      <button type="button" className="exit" onClick={onQuickExit}>{t('safety.quickExit')}</button>
+    </div>
+  );
 
   if (!data.welcomed) {
     return (

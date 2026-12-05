@@ -131,7 +131,7 @@ export function App() {
       screen = <DiaryScreen session={view.session} onExit={lock} />;
       break;
     case 'safety':
-      screen = <SafetySpace session={view.session} voice={voice} evidence={evidence} onLock={lock} onQuickExit={quickExit} onWiped={lock}
+      screen = <SafetySpace session={view.session} voice={voice} evidence={evidence} onLock={lock} onQuickExit={quickExit} onWiped={lock} lang={lang} onLangChange={changeLang}
         expectLeave={() => guards.current?.expectLeave()} />;
       break;
   }
