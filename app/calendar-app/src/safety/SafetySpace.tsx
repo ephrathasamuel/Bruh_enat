@@ -19,6 +19,7 @@ import { SafetyPlanScreen, SendToPerson } from './SafetyPlan';
 import { AskAi, Assistant } from './Assistant';
 import type { SentReport } from '../../../shared/types';
 import { t } from '../i18n/t';
+import { Icon } from '../ui/Icon';
 
 const SERVICES = servicesJson as ServiceEntry[];
 const GUIDE = guideJson as GuidePack;
@@ -73,6 +74,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
   }
 
   const tiles: [View, string][] = [['plan', 'plan.title'], ['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['ask', 'chat.title'], ['wipe', 'wipe.title']];
+  const ICON: Record<string, string> = { plan: 'list', guide: 'question', services: 'phone', near: 'pin', online: 'lock', money: 'coin', evidence: 'camera', voice: 'mic', report: 'send', mine: 'note', log: 'clock', learn: 'bulb', ask: 'chat', wipe: 'trash' };
   const saveData = async (d: SafetyData) => { await session.write(d); setData(d); };
   return (
     <section className="screen" aria-labelledby="sp-h">
@@ -92,7 +94,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
             <SendToPerson plan={data.plan} expectLeave={expectLeave} />
             <Assistant go={(v) => go(v)} label={(v) => t(TITLE[v])} />
             <nav aria-label={t('nav.find')}><ul className="tiles">
-              {tiles.map(([v, k]) => <li key={v}><button type="button" onClick={() => go(v)}>{t(k)}</button></li>)}
+              {tiles.map(([v, k]) => <li key={v}><button type="button" className={v === 'wipe' ? 'tile-wipe' : undefined} onClick={() => go(v)}><span className="tile-ic"><Icon name={ICON[v]} /></span>{t(k)}</button></li>)}
             </ul></nav>
             <button type="button" onClick={onLock}>{t('shell.lock')}</button>
           </>
