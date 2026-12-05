@@ -50,3 +50,4 @@ Stretch (12 to 15) only when your lane's core is merged; stop at 15:00. Cut orde
 ## Decisions (owner)
 * Host: Vercel + Upstash Redis. Licence: AGPL v3. Submission: live link + PPT, no video.
 * Review verdicts: agent-board/REVIEW-VERDICTS.md (Quiet PIN wipe stays; grace is one leave, not a time window).
+* Accessibility bar: the owner's Digital Bridge bar (db-assist.js, MIT) is plugged into the calendar page through app/calendar-app/src/shell/assist.ts. Pinned copy in public/ (no outside request), voice on the device only, no language pack server, voice typing hidden (browser speech can go to a cloud service). Its saved settings are display choices only, like the theme. Lock and quick exit call quietAssist(); delete everything calls forgetAssist(). Do not edit public/db-assist.js; update it only by copying a new build.
