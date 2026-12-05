@@ -80,23 +80,36 @@ function createRegistryStore(now = Date.now, seed = {}) {
 		list.push(v);
 		volunteers.set(v.orgId, list);
 	}
-	const adminSessions = /* @__PURE__ */ new Map();
-	const orgSessions = /* @__PURE__ */ new Map();
-	function sweep() {
-		const t = now();
-		for (const [k, until] of adminSessions) if (until < t) adminSessions.delete(k);
-		for (const [k, s] of orgSessions) if (s.until < t) orgSessions.delete(k);
+	const secret = typeof process !== "undefined" && process.env?.REGISTRY_SECRET || "registry-demo-only";
+	const keyP = globalThis.crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {
+		name: "HMAC",
+		hash: "SHA-256"
+	}, false, ["sign"]);
+	async function sign(text) {
+		const mac = new Uint8Array(await globalThis.crypto.subtle.sign("HMAC", await keyP, new TextEncoder().encode(text)));
+		return Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("");
 	}
-	function checkAdmin(token) {
-		if (typeof token !== "string") return false;
-		const until = adminSessions.get(token);
-		return until !== void 0 && until >= now();
+	async function makeToken(who) {
+		const body = `${who}.${now() + SESSION_TTL_MS}.${randHex(4)}`;
+		return `${body}.${await sign(body)}`;
 	}
-	function checkOrg(token) {
-		if (typeof token !== "string") return null;
-		const s = orgSessions.get(token);
-		if (!s || s.until < now()) return null;
-		const p = places.get(s.orgId);
+	async function readToken(token) {
+		if (typeof token !== "string" || token.length > 300) return null;
+		const cut = token.lastIndexOf(".");
+		if (cut < 0) return null;
+		const body = token.slice(0, cut);
+		if (await sign(body) !== token.slice(cut + 1)) return null;
+		const parts = body.split(".");
+		if (parts.length !== 3 || Number(parts[1]) < now()) return null;
+		return parts[0];
+	}
+	async function checkAdmin(token) {
+		return await readToken(token) === "admin";
+	}
+	async function checkOrg(token) {
+		const who = await readToken(token);
+		if (!who || !who.startsWith("org:")) return null;
+		const p = places.get(who.slice(4));
 		if (!p || p.status !== "approved" || isRequalifyExpired(p.requalifyBy, now())) return null;
 		return p;
 	}
@@ -263,7 +276,6 @@ function createRegistryStore(now = Date.now, seed = {}) {
 		};
 	}
 	async function handle(method, path, body = {}, query = {}) {
-		sweep();
 		if (method === "GET" && path === "/api/registry/places") return {
 			status: 200,
 			body: { places: listPublicPlaces(query) }
@@ -280,21 +292,17 @@ function createRegistryStore(now = Date.now, seed = {}) {
 			};
 		}
 		if (method === "POST" && path === "/api/registry/admin/login") {
-			if (body.user === ADMIN_USER && body.pass === ADMIN_PASS) {
-				const token = randHex(16);
-				adminSessions.set(token, now() + SESSION_TTL_MS);
-				return {
-					status: 200,
-					body: { token }
-				};
-			}
+			if (body.user === ADMIN_USER && body.pass === ADMIN_PASS) return {
+				status: 200,
+				body: { token: await makeToken("admin") }
+			};
 			return {
 				status: 401,
 				body: { error: "Wrong admin username or password." }
 			};
 		}
 		if (method === "POST" && path === "/api/registry/admin/list") {
-			if (!checkAdmin(body.token)) return {
+			if (!await checkAdmin(body.token)) return {
 				status: 401,
 				body: { error: "Sign in as admin first." }
 			};
@@ -304,7 +312,7 @@ function createRegistryStore(now = Date.now, seed = {}) {
 			};
 		}
 		if (method === "POST" && path === "/api/registry/admin/review") {
-			if (!checkAdmin(body.token)) return {
+			if (!await checkAdmin(body.token)) return {
 				status: 401,
 				body: { error: "Sign in as admin first." }
 			};
@@ -329,21 +337,16 @@ function createRegistryStore(now = Date.now, seed = {}) {
 				status: 401,
 				body: { error: "Code not active. Only approved, in-date organisations can sign in." }
 			};
-			const token = randHex(16);
-			orgSessions.set(token, {
-				orgId: org.id,
-				until: t + SESSION_TTL_MS
-			});
 			return {
 				status: 200,
 				body: {
-					token,
+					token: await makeToken("org:" + org.id),
 					place: org
 				}
 			};
 		}
 		if (method === "POST" && path === "/api/registry/org/volunteers") {
-			const org = checkOrg(body.token);
+			const org = await checkOrg(body.token);
 			if (!org) return {
 				status: 401,
 				body: { error: "Organisation session not active." }
@@ -354,7 +357,7 @@ function createRegistryStore(now = Date.now, seed = {}) {
 			};
 		}
 		if (method === "POST" && path === "/api/registry/org/volunteers/add") {
-			const org = checkOrg(body.token);
+			const org = await checkOrg(body.token);
 			if (!org) return {
 				status: 401,
 				body: { error: "Organisation session not active." }
@@ -384,59 +387,97 @@ function createRegistryStore(now = Date.now, seed = {}) {
 // server/registry/[...route].ts
 var t = Date.now();
 var store = createRegistryStore(Date.now, {
-	places: [{
-		id: "reg-demo-01",
-		type: "legal_aid",
-		name: "Sample legal aid desk (SYNTHETIC, not a real service)",
-		region: "addis-ababa",
-		zone: "Kirkos",
-		addressNote: "Near Stadium, ground floor office",
-		hours: "Mon to Fri, 08:30 to 17:00",
-		languages: [
-			"am",
-			"om",
-			"ti",
-			"en"
-		],
-		services: [
-			"legal",
-			"talk",
-			"safe_place"
-		],
-		contactPhone: "+251-11-000-7711",
-		focalRole: "Legal aid coordinator",
-		agreements: {
-			confidentiality: true,
-			consentBeforeContact: true,
-			trainingDoneOrPlanned: true
+	places: [
+		{
+			id: "reg-demo-01",
+			type: "legal_aid",
+			name: "Sample legal aid desk (SYNTHETIC, not a real service)",
+			region: "addis-ababa",
+			zone: "Kirkos",
+			addressNote: "Near Stadium, ground floor office",
+			hours: "Mon to Fri, 08:30 to 17:00",
+			languages: [
+				"am",
+				"om",
+				"ti",
+				"en"
+			],
+			services: [
+				"legal",
+				"talk",
+				"safe_place"
+			],
+			contactPhone: "+251-11-000-7711",
+			focalRole: "Legal aid coordinator",
+			agreements: {
+				confidentiality: true,
+				consentBeforeContact: true,
+				trainingDoneOrPlanned: true
+			},
+			status: "approved",
+			orgCode: "LEGAL-DEMO-01",
+			requalifyBy: "2027-12-01",
+			submittedAt: t - 864e5,
+			updatedAt: t - 36e5
 		},
-		status: "approved",
-		orgCode: "LEGAL-DEMO-01",
-		requalifyBy: "2027-12-01",
-		submittedAt: t - 864e5,
-		updatedAt: t - 36e5
-	}, {
-		id: "reg-demo-02",
-		type: "safe_point",
-		name: "Mercato Women Cooperative Corner (SYNTHETIC)",
-		region: "addis-ababa",
-		zone: "Addis Ketema",
-		addressNote: "Main textile lane, shop 14",
-		hours: "Mon to Sat, 09:00 to 18:00",
-		languages: ["am", "om"],
-		services: ["safe_rest", "talk"],
-		contactPhone: "+251-11-000-0102",
-		focalRole: "Cooperative chair",
-		agreements: {
-			confidentiality: true,
-			consentBeforeContact: true,
-			trainingDoneOrPlanned: true
+		{
+			id: "reg-demo-03",
+			type: "clinic",
+			name: "Sample health centre women desk (SYNTHETIC, not a real service)",
+			region: "addis-ababa",
+			zone: "Lideta",
+			addressNote: "Ground floor, room 3",
+			hours: "Every day, 08:00 to 20:00",
+			languages: [
+				"am",
+				"om",
+				"en"
+			],
+			services: ["health", "talk"],
+			contactPhone: "+251-11-000-0103",
+			focalRole: "Women desk nurse",
+			agreements: {
+				confidentiality: true,
+				consentBeforeContact: true,
+				trainingDoneOrPlanned: true
+			},
+			status: "approved",
+			orgCode: "HEALTH-DEMO-02",
+			requalifyBy: "2027-12-01",
+			submittedAt: t - 1728e5,
+			updatedAt: t - 72e5
 		},
-		status: "submitted",
-		submittedAt: t - 18e5,
-		updatedAt: t - 18e5
-	}],
+		{
+			id: "reg-demo-02",
+			type: "safe_point",
+			name: "Mercato Women Cooperative Corner (SYNTHETIC)",
+			region: "addis-ababa",
+			zone: "Addis Ketema",
+			addressNote: "Main textile lane, shop 14",
+			hours: "Mon to Sat, 09:00 to 18:00",
+			languages: ["am", "om"],
+			services: ["safe_rest", "talk"],
+			contactPhone: "+251-11-000-0102",
+			focalRole: "Cooperative chair",
+			agreements: {
+				confidentiality: true,
+				consentBeforeContact: true,
+				trainingDoneOrPlanned: true
+			},
+			status: "submitted",
+			submittedAt: t - 18e5,
+			updatedAt: t - 18e5
+		}
+	],
 	volunteers: [{
+		id: "vol-demo-02",
+		orgId: "reg-demo-03",
+		role: "walk_with_her",
+		trainingDate: "2026-11-20",
+		area: "Lideta, Woreda 2",
+		dutyDays: "Tue and Thu (daytime)",
+		addedAt: t - 72e5
+	}, {
 		id: "vol-demo-01",
 		orgId: "reg-demo-01",
 		role: "walk_with_her",
@@ -467,7 +508,9 @@ var ____route__default = { async fetch(request) {
 		if (!body || typeof body !== "object" || Array.isArray(body)) return json(400, { error: "bad json" });
 	}
 	try {
-		const out = await store.handle(request.method, url.pathname, body, {
+		const p = url.searchParams.get("p");
+		const path = p && /^[a-z]+(\/[a-z]+){0,2}$/.test(p) ? "/api/registry/" + p : url.pathname;
+		const out = await store.handle(request.method, path, body, {
 			region: url.searchParams.get("region") ?? void 0,
 			zone: url.searchParams.get("zone") ?? void 0
 		});

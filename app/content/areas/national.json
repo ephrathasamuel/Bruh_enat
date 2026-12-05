@@ -1,0 +1,353 @@
+{
+  "region": "National",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.national.72",
+      "name": "National anti trafficking hotline (Ministry of Justice + IOM)",
+      "type": "hotline",
+      "cityOrZone": "",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Amharic, Afan Oromo, English, Tigrigna; psychosocial support, free legal aid, referral (Apr 2025). Useful for trafficking cases only",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.un.org/en/node/293683"
+      ],
+      "foundBy": [
+        "claude"
+      ]
+    },
+    {
+      "id": "area.national.74",
+      "name": "Fire",
+      "type": "hotline",
+      "cityOrZone": "",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "ITU 2019 note lists 939 fire and 991 police",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.itu.int/en/ITU-D/Regional-Presence/Africa/Documents/PRIDA%202019-2/Information%20note%20_%20Ethiopia%20[EN"
+      ],
+      "foundBy": [
+        "claude"
+      ]
+    },
+    {
+      "id": "area.national.76",
+      "name": "Woreda Women (and Children) Affairs office",
+      "type": "government office",
+      "cityOrZone": "every woreda",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "regional names differ (Bureau of Women and Children Affairs, Bureau of Women and Social Affairs); Tigray safe house takes referrals from this office",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/38660",
+        "https://mptf.undp.org/sites/default/files/documents/35000/final_mptf_jp_gewe_report_2018_july_002.pdf"
+      ],
+      "foundBy": [
+        "claude"
+      ]
+    },
+    {
+      "id": "area.national.89",
+      "name": "One Stop Centres nationwide",
+      "type": "medical",
+      "cityOrZone": "More than 70 centres attached to major healthcare institutions, exact complete current list not provided on page",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Services for rape and sexual assault are free at centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.90",
+      "name": "AWSAD safe houses",
+      "type": "shelter",
+      "cityOrZone": "Six safe houses, locations not specified",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact AWSAD for access; source describes shelter and crisis care",
+      "sourceNamed": true,
+      "sources": [
+        "https://awsadethiopia.org.et/what-we-do/",
+        "https://awsadethiopia.org.et/contact/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.107",
+      "name": "EWLA GBV and legal aid hotline",
+      "type": "hotline",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Toll free; hotline support reported in Amharic, Afaan Oromo and Tigrinya",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/hotline-service-helping-gbv-survivors-seek-legal-aid-protection"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.119",
+      "name": "Setawit / Alegnta psychosocial support hotline",
+      "type": "counselling",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Hotline listed by UN Women; UNFPA describes Setawit as providing psychological support through a hotline",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/hotline-service-helping-gbv-survivors-seek-legal-aid-protection",
+        "https://data.unwomen.org/node/550"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.120",
+      "name": "Marie Stopes Ethiopia hotline",
+      "type": "hotline",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Official contact page publishes number; do not assume GBV case management",
+      "sourceNamed": true,
+      "sources": [
+        "https://mariestopes.org.et/contact-us/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.126",
+      "name": "Ambulance",
+      "type": "hotline",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Listed as medical emergency number by ITU",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.itu.int/net/itu-t/inrdb/e129_important_numbers.aspx?country=69&pg_size=50"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.128",
+      "name": "UNHCR Ethiopia GBV partner referral",
+      "type": "safety",
+      "cityOrZone": "Partner locations, exact full location list not on linked page",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Seek help through listed partners IMC, IRC, Rado or DICAC; services and referrals are consent based",
+      "sourceNamed": true,
+      "sources": [
+        "https://help.unhcr.org/ethiopia/services/violence/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.129",
+      "name": "Ministry of Women and Social Affairs",
+      "type": "government office",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Federal women's and social affairs mandate",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.mowsa.gov.et/?page_id=6420",
+        "https://www.mowsa.gov.et/"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ]
+    },
+    {
+      "id": "area.national.132",
+      "name": "Government health facility search, including health centres and health posts",
+      "type": "government office",
+      "cityOrZone": "Search by region, zone and location",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Public register; facility availability and services should be checked per record",
+      "sourceNamed": true,
+      "sources": [
+        "https://mfrpublic.moh.gov.et/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.133",
+      "name": "Government women and social affairs offices at woreda level",
+      "type": "government office",
+      "cityOrZone": "Reported EWLA focal points in most woredas, but exact universal office structure not confirmed",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Do not assume a dedicated office exists in every woreda without regional confirmation",
+      "sourceNamed": false,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/hotline-service-helping-gbv-survivors-seek-legal-aid-protection"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.134",
+      "name": "Ethiopian Human Rights Commission offices and legal aid",
+      "type": "legal",
+      "cityOrZone": "Locations and current intake details not sufficiently verified in this search",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Search official EHRC office and legal aid pages before adding local contacts",
+      "sourceNamed": false,
+      "sources": [
+        "https://ehrc.org/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.135",
+      "name": "Ministry of Justice legal aid",
+      "type": "legal",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "No service contact and local intake route verified in this search",
+      "sourceNamed": false,
+      "sources": [
+        "https://justice.gov.et/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.138",
+      "name": "Police Women and Children Protection Units",
+      "type": "government office",
+      "cityOrZone": "Not comprehensively mapped in this search",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Seek local police commission information; no verified station by station directory found",
+      "sourceNamed": false,
+      "sources": [
+        "https://addispolice.gov.et/"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.139",
+      "name": "Other national emergency number 939",
+      "type": "hotline",
+      "cityOrZone": "National",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "South Ethiopia Police page labels it National Emergency, but purpose conflicts with other sources that list 939 as fire",
+      "sourceNamed": false,
+      "sources": [
+        "https://www.sep.gov.et/mr_contact.php",
+        "https://www.itu.int/net/itu-t/inrdb/e129_important_numbers.aspx?country=69&pg_size=50"
+      ],
+      "foundBy": [
+        "codex"
+      ]
+    },
+    {
+      "id": "area.national.141",
+      "name": "Ethiopia police emergency line",
+      "type": "hotline",
+      "cityOrZone": "Ethiopia",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Federal police option 1 outside Addis Ababa; Addis Ababa police option 2 inside the city",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "area.national.142",
+      "name": "Ethiopia One Stop Centre network",
+      "type": "medical",
+      "cityOrZone": "",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Medical, legal and emotional support at participating hospitals; rape and sexual assault services reported as free of charge",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "area.national.144",
+      "name": "Marie Stopes Ethiopia clinics",
+      "type": "counselling",
+      "cityOrZone": "Ethiopia",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "20 clinics reported across Ethiopia; contraception, abortion care, post-abortion care and related reproductive health",
+      "sourceNamed": true,
+      "sources": [
+        "https://mariestopes.org.et/"
+      ],
+      "foundBy": [
+        "copilot"
+      ]
+    }
+  ]
+}

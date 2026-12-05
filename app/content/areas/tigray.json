@@ -1,6 +1,297 @@
 {
-  "region": "tigray",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Tigray",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.tigray.0",
+      "name": "Adigrat One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Adigrat (Eastern Zone)",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "East Tigray"
+    },
+    {
+      "id": "area.tigray.1",
+      "name": "Axum One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Axum (Central Zone)",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Central Tigray"
+    },
+    {
+      "id": "area.tigray.2",
+      "name": "Shire One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Shire (North Western Zone)",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "North West Tigray"
+    },
+    {
+      "id": "area.tigray.3",
+      "name": "Abi Adi One Stop Centre (upgraded)",
+      "type": "medical",
+      "cityOrZone": "Abi Adi (Central Zone)",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902",
+        "https://ethiopia.unfpa.org/en/node/169061"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Central Tigray"
+    },
+    {
+      "id": "area.tigray.4",
+      "name": "Maychew One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Maychew (Southern Zone)",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "South Tigray"
+    },
+    {
+      "id": "area.tigray.5",
+      "name": "Mekelle One Stop Centre (Ayder Hospital)",
+      "type": "medical",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902",
+        "https://ethiopia.unfpa.org/en/node/169061"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.16",
+      "name": "Adwa Hospital One Stop Centre (EU project 2025 to 2027, \"establish and/or strengthen\")",
+      "type": "medical",
+      "cityOrZone": "Central Zone, Adwa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": false,
+      "sources": [
+        "https://www.eeas.europa.eu/delegations/ethiopia/adwa-and-abala-hospitals-rehabilitation-project-ethiopia_en"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Central Tigray"
+    },
+    {
+      "id": "area.tigray.25",
+      "name": "Women Association of Tigray (WAT) Axum shelter (10 Oct 2024)",
+      "type": "shelter",
+      "cityOrZone": "Central Zone, Axum",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.un.org/en/286852-un-women-partners-launch-shelters-gbvcrsv-survivors-amhara-tigray-regions"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Central Tigray"
+    },
+    {
+      "id": "area.tigray.26",
+      "name": "WAT Mekelle safe house (2019)",
+      "type": "shelter",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "referral by police or Women and Children Affairs Office",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/38660"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.27",
+      "name": "WAT Adigrat safe house (Apr 2023)",
+      "type": "shelter",
+      "cityOrZone": "Eastern Zone, Adigrat",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/169061"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "East Tigray"
+    },
+    {
+      "id": "area.tigray.30",
+      "name": "WGFS at Sebacare 4 IDP site",
+      "type": "counselling",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "IDP site",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/164902"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.57",
+      "name": "Mekelle University Legal Aid Center",
+      "type": "legal",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "destitute women, street children",
+      "sourceNamed": true,
+      "sources": [
+        "https://talloiresnetwork.tufts.edu/mekelle-university-ethiopia/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.66",
+      "name": "EHRC Mekelle (Tigray)",
+      "type": "legal",
+      "cityOrZone": "Mekelle",
+      "woreda": "Hawelti sub city, road from Dedebit Microfinance to Daero, near Efoyta Restaurant",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/tigray/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.95",
+      "name": "Women and Girls Friendly Space, Sebacare IDP camp",
+      "type": "counselling",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/women-and-girls-friendly-space-play-learn-and-confide-community"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.136",
+      "name": "Mekelle University Free Legal Aid Center",
+      "type": "legal",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Older directory lists a center, current official page and intake details not verified",
+      "sourceNamed": false,
+      "sources": [
+        "https://www.academia.edu/12511080/Assessment_of_Legal_Aid_in_Ethiopia_A_Research_Report_and_Proceeding_of_the_National_Workshop_of_Legal_Aid_Providers"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Mekelle"
+    },
+    {
+      "id": "area.tigray.140",
+      "name": "Ayder Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Mekelle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.unfpa.org/updates/canada-funding-supports-health-and-protection-services-women-and-girls-ethiopia"
+      ],
+      "foundBy": [
+        "copilot"
+      ],
+      "level2": "Mekelle"
+    }
+  ]
 }

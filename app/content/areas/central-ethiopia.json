@@ -1,6 +1,43 @@
 {
-  "region": "central-ethiopia",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Central Ethiopia",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.central-ethiopia.69",
+      "name": "EHRC Hossaena (Central Ethiopia)",
+      "type": "legal",
+      "cityOrZone": "Hadiya Zone, Hossaena",
+      "woreda": "Bobcho Kebele, Welkitie Road, next to Adela Hotel",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/central-ethiopia-regional-state/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hadiya"
+    },
+    {
+      "id": "area.central-ethiopia.131",
+      "name": "Central Ethiopia Region Women and Children Affairs Bureau",
+      "type": "government office",
+      "cityOrZone": "Worabe",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.cewcab.gov.et/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Silte"
+    }
+  ]
 }

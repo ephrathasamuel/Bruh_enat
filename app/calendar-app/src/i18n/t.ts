@@ -1,7 +1,7 @@
 // t('key', vars): every visible word (rule 8). Lane C content (app/content/<lang>.json) first; lane A shell words
 // (shell-words.ts) fill keys lane C has not copied yet; then English; then the key itself.
 import type { Lang } from '../../../shared/types';
-import { SHELL_WORDS } from './shell-words';
+import { SHELL_WORDS } from './shell-words-all';
 
 const packs = import.meta.glob<Record<string, string>>('../../../content/{am,om,ti,so,en}.json', { eager: true, import: 'default' });
 const pack = (l: Lang): Record<string, string> => packs[`../../../content/${l}.json`] ?? {};
@@ -22,7 +22,8 @@ export function setLang(l: Lang): void {
 }
 
 export function t(key: string, vars: Record<string, string | number> = {}): string {
-  const text = pack(current)[key] ?? SHELL_WORDS[current === 'en' ? 'en' : 'am'][key] ?? pack('en')[key] ?? SHELL_WORDS.en[key] ?? key;
+  // Each language uses its own words; English fills a gap (6 Dec: om, ti, so used to fall back to Amharic).
+  const text = pack(current)[key] ?? SHELL_WORDS[current]?.[key] ?? pack('en')[key] ?? SHELL_WORDS.en[key] ?? key;
   return Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v)), text);
 }
 

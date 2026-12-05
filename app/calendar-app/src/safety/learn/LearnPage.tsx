@@ -6,6 +6,7 @@ import { getLang, t } from '../../i18n/t';
 import { BloomArt, ChoiceArt, LessonArt, StoryArt } from './LessonArt';
 import './learn.css';
 import { ShareCard, type ShareTarget } from './ShareCard';
+import { CourseShelf } from './CourseShelf';
 
 interface Lesson { id: string; minutes: number; longRun: false | string }
 interface Path { id: string; icon: string; audience: 'her' | 'helper'; lessons: Lesson[] }
@@ -93,7 +94,7 @@ function SafeSources() {
 }
 
 export function LearnPage({ session, quickCards, onShare }: { session: SafetySession; quickCards: ReactNode; onShare?: (target: ShareTarget) => void }) {
-  const [tab, setTab] = useState<'paths' | 'cards' | 'safe'>('paths');
+  const [tab, setTab] = useState<'paths' | 'cards' | 'safe' | 'more'>('paths');
   const [pathId, setPathId] = useState<string | null>(null);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [done, setDone] = useState<string[]>([]);
@@ -213,7 +214,9 @@ export function LearnPage({ session, quickCards, onShare }: { session: SafetySes
         {(['paths', 'cards', 'safe'] as const).map((item) => (
           <button key={item} type="button" aria-pressed={tab === item} onClick={() => setTab(item)}>{lt(`learn.tab.${item}`)}</button>
         ))}
+        <button type="button" aria-pressed={tab === 'more'} onClick={() => setTab('more')}>{t('course.tab')}</button>
       </div>
+      {tab === 'more' && <CourseShelf />}
       {tab === 'cards' && quickCards}
       {tab === 'safe' && <SafeSources />}
       {tab === 'paths' && (

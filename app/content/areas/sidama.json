@@ -1,6 +1,332 @@
 {
-  "region": "sidama",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Sidama",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.sidama.21",
+      "name": "AWSAD Hawassa safe house (2017)",
+      "type": "shelter",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/24607"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.33",
+      "name": "EWLA Hawassa branch",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.40",
+      "name": "Hawassa University Free Legal Aid Center (coordinating office, main campus)",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "poor people, women, children, disabled, elderly",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude",
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.41",
+      "name": "HU legal aid, Hawassa City First Instance Court (Menaria Midib Chilot)",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.42",
+      "name": "HU legal aid, Hawassa City with Mizan Young Lawyer Center",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.43",
+      "name": "HU legal aid, Bensa branch",
+      "type": "legal",
+      "cityOrZone": "",
+      "woreda": "Bensa",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Eastern Sidama"
+    },
+    {
+      "id": "area.sidama.44",
+      "name": "HU legal aid, Dalle Woreda First Instance Court",
+      "type": "legal",
+      "cityOrZone": "",
+      "woreda": "Dalle",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Central Sidama"
+    },
+    {
+      "id": "area.sidama.45",
+      "name": "HU legal aid, Leku Town First Instance Court",
+      "type": "legal",
+      "cityOrZone": "Leku",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Southern Sidama"
+    },
+    {
+      "id": "area.sidama.46",
+      "name": "HU legal aid, Wondo Genet First Instance Court",
+      "type": "legal",
+      "cityOrZone": "",
+      "woreda": "Wondo Genet",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Northern Sidama"
+    },
+    {
+      "id": "area.sidama.47",
+      "name": "HU legal aid, Boricha First Instance Court",
+      "type": "legal",
+      "cityOrZone": "",
+      "woreda": "Boricha",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Northern Sidama"
+    },
+    {
+      "id": "area.sidama.62",
+      "name": "EHRC Hawassa (Sidama)",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "Kebele Menaheria, Millennium Street, road to Referral Hospital, Kidus Gabriel Building 3rd floor",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": false,
+      "sources": [
+        "https://ehrc.org/regions/sidama/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.103",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.110",
+      "name": "Addis Ababa University Center for Human Rights free legal service",
+      "type": "legal",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal advice",
+      "sourceNamed": true,
+      "sources": [
+        "https://chr-aau.org/free-legal-service-centers/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.112",
+      "name": "Hawassa University Free Legal Aid Center, Bensa branch",
+      "type": "legal",
+      "cityOrZone": "Bensa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.113",
+      "name": "Hawassa University Free Legal Aid Center, Dalle branch",
+      "type": "legal",
+      "cityOrZone": "Dalle",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.114",
+      "name": "Hawassa University Free Legal Aid Center, Boricha branch",
+      "type": "legal",
+      "cityOrZone": "Boricha",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.115",
+      "name": "Hawassa University Free Legal Aid Center, Wondo Genet branch",
+      "type": "legal",
+      "cityOrZone": "Wondo Genet",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    },
+    {
+      "id": "area.sidama.116",
+      "name": "Hawassa University Free Legal Aid Center, Leku branch",
+      "type": "legal",
+      "cityOrZone": "Leku",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Hawassa"
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-// The landing page: an ordinary Ethiopian calendar with reminders. "My notes" opens the PIN pad only after
+// The landing page: an ordinary Ethiopian calendar with reminders. "My notes": one tap opens plain notes; the PIN pad only after
 // 3 taps within 1.5 s. Loud sound with no PIN: same day 10 times in 10 s, or the same sign 10 times in the box.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CalendarHomeProps, EthDay } from '../../../shared/types';
@@ -11,7 +11,7 @@ import { LANGS, t } from '../i18n/t';
 const short = (s: string) => Array.from(s).slice(0, 2).join('');
 const FIELD = { autoComplete: 'off', autoCorrect: 'off', spellCheck: false } as const;
 
-export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNotesRequested, lang, onLangChange }: CalendarHomeProps) {
+export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNotesRequested, onPlainNotes, lang, onLangChange }: CalendarHomeProps) {
   const today = useMemo(() => toEth(new Date()), []);
   const [view, setView] = useState({ year: today.year, month: today.month });
   const [sel, setSel] = useState<EthDay>(today);
@@ -31,10 +31,16 @@ export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNot
     setSel(d);
     if (dayHit.current(`${d.year}-${d.month}-${d.day}`)) emergencySign();
   };
+  // One tap: plain "Add notes" page anyone may see. Three quick taps: the PIN pad. The plain page waits a moment
+  // after the last tap, so the third tap can still arrive.
+  const notesWait = useRef(0);
+  useEffect(() => () => clearTimeout(notesWait.current), []);
   const tapNotes = () => {
     const now = performance.now();
+    clearTimeout(notesWait.current);
     notesTaps.current = [...notesTaps.current.filter((x) => now - x < 1500), now];
-    if (notesTaps.current.length >= 3) { notesTaps.current = []; onNotesRequested(); }
+    if (notesTaps.current.length >= 3) { notesTaps.current = []; onNotesRequested(); return; }
+    if (onPlainNotes) notesWait.current = window.setTimeout(() => { notesTaps.current = []; onPlainNotes(); }, 700);
   };
   const add = () => {
     const v = text.trim();

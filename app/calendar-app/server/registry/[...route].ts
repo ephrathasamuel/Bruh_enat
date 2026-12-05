@@ -25,6 +25,25 @@ const store = createRegistryStore(Date.now, {
       updatedAt: t - 3600_000,
     },
     {
+      id: 'reg-demo-03',
+      type: 'clinic',
+      name: 'Sample health centre women desk (SYNTHETIC, not a real service)',
+      region: 'addis-ababa',
+      zone: 'Lideta',
+      addressNote: 'Ground floor, room 3',
+      hours: 'Every day, 08:00 to 20:00',
+      languages: ['am', 'om', 'en'],
+      services: ['health', 'talk'],
+      contactPhone: '+251-11-000-0103',
+      focalRole: 'Women desk nurse',
+      agreements: { confidentiality: true, consentBeforeContact: true, trainingDoneOrPlanned: true },
+      status: 'approved',
+      orgCode: 'HEALTH-DEMO-02',
+      requalifyBy: '2027-12-01',
+      submittedAt: t - 2 * 86400_000,
+      updatedAt: t - 7200_000,
+    },
+    {
       id: 'reg-demo-02',
       type: 'safe_point',
       name: 'Mercato Women Cooperative Corner (SYNTHETIC)',
@@ -43,6 +62,15 @@ const store = createRegistryStore(Date.now, {
     },
   ],
   volunteers: [
+    {
+      id: 'vol-demo-02',
+      orgId: 'reg-demo-03',
+      role: 'walk_with_her',
+      trainingDate: '2026-11-20',
+      area: 'Lideta, Woreda 2',
+      dutyDays: 'Tue and Thu (daytime)',
+      addedAt: t - 7200_000,
+    },
     {
       id: 'vol-demo-01',
       orgId: 'reg-demo-01',
@@ -69,7 +97,11 @@ export default {
       if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { error: 'bad json' });
     }
     try {
-      const out = await store.handle(request.method, url.pathname, body, {
+      // Vercel served 404 for two level paths (/api/registry/admin/login) on this catch all file, so the page sends
+      // them as /api/registry/go?p=admin/login (6 Dec). Old paths still work where the host allows them.
+      const p = url.searchParams.get('p');
+      const path = p && /^[a-z]+(\/[a-z]+){0,2}$/.test(p) ? '/api/registry/' + p : url.pathname;
+      const out = await store.handle(request.method, path, body, {
         region: url.searchParams.get('region') ?? undefined, zone: url.searchParams.get('zone') ?? undefined,
       });
       return json(out.status, out.body);

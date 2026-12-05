@@ -1,6 +1,25 @@
 {
-  "region": "harari",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Harari",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.harari.82",
+      "name": "Harar One Stop Centre, Jogla Hospital",
+      "type": "medical",
+      "cityOrZone": "Harar",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://data.unhcr.org/es/documents/download/66785"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    }
+  ]
 }

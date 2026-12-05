@@ -1,6 +1,25 @@
 {
-  "region": "south-west-ethiopia",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "South West Ethiopia",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.south-west-ethiopia.70",
+      "name": "EHRC Bonga (South West Ethiopia)",
+      "type": "legal",
+      "cityOrZone": "Kaffa Zone, Bonga",
+      "woreda": "near Dr./Engr. Qetaw Ejigu Square, Tinaae Shopping Center 2nd floor",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/south-west-ethiopia-peoples-region/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Keffa"
+    }
+  ]
 }

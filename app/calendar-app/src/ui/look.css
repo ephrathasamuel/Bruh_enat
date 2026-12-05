@@ -130,7 +130,11 @@ body:has(.about-open) { padding-bottom: 5rem; }
 .chat-dock-btn { min-height: 44px; min-width: 44px; padding: .2rem .6rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .chat-dock-body { overflow: auto; padding: 1rem; display: grid; gap: .6rem; }
 .chat-dock-body textarea, .chat-dock-body input { width: 100%; }
-@media (max-width: 520px) { .chat-dock { right: 0; left: 0; bottom: 0; width: auto; max-height: 75vh; border-radius: 18px 18px 0 0; } .chat-dock-body { padding-bottom: 5rem; } }
+/* Phone (owner 6 Dec): still a floating window with a gap round it, not a sheet stuck to the edge. */
+/* Bottom kept clear of the accessibility button (bottom left). */
+@media (max-width: 520px) { .chat-dock { right: .5rem; left: .5rem; bottom: 4.75rem; width: auto; max-height: calc(100vh - 6rem); } }
+.chat-dock-body .chat { margin: 0; }
+.chat-dock-body .chat li { font-size: .95rem; }
 @media (prefers-reduced-motion: no-preference) { .chat-dock:not([hidden]) { animation: dock-in .18s ease-out; } }
 @keyframes dock-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 /* Opportunities (money tile) and stories */
@@ -138,3 +142,23 @@ body:has(.about-open) { padding-bottom: 5rem; }
 .stories { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .stories h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .stories p { margin: 0; }
+
+/* Staff pages dark look (owner 6 Dec): health worker, partner inbox and USSD use the same dark palette as partner
+   registration (app.css tokens), not their own greens. html:root wins over each page's own dark rules. */
+html:root[data-theme='dark'] :is(body.hew-page, .partner-page, body.ussd-page) { background: #12181A; color: #ECEFEE; }
+html:root[data-theme='dark'] :is(.hew-card, .hew-follow-ups li, .partner-card) { background: #1B2427; color: #ECEFEE; border-color: #2A3538; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) :is(input, select, textarea) { background-color: #1B2427; color: #ECEFEE; border-color: #6E8083; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) button { background: #222D30; color: #ECEFEE; border-color: #6E8083; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) :is(button[type=submit], button.primary, .btn-primary, form button:last-child) { background: #7CCFC4; color: #0E2321; border-color: #7CCFC4; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) :focus-visible { outline-color: #F0A93B; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) .page-tools select { background-color: #1B2427; color: #ECEFEE; }
+html:root[data-theme='dark'] :is(.hew-app, .partner-shell, .ussd-demo) :is(a, .muted-text) { color: #B5C1C0; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme]) :is(body.hew-page, .partner-page, body.ussd-page) { background: #12181A; color: #ECEFEE; }
+  html:root:not([data-theme]) :is(.hew-card, .hew-follow-ups li, .partner-card) { background: #1B2427; color: #ECEFEE; border-color: #2A3538; }
+  html:root:not([data-theme]) :is(.hew-app, .partner-shell, .ussd-demo) :is(input, select, textarea) { background-color: #1B2427; color: #ECEFEE; border-color: #6E8083; }
+  html:root:not([data-theme]) :is(.hew-app, .partner-shell, .ussd-demo) button { background: #222D30; color: #ECEFEE; border-color: #6E8083; }
+  html:root:not([data-theme]) :is(.hew-app, .partner-shell, .ussd-demo) :is(button[type=submit], button.primary, .btn-primary, form button:last-child) { background: #7CCFC4; color: #0E2321; border-color: #7CCFC4; }
+}
+html:root[data-theme='dark'] .about-dialog a { color: #7CCFC4; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme]) .about-dialog a { color: #7CCFC4; } }

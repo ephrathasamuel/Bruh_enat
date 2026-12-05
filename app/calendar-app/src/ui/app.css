@@ -127,6 +127,9 @@ li > span:first-child, .check { flex: 1 1 8rem; } .acts { display: flex; gap: .4
 .pad { display: grid; grid-template-columns: repeat(3, 64px); justify-content: center; gap: .9rem 1.25rem; margin: 1rem auto 1.5rem; }
 .pad button { width: 64px; height: 64px; min-height: 64px; padding: 0; border-radius: 50%; font-size: 1.4rem; font-weight: 600; background: var(--surface); }
 .pad button.primary { background: var(--accent); }
+.pad-pics button { color: var(--accent); }
+.pad-pics button.primary { color: var(--accent-fg); font-size: 1rem; }
+.pad-mode { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin: 0 auto .5rem; }
 
 /* Safety space */
 .what { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .8rem;
@@ -160,6 +163,19 @@ label[for='ev-note'] { display: block; margin-top: .5rem; } #ev-note { width: 10
 .field small { color: var(--muted); }
 fieldset { border: 1px solid var(--line); border-radius: var(--r-m); margin: .8rem 0; padding: .6rem .9rem; background: var(--surface); }
 legend { padding: 0 .3rem; font-weight: 600; }
+.section-title { margin: 1.5rem 0 .75rem; }
+fieldset.after-title { margin-top: 0; }
+.dir-pickers { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 1rem 0; }
+.dir-pickers select, .dir-pickers input { width: 100%; }
+.places { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+.places li.place { display: flex; align-items: flex-start; justify-content: flex-start; gap: .75rem; padding: .8rem; border-bottom: 0; }
+.place div { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.place-kind { color: var(--accent); font-weight: 600; font-size: .9rem; }
+.place-note { color: var(--muted); font-size: .9rem; }
+.dir-more { margin: 1rem 0; }
+.dir-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 1.1rem; }
+.decoy-preview { border: 2px dashed var(--line); border-radius: var(--r-m); padding: .8rem 1rem; margin: .5rem 0 1rem; background: var(--surface); }
+.decoy-preview-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 .5rem; }
 .ask { border: 1px solid var(--line); border-radius: var(--r-m); padding: .75rem .9rem; margin: 1rem 0; background: var(--surface); box-shadow: var(--shadow-1); }
 .chat { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
 .chat li { display: block; border: 0; padding: .6rem .8rem; border-radius: var(--r-m); background: var(--soft); }

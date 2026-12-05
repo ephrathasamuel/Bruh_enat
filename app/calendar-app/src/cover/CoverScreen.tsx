@@ -1,5 +1,6 @@
 // PIN A: the shopping list she can show anyone. Hidden: 2 s press on the title creates PIN B (once);
-// PIN B typed in the add box opens the safety space after 6 s without typing.
+// PIN B typed in the add box opens the safety space after 6 s without typing. Only the wait opens it:
+// Add or Enter with a number does nothing (owner 6 Dec), so the number is never saved in the list.
 import { useEffect, useRef, useState } from 'react';
 import type { CoverData, CoverScreenProps } from '../../../shared/types';
 import { EditableList, type Row } from '../ui/EditableList';
@@ -37,7 +38,7 @@ export function CoverScreen({ session, onExit, onTitleLongPress, onSecretTry }: 
       </header>
       <EditableList rows={data.items} newKey="cover.new" emptyKey="cover.empty" checkable onChange={save}
         onNew={(text) => ({ id: newId(), text, done: false })} onTyping={typing}
-        beforeAdd={async (v) => (onSecretTry && /^\d{4,12}$/.test(v) ? onSecretTry(v) : false)} />
+        holdAdd={(v) => /^\d{4,12}$/.test(v)} />
     </section>
   );
 }

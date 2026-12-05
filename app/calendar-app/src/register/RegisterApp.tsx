@@ -1,4 +1,8 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { setAboutLang } from '../ui/about';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { CreatorTab } from './CreatorTab';
+import { onAssistLang, savedAssistLang } from '../shell/assist';
+import { REGISTER_WORDS } from './text-i18n';
 import placesData from '../../../content/places.json';
 import { PageTools } from '../ui/PageTools';
 import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
@@ -18,7 +22,7 @@ import {
 } from '../../../shared/registry-store';
 
 /** All UI text in one object for later translation (TASK-005). */
-const TEXT = {
+const TEXT_EN = {
   banner: 'SYNTHETIC DEMO: Organisational registration only. No real personal or case data.',
   title: 'Partner registration',
   honestRule: 'Places appear to women only after approval and a phone check.',
@@ -27,6 +31,7 @@ const TEXT = {
     apply: 'Apply as a place',
     admin: 'Admin',
     volunteers: 'Our volunteers',
+    courses: 'Teach a course',
   },
   apply: {
     heading: 'Register an organisation or safe place',
@@ -67,7 +72,7 @@ const TEXT = {
   },
   volunteers: {
     heading: 'Our volunteers (approved organisations only)',
-    hint: 'Demo approved code: LEGAL-DEMO-01 (or use an org code from Admin approval).',
+    hint: 'Demo approved codes: LEGAL-DEMO-01 or HEALTH-DEMO-02 (or an org code from Admin approval).',
     orgCode: 'Organisation code',
     login: 'Open roster',
     logout: 'Sign out',
@@ -118,6 +123,22 @@ const TEXT = {
     declined: 'Declined',
   } as Record<RegStatus, string>,
 };
+// Page words in 5 languages (owner 6 Dec). RegisterApp sets TEXT before it draws; English fills any gap.
+type Deep<T> = { [K in keyof T]?: T[K] extends string ? string : Deep<T[K]> };
+function merge<T>(base: T, over: Deep<T> | undefined): T {
+  if (!over) return base;
+  const out = { ...base } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(over)) {
+    const b = (base as Record<string, unknown>)[k];
+    out[k] = v && typeof v === 'object' && b && typeof b === 'object' ? merge(b, v as Deep<typeof b>) : (typeof v === 'string' && v ? v : b);
+  }
+  return out as T;
+}
+export type RegisterWords = Deep<typeof TEXT_EN>;
+let TEXT: typeof TEXT_EN = TEXT_EN;
+type PageLang = 'en' | 'am' | 'om' | 'ti' | 'so';
+const PAGE_LANGS: ReadonlyArray<readonly [PageLang, string]> = [['am', 'አማርኛ'], ['om', 'Afaan Oromoo'], ['ti', 'ትግርኛ'], ['so', 'Af Soomaali'], ['en', 'English']];
+
 
 interface RegionEntry {
   slug: string;
@@ -129,7 +150,8 @@ interface RegionEntry {
 const REGIONS = (placesData as { regions: RegionEntry[] }).regions;
 
 async function api<T>(url: string, opts?: RequestInit): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
-  const res = await fetch(url, {
+  const deep = /^\/api\/registry\/([a-z]+\/[a-z/]+)$/.exec(url); // Vercel 404s two level paths: use ?p= (6 Dec)
+  const res = await fetch(deep ? `/api/registry/go?p=${deep[1]}` : url, {
     ...opts,
     headers: { 'Content-Type': 'application/json', ...(opts?.headers ?? {}) },
   });
@@ -142,7 +164,12 @@ function toggleIn<T extends string>(arr: T[], item: T): T[] {
 }
 
 export function RegisterApp() {
-  const [tab, setTab] = useState<'apply' | 'admin' | 'volunteers'>('apply');
+  const [lang, setLang] = useState<PageLang>(() => savedAssistLang() ?? 'en');
+  useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => setAboutLang(lang), [lang]);
+  TEXT = lang === 'en' ? TEXT_EN : merge(TEXT_EN, REGISTER_WORDS[lang]);
+  const [tab, setTab] = useState<'apply' | 'admin' | 'volunteers' | 'courses'>('apply');
 
   return (
     <div className="screen" style={{ maxWidth: 920, margin: '0 auto', padding: '16px', boxSizing: 'border-box' }}>
@@ -154,9 +181,9 @@ export function RegisterApp() {
 
       <header className="top-bar" style={{ flexWrap: 'wrap', gap: 8 }}>
         <h1 className="app-title" style={{ margin: 0 }}>{TEXT.title}</h1>
-        <PageTools words={STAFF_TOOL_WORDS.en} />
+        <PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={PAGE_LANGS} onLang={(l: PageLang) => setLang(l)} />
         <nav aria-label="Registration sections" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {(['apply', 'admin', 'volunteers'] as const).map((k) => (
+          {(['apply', 'admin', 'volunteers', 'courses'] as const).map((k) => (
             <button
               key={k}
               type="button"
@@ -173,6 +200,7 @@ export function RegisterApp() {
       {tab === 'apply' && <ApplyTab />}
       {tab === 'admin' && <AdminTab />}
       {tab === 'volunteers' && <VolunteersTab />}
+      {tab === 'courses' && <CreatorTab lang={lang} />}
     </div>
   );
 }

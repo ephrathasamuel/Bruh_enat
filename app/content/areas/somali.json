@@ -1,6 +1,79 @@
 {
-  "region": "somali",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Somali",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.somali.37",
+      "name": "EWLA Jigjiga branch",
+      "type": "legal",
+      "cityOrZone": "Jigjiga",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Jigjiga"
+    },
+    {
+      "id": "area.somali.63",
+      "name": "EHRC Jigjiga (Somali)",
+      "type": "legal",
+      "cityOrZone": "Jigjiga",
+      "woreda": "Kebele 10, across Farah Megol School",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/somali/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Jigjiga"
+    },
+    {
+      "id": "area.somali.86",
+      "name": "Jijiga One Stop Centre, Karamara Hospital",
+      "type": "medical",
+      "cityOrZone": "Jijiga",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://data.unhcr.org/es/documents/download/66785"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Fafan"
+    },
+    {
+      "id": "area.somali.101",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Jigjiga",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Jigjiga"
+    }
+  ]
 }

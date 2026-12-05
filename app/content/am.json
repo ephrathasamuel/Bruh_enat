@@ -497,5 +497,7 @@
   "dir.need.health": "ጤና አገልግሎት",
   "dir.need.psychosocial": "የሚያወራበት ሰው",
   "dir.need.legal": "የሕግ እርዳታ",
-  "dir.need.safety": "ደህንነቱ የተጠበቀ ቦታ"
+  "dir.need.safety": "ደህንነቱ የተጠበቀ ቦታ",
+  "svc.907.name": "አምቡላንስ 907 (የኢትዮጵያ ቀይ መስቀል፣ ነጻ፣ 24 ሰዓት)",
+  "svc.939.name": "እሳት እና ድንገተኛ አደጋ 939 (አዲስ አበባ)"
 }

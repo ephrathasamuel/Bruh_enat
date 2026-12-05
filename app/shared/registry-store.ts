@@ -149,26 +149,39 @@ export function createRegistryStore(now: () => number = Date.now, seed: SeedData
     list.push(v);
     volunteers.set(v.orgId, list);
   }
-  const adminSessions = new Map<string, number>(); // token -> expiresAt
-  const orgSessions = new Map<string, { orgId: string; until: number }>();
+  // Signed sessions (6 Dec): Vercel may answer each request from a different server copy, so a session kept in one
+  // copy's memory was unknown to the next ("Sign in as admin first"). A token now carries who and until when, signed
+  // with HMAC, so every copy can check it. Secret: REGISTRY_SECRET on the host; the fallback is for the demo only.
+  const secret = (typeof process !== 'undefined' && process.env?.REGISTRY_SECRET) || 'registry-demo-only';
+  const keyP = globalThis.crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  async function sign(text: string): Promise<string> {
+    const mac = new Uint8Array(await globalThis.crypto.subtle.sign('HMAC', await keyP, new TextEncoder().encode(text)));
+    return Array.from(mac, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function makeToken(who: string): Promise<string> {
+    const body = `${who}.${now() + SESSION_TTL_MS}.${randHex(4)}`;
+    return `${body}.${await sign(body)}`;
+  }
+  async function readToken(token: unknown): Promise<string | null> {
+    if (typeof token !== 'string' || token.length > 300) return null;
+    const cut = token.lastIndexOf('.');
+    if (cut < 0) return null;
+    const body = token.slice(0, cut);
+    if ((await sign(body)) !== token.slice(cut + 1)) return null;
+    const parts = body.split('.');
+    if (parts.length !== 3 || Number(parts[1]) < now()) return null;
+    return parts[0];
+  }
+  function sweep() { /* sessions are signed tokens now; nothing to sweep */ }
 
-  function sweep() {
-    const t = now();
-    for (const [k, until] of adminSessions) if (until < t) adminSessions.delete(k);
-    for (const [k, s] of orgSessions) if (s.until < t) orgSessions.delete(k);
+  async function checkAdmin(token: unknown): Promise<boolean> {
+    return (await readToken(token)) === 'admin';
   }
 
-  function checkAdmin(token: unknown): boolean {
-    if (typeof token !== 'string') return false;
-    const until = adminSessions.get(token);
-    return until !== undefined && until >= now();
-  }
-
-  function checkOrg(token: unknown): PlaceRecord | null {
-    if (typeof token !== 'string') return null;
-    const s = orgSessions.get(token);
-    if (!s || s.until < now()) return null;
-    const p = places.get(s.orgId);
+  async function checkOrg(token: unknown): Promise<PlaceRecord | null> {
+    const who = await readToken(token);
+    if (!who || !who.startsWith('org:')) return null;
+    const p = places.get(who.slice(4));
     if (!p || p.status !== 'approved' || isRequalifyExpired(p.requalifyBy, now())) return null;
     return p;
   }
@@ -306,20 +319,18 @@ export function createRegistryStore(now: () => number = Date.now, seed: SeedData
 
     if (method === 'POST' && path === '/api/registry/admin/login') {
       if (body.user === ADMIN_USER && body.pass === ADMIN_PASS) {
-        const token = randHex(16);
-        adminSessions.set(token, now() + SESSION_TTL_MS);
-        return { status: 200, body: { token } };
+        return { status: 200, body: { token: await makeToken('admin') } };
       }
       return { status: 401, body: { error: 'Wrong admin username or password.' } };
     }
 
     if (method === 'POST' && path === '/api/registry/admin/list') {
-      if (!checkAdmin(body.token)) return { status: 401, body: { error: 'Sign in as admin first.' } };
+      if (!(await checkAdmin(body.token))) return { status: 401, body: { error: 'Sign in as admin first.' } };
       return { status: 200, body: { places: Array.from(places.values()) } };
     }
 
     if (method === 'POST' && path === '/api/registry/admin/review') {
-      if (!checkAdmin(body.token)) return { status: 401, body: { error: 'Sign in as admin first.' } };
+      if (!(await checkAdmin(body.token))) return { status: 401, body: { error: 'Sign in as admin first.' } };
       const res = reviewPlace(String(body.id ?? ''), body.status as RegStatus, {
         reason: typeof body.reason === 'string' ? body.reason : undefined,
         requalifyBy: typeof body.requalifyBy === 'string' ? body.requalifyBy : undefined,
@@ -335,19 +346,17 @@ export function createRegistryStore(now: () => number = Date.now, seed: SeedData
       if (!org || org.status !== 'approved' || isRequalifyExpired(org.requalifyBy, t)) {
         return { status: 401, body: { error: 'Code not active. Only approved, in-date organisations can sign in.' } };
       }
-      const token = randHex(16);
-      orgSessions.set(token, { orgId: org.id, until: t + SESSION_TTL_MS });
-      return { status: 200, body: { token, place: org } };
+      return { status: 200, body: { token: await makeToken('org:' + org.id), place: org } };
     }
 
     if (method === 'POST' && path === '/api/registry/org/volunteers') {
-      const org = checkOrg(body.token);
+      const org = await checkOrg(body.token);
       if (!org) return { status: 401, body: { error: 'Organisation session not active.' } };
       return { status: 200, body: { volunteers: volunteers.get(org.id) ?? [] } };
     }
 
     if (method === 'POST' && path === '/api/registry/org/volunteers/add') {
-      const org = checkOrg(body.token);
+      const org = await checkOrg(body.token);
       if (!org) return { status: 401, body: { error: 'Organisation session not active.' } };
       const res = addVolunteerForOrg(org, body as Partial<VolunteerInput>);
       if (!res.ok) return { status: 400, body: { error: res.error } };

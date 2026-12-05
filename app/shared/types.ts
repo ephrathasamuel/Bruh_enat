@@ -167,6 +167,8 @@ export interface CalendarHomeProps {
   onDeleteReminder(id: string): void;
   /** "My notes" in the menu. */
   onNotesRequested(): void;
+  /** One tap on "My notes": a plain notes page with nothing hidden (owner 6 Dec). */
+  onPlainNotes?(): void;
   /** The small emergency mark, styled as a date dot. The calendar never knows what it does. */
   onMarkTouched(): void;
   /** Ordinary calendar language setting (am, om, ti, en). */

@@ -82,7 +82,7 @@ export function AskAi({ Card, expectLeave }: { Card(p: { id: string }): React.Re
         {turns.map((x, i) => (
           <li key={i}>
             <p className="me">{x.q}</p>
-            {x.urgent && <><Card id="svc.991" /><Card id="svc.7711" /></>}
+            {x.urgent && <><Card id="svc.991" /><Card id="svc.907" /><Card id="svc.7711" /></>}
             <p>{x.error ? t('chat.unavailable') : x.answer}</p>
           </li>
         ))}

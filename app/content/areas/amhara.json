@@ -1,6 +1,259 @@
 {
-  "region": "amhara",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Amhara",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.amhara.15",
+      "name": "Dessie One Stop Centre (Government + UNICEF)",
+      "type": "medical",
+      "cityOrZone": "South Wollo, Dessie",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.fanamc.com/english/?p=37289"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "South Wollo"
+    },
+    {
+      "id": "area.amhara.20",
+      "name": "AWSAD Kombolcha shelter (launched 8 Aug 2024)",
+      "type": "shelter",
+      "cityOrZone": "South Wollo, Kombolcha",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.un.org/en/286852-un-women-partners-launch-shelters-gbvcrsv-survivors-amhara-tigray-regions"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "South Wollo"
+    },
+    {
+      "id": "area.amhara.22",
+      "name": "AWSAD Dessie safe house (2018, first in Amhara)",
+      "type": "shelter",
+      "cityOrZone": "South Wollo, Dessie",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/35734"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "South Wollo"
+    },
+    {
+      "id": "area.amhara.23",
+      "name": "Woldia temporary shelter (UN Women, CERF)",
+      "type": "shelter",
+      "cityOrZone": "North Wollo, Woldia",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "opened in the conflict, may be closed",
+      "sourceNamed": true,
+      "sources": [
+        "https://africa.unwomen.org/en/stories/interview/2024/11/addressing-the-huge-demand-for-services-by-survivors-of-violence-against-women-and-girls-in-ethiopia"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "North Wollo"
+    },
+    {
+      "id": "area.amhara.24",
+      "name": "Kobo temporary shelter (UN Women, CERF)",
+      "type": "shelter",
+      "cityOrZone": "North Wollo, Kobo",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "may be closed",
+      "sourceNamed": true,
+      "sources": [
+        "https://africa.unwomen.org/en/stories/interview/2024/11/addressing-the-huge-demand-for-services-by-survivors-of-violence-against-women-and-girls-in-ethiopia"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "North Wollo"
+    },
+    {
+      "id": "area.amhara.34",
+      "name": "EWLA Bahir Dar branch",
+      "type": "legal",
+      "cityOrZone": "Bahir Dar",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Bahir Dar"
+    },
+    {
+      "id": "area.amhara.49",
+      "name": "Bahir Dar University Free Legal Aid Center, main centre at Amhara Women's Association office",
+      "type": "legal",
+      "cityOrZone": "Bahir Dar",
+      "woreda": "Kebele 13",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "women, children, disabled, people with HIV",
+      "sourceNamed": true,
+      "sources": [
+        "https://bdu.edu.et/law/node/243"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Bahir Dar"
+    },
+    {
+      "id": "area.amhara.59",
+      "name": "EHRC Bahir Dar",
+      "type": "legal",
+      "cityOrZone": "Bahir Dar",
+      "woreda": "Dagmawi Menelik sub city, Kebele Fenote, Aregawyan Building",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/amhara/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Bahir Dar"
+    },
+    {
+      "id": "area.amhara.60",
+      "name": "EHRC Dessie",
+      "type": "legal",
+      "cityOrZone": "Dessie",
+      "woreda": "Menafesha sub city, in front of Lucy Hotel, Abay Bank Building 3rd floor",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/amhara/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Dessie"
+    },
+    {
+      "id": "area.amhara.91",
+      "name": "AWSAD supported safe shelters in Amhara",
+      "type": "shelter",
+      "cityOrZone": "Two locations not named",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Referral through the regional Bureau of Women, Children and Social Affairs",
+      "sourceNamed": true,
+      "sources": [
+        "https://esaro.unfpa.org/en/news/supporting-gbv-survivors-amhara-recover-and-build-resilience"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.amhara.93",
+      "name": "Women and Girls Friendly Spaces, five reported sites",
+      "type": "counselling",
+      "cityOrZone": "Debark, Debre Birhan, Dessie, Kombolcha, Nefas Mewcha",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Psychosocial support and referrals reported; intake details not given",
+      "sourceNamed": true,
+      "sources": [
+        "https://esaro.unfpa.org/en/news/supporting-gbv-survivors-amhara-recover-and-build-resilience"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Dessie"
+    },
+    {
+      "id": "area.amhara.102",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Bahir Dar",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Bahir Dar"
+    },
+    {
+      "id": "area.amhara.111",
+      "name": "Addis Ababa University Center for Human Rights free legal service",
+      "type": "legal",
+      "cityOrZone": "Debre Birhan",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal advice",
+      "sourceNamed": true,
+      "sources": [
+        "https://chr-aau.org/free-legal-service-centers/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Debre Birhan"
+    },
+    {
+      "id": "area.amhara.118",
+      "name": "Bahir Dar University Free Legal Aid Center",
+      "type": "legal",
+      "cityOrZone": "Bahir Dar",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; direct centre phone not listed on the page",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.bdu.edu.et/node/181"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Bahir Dar"
+    }
+  ]
 }

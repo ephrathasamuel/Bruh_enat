@@ -9,6 +9,8 @@ import { CalendarHome } from './calendar/CalendarHome';
 import { PinPad } from './pin/PinPad';
 import { CoverScreen } from './cover/CoverScreen';
 import { DiaryScreen } from './decoy/DiaryScreen';
+import { PlainNotes } from './notes/PlainNotes';
+import type { Row } from './ui/EditableList';
 import { SafetySpace } from './safety/SafetySpace';
 import { createEvidenceStore, createVoiceStore } from './vault/voice';
 import { AlarmStop } from './safety/AlarmStop';
@@ -25,11 +27,13 @@ const voice = createVoiceStore(store);
 const evidence = createEvidenceStore(store);
 const MIN_MS = 900;
 const REM_KEY = 'reminders';
+const NOTES_KEY = 'plain-notes';
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 type View =
   | { s: 'calendar' }
+  | { s: 'plain' }
   | { s: 'pin' }
   | { s: 'setup'; slot: 'A' | 'B'; first?: string; err?: string }
   | { s: 'cover'; session: CoverSession }
@@ -39,6 +43,7 @@ type View =
 export function App() {
   const [view, setView] = useState<View>({ s: 'calendar' });
   const [reminders, setReminders] = useState<CalendarReminder[]>([]);
+  const [notes, setNotes] = useState<Row[]>([]);
   const [lang, setLangState] = useState<Lang>(getLang());
   const attempt = useRef(0);
   const guards = useRef<Guards | null>(null);
@@ -60,10 +65,12 @@ export function App() {
   useEffect(() => {
     guards.current = installGuards({ onLock: lock, onQuickExit: quickExit });
     void store.get(REM_KEY).then((b) => { if (b) setReminders(JSON.parse(dec.decode(b)) as CalendarReminder[]); });
+    void store.get(NOTES_KEY).then((b) => { if (b) setNotes(JSON.parse(dec.decode(b)) as Row[]); });
     return () => guards.current?.dispose();
   }, [lock, quickExit]);
 
   const saveReminders = (next: CalendarReminder[]) => { setReminders(next); void store.put(REM_KEY, enc.encode(JSON.stringify(next))); };
+  const saveNotes = (next: Row[]) => { setNotes(next); void store.put(NOTES_KEY, enc.encode(JSON.stringify(next))); };
   const changeLang = (l: Lang) => { setTLang(l); setLangState(l); };
 
   const openNotes = async () => { setView((await vault.hasCoverPin()) ? { s: 'pin' } : { s: 'setup', slot: 'A' }); };
@@ -112,7 +119,10 @@ export function App() {
       screen = <CalendarHome reminders={reminders} lang={lang} onLangChange={changeLang}
         onAddReminder={(r) => saveReminders([...reminders, { ...r, id: newId() }])}
         onDeleteReminder={(id) => saveReminders(reminders.filter((r) => r.id !== id))}
-        onNotesRequested={() => void openNotes()} onMarkTouched={() => undefined} />;
+        onNotesRequested={() => void openNotes()} onPlainNotes={() => setView({ s: 'plain' })} onMarkTouched={() => undefined} />;
+      break;
+    case 'plain':
+      screen = <PlainNotes rows={notes} onChange={saveNotes} onExit={lock} />;
       break;
     case 'pin':
       screen = <PinPad purpose="notes" onSubmit={unlock} onCancel={lock}

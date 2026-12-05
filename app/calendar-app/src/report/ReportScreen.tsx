@@ -19,7 +19,10 @@ export function SyntheticBanner() {
   return <p>{t('demo')}</p>;
 }
 
-export function ReportForm({ session, onSent }: { session: SafetySession; onSent: (report: SentReport) => void }) {
+/** School or workplace mode (owner 6 Dec): the report goes only to the organisation whose code she typed. */
+export interface OrgTarget { partnerId: string; name: string; needs?: NeedArea[] }
+
+export function ReportForm({ session, onSent, org }: { session: SafetySession; onSent: (report: SentReport) => void; org?: OrgTarget }) {
   const controller = useRef<AbortController | null>(null);
   useEffect(() => {
     const lifetime = new AbortController();
@@ -27,13 +30,14 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
     return () => lifetime.abort();
   }, [session]);
   const [partners, setPartners] = useState<Recipient[]>([]);
-  const [partnerId, setPartnerId] = useState('');
-  const [needs, setNeeds] = useState<NeedArea[]>([]);
+  const [partnerId, setPartnerId] = useState(org?.partnerId ?? '');
+  const [needs, setNeeds] = useState<NeedArea[]>(org?.needs ?? []);
   const [harm, setHarm] = useState<HarmType[]>([]);
   const [age, setAge] = useState<AgeRange | ''>('');
   const [adult, setAdult] = useState(false);
   const [urgency, setUrgency] = useState<Urgency | ''>('');
-  const [contact, setContact] = useState<ContactRule | ''>('');
+  // No name or phone by default for school and workplace reports: the service waits for her to get in touch.
+  const [contact, setContact] = useState<ContactRule | ''>(org ? 'i-call' : '');
   const [number, setNumber] = useState('');
   const [time, setTime] = useState('');
   const [note, setNote] = useState('');
@@ -68,7 +72,9 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
     try {
       const response = await fetch('/api/partner/list', { cache: 'no-store', signal: controller.current?.signal });
       if (!response.ok) throw new Error('Partner list unavailable');
-      setPartners(await response.json() as Recipient[]);
+      const all = await response.json() as Recipient[];
+      // Organisation inboxes (org.*) are reached only by their code, never from the general list.
+      setPartners(org ? all.filter((p) => p.id === org.partnerId) : all.filter((p) => !p.id.startsWith('org.')));
     } catch {
       setMessage(t('loadFailed'));
     } finally {
@@ -141,7 +147,8 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
       <SyntheticBanner />
       <p>{t('noRealService')}</p>
       <p>{t('intro')}</p>
-      {partners.length === 0 ? <button type="button" disabled={busy} onClick={() => void loadPartners()}>{t('load')}</button> : <>
+      {org && <p><strong>{org.name}</strong></p>}
+      {org && partners.length > 0 ? null : partners.length === 0 ? <button type="button" disabled={busy} onClick={() => void loadPartners()}>{t('load')}</button> : <>
         <label htmlFor="private-recipient">{t('service')}</label>
         <select id="private-recipient" value={partnerId} onChange={(event) => {
           setPartnerId(event.target.value);

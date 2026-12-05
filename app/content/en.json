@@ -496,5 +496,7 @@
   "dir.need.health": "Health care",
   "dir.need.psychosocial": "Someone to talk to",
   "dir.need.legal": "Legal help",
-  "dir.need.safety": "A safe place"
+  "dir.need.safety": "A safe place",
+  "svc.907.name": "Ambulance 907 (Ethiopian Red Cross, free, 24 hours)",
+  "svc.939.name": "Fire and emergency 939 (Addis Ababa)"
 }

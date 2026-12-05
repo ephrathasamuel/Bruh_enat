@@ -28,6 +28,15 @@ export function Opportunities() {
       <h2>{t('opp.title')}</h2>
       <ol>{[1, 2, 3].map((i) => <li key={i}>{t(`opp.hint${i}`)}</li>)}</ol>
 
+      <h3>{t('biz.title')}</h3>
+      <p>{t('biz.text')}</p>
+      <ul className="places">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <li key={i} className="place card"><div><strong>{t(`biz.i${i}`)}</strong><span className="place-note">{t(`biz.h${i}`)}</span></div></li>
+        ))}
+      </ul>
+      <p className="what">{t('biz.tip')}</p>
+
       <h3>{t('opp.courseTitle')}</h3>
       <p>{t('opp.courseText')}</p>
       <form className="row" onSubmit={useCode}>

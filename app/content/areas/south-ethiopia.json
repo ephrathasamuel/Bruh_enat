@@ -1,6 +1,171 @@
 {
-  "region": "south-ethiopia",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "South Ethiopia",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.south-ethiopia.9",
+      "name": "Dilla University Referral Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Gedeo Zone, Dilla",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/106369",
+        "https://ethiopia.unfpa.org/en/news/gbv-survivors-receiving-integrated-response-services-part-unfpa-supported-programme"
+      ],
+      "foundBy": [
+        "claude",
+        "codex"
+      ],
+      "level2": "Gedeo"
+    },
+    {
+      "id": "area.south-ethiopia.14",
+      "name": "Jinka General Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "South Omo Zone, Jinka",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://amrefcanada.org/?p=2365"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "South Omo"
+    },
+    {
+      "id": "area.south-ethiopia.68",
+      "name": "EHRC Arba Minch (South Ethiopia)",
+      "type": "legal",
+      "cityOrZone": "Gamo Zone, Arba Minch",
+      "woreda": "Secha sub city, Asmara Building 1st floor",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/south-ethiopia-regional-state/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Gamo"
+    },
+    {
+      "id": "area.south-ethiopia.88",
+      "name": "Arbaminch General Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Arba Minch, Gamo Zone",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://eth.services-for-migrants-africa.com/en/core/providers/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Gamo"
+    },
+    {
+      "id": "area.south-ethiopia.92",
+      "name": "Safe House “Eurika”",
+      "type": "shelter",
+      "cityOrZone": "Arba Minch",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Referrals reportedly received from South Ethiopia zones and woredas",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/joint-unfpa%E2%80%93unicef-mission-reviews-impact-youth-protection-and-empowerment-program-south"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Arba Minch"
+    },
+    {
+      "id": "area.south-ethiopia.122",
+      "name": "South Ethiopia Police emergency",
+      "type": "hotline",
+      "cityOrZone": "Regional",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Listed as 24/7 emergency response by regional police",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.sep.gov.et/mr_contact.php"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.south-ethiopia.123",
+      "name": "South Ethiopia Police domestic violence hotline",
+      "type": "hotline",
+      "cityOrZone": "Regional",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Listed as 24/7 confidential support by regional police",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.sep.gov.et/mr_contact.php"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.south-ethiopia.124",
+      "name": "South Ethiopia Police child protection line",
+      "type": "hotline",
+      "cityOrZone": "Regional",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Listed for reporting child abuse",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.sep.gov.et/mr_contact.php"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.south-ethiopia.125",
+      "name": "South Ethiopia Police headquarters",
+      "type": "government office",
+      "cityOrZone": "Hawassa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Emergency service 24/7; administrative hours Monday to Friday, 8:00 to 17:00",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.sep.gov.et/mr_contact.php"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    }
+  ]
 }

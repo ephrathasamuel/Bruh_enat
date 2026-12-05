@@ -37,8 +37,8 @@ const DOORS: Door[] = [
 
 const NEXT = [
   {
-    name: 'Anonymous reporting for schools and workplaces',
-    text: 'Each university or employer gets its own private inbox. A student or worker reports without a name and keeps a code to check for replies. The organisation pays a yearly licence with training; the person reporting never pays. Ethiopian labour law already bans sexual harassment at work, so employers need a safe channel.',
+    name: 'Anonymous reporting for schools and workplaces (built, demo)',
+    text: 'Each university or employer gets its own code and private inbox. A student or worker reports without a name or phone number and keeps a code to check for replies; staff answer in the partner inbox. Try it: in her space open School or work report and use SCHOOL-DEMO-01 or WORK-DEMO-01. The organisation pays a yearly licence with training.',
   },
   {
     name: 'Her own money, with a bank',
@@ -46,12 +46,20 @@ const NEXT = [
   },
   {
     name: 'Courses: the basics stay free',
-    text: 'Safety and money basics are free forever. Longer courses (skills, business, rights) come from checked partners: banks, NGOs and colleges. Creators share the income instead of paying to upload, so honest trainers are not priced out and nobody can buy access to her. Survivors get seats through vouchers from NGOs, banks and employers; she enters a code, and never pays inside her app.',
+    text: 'Safety, rights and money basics are free forever. Extra courses on this area and on women’s money and business come from checked creators: they pay a 1,000 birr upload fee (waived for vetted women led groups and nonprofits) and keep 70% of net course income; the platform keeps 30%. Every course passes a safety review. She never pays inside her app: she opens a course with a seat code from an NGO, bank or employer, or bought on a neutral public site. Creators start on the registration page, tab Teach a course.',
   },
   {
     name: 'What other women did',
     text: 'Short true to life stories she can read: how a savings group helped, how legal aid worked. She can send her own story; it is reviewed and shown without names or places, with no replies or messages. (In the demo every story is fictional.)',
   },
+];
+
+const SELL: { name: string; who: string; price: string }[] = [
+  { name: 'Institution licence: partner inbox, referral tools, service status', who: 'Universities, employers, NGOs, health bureaus', price: 'ETB 100,000 to 300,000 a year' },
+  { name: 'Anonymous reporting for a school or workplace', who: 'Universities, colleges, factories, industrial parks', price: 'ETB 30,000 to 100,000 a year, added to a licence' },
+  { name: 'Setup and staff training', who: 'Every new institution', price: 'ETB 50,000 to 150,000 once' },
+  { name: 'Course marketplace', who: 'Trainers, colleges, banks, NGOs', price: '1,000 birr upload fee (waived for women led groups), 70% to the creator, 30% to us' },
+  { name: 'Sponsored seats and USSD sessions', who: 'Enat Bank and other lenders (CSR), donors', price: 'Per seat or per session; no data about her is ever shared' },
 ];
 
 const FACTS: { text: string; source: string; href: string }[] = [
@@ -86,6 +94,13 @@ export function GuidePage() {
       <ul className="guide-next">
         {NEXT.map((n) => <li key={n.name} className="guide-card"><h3>{n.name}</h3><p>{n.text}</p></li>)}
       </ul>
+
+      <h2>What we sell</h2>
+      <p>Her app stays free and unbranded forever. Money comes from institutions and partners. Planning prices from our research (Codex and Copilot, 6 Dec), to be tested in pilots.</p>
+      <ul className="guide-doors">
+        {SELL.map((x) => <li key={x.name} className="guide-card"><h3>{x.name}</h3><p>{x.who}</p><p><strong>{x.price}</strong></p></li>)}
+      </ul>
+      <p>With Enat Bank and lenders (Michu, Siinqee, VisionFund): she chooses to ask a women desk officer to call her; savings first, an account in her name only, no SMS alerts sent home. Nothing about her reports ever goes to a bank, employer or school.</p>
 
       <h2>Who keeps it free for her</h2>
       <ol className="guide-pay">

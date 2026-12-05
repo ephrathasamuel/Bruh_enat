@@ -58,8 +58,8 @@ export function SafetyPlanScreen({ data, onData, expectLeave }: SafetyScreenProp
       <SendToPerson plan={dirty ? undefined : data.plan} expectLeave={expectLeave} />
       <h2>{t('plan.placeTitle')}</h2>
       {text('place', 'plan.place')}
-      <fieldset>
-        <legend>{t('plan.ready')}</legend>
+      <h2 id="plan-ready-h" className="section-title">{t('plan.ready')}</h2>
+      <fieldset aria-labelledby="plan-ready-h" className="after-title">
         {READY_ITEMS.map((item) => (
           <label key={item} className="check">
             <input type="checkbox" checked={plan.ready?.includes(item) ?? false} onChange={() => set(toggleReady(plan, item))} />

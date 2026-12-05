@@ -1,8 +1,10 @@
+import { setAboutLang } from '../ui/about';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { decryptReport, encryptReport, unwrapPrivateKey, type CaseState, type DeclineReason, type Envelope, type ReportPayload, type WrappedKey } from '../../../shared/report';
 import { referralServices, referralSummary, referralTargets } from '../../../shared/partner-workflow';
 import type { AccessEntry } from '../../../shared/report-store';
-import { t } from './strings';
+import { setPartnerLang, t, type PartnerLang } from './strings';
+import { onAssistLang, savedAssistLang } from '../shell/assist';
 import { OscBoard } from './OscBoard';
 import { PageTools } from '../ui/PageTools';
 import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
@@ -34,7 +36,14 @@ async function request<T>(route: string, body?: Record<string, unknown>): Promis
   return await response.json() as T;
 }
 
+const PARTNER_LANGS: ReadonlyArray<readonly [PartnerLang, string]> = [['am', 'አማርኛ'], ['om', 'Afaan Oromoo'], ['ti', 'ትግርኛ'], ['so', 'Af Soomaali'], ['en', 'English']];
+
 export function PartnerApp() {
+  const [lang, setLang] = useState<PartnerLang>(() => savedAssistLang() ?? 'en');
+  useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
+  setPartnerLang(lang);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => setAboutLang(lang), [lang]);
   const [session, setSession] = useState<Session | null>(null);
   const [notice, setNotice] = useState('');
   const generation = useRef(0);
@@ -83,7 +92,7 @@ export function PartnerApp() {
 
   return (
     <main className="partner-shell">
-      <div className="staff-top"><h1 tabIndex={-1} ref={title}>{t('title')}</h1><PageTools words={STAFF_TOOL_WORDS.en} /></div>
+      <div className="staff-top"><h1 tabIndex={-1} ref={title}>{t('title')}</h1><PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={PARTNER_LANGS} onLang={(l: PartnerLang) => setLang(l)} /></div>
       <p>{t('demo')}</p>
       {notice && <p role="status">{notice}</p>}
       {session ? <Inbox key={session.token} session={session} onExpire={() => clearSession(session.token, t('expired'))} onSignOut={() => void signOut(session)} />
@@ -101,6 +110,8 @@ export function PartnerApp() {
 const DEMO_SERVICES: Array<Pick<Service, 'id' | 'name'>> = [
   { id: 'svc.ewla', name: 'Sample legal aid service (DEMO, not a real service)' },
   { id: 'demo.osc', name: 'Sample Zone One Stop Centre (SYNTHETIC)' },
+  { id: 'org.school', name: 'Sample college gender office (SYNTHETIC, school reports)' },
+  { id: 'org.work', name: 'Sample factory safe desk (SYNTHETIC, workplace reports)' },
 ];
 
 function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {

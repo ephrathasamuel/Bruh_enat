@@ -1,6 +1,115 @@
 {
-  "region": "gambella",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Gambella",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.gambella.31",
+      "name": "UNFPA women friendly space, Gambella",
+      "type": "counselling",
+      "cityOrZone": "Gambella town",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "2018, may have moved",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/36529"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Gambella city"
+    },
+    {
+      "id": "area.gambella.35",
+      "name": "EWLA Gambella branch",
+      "type": "legal",
+      "cityOrZone": "Gambella",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Gambella city"
+    },
+    {
+      "id": "area.gambella.65",
+      "name": "EHRC Gambella",
+      "type": "legal",
+      "cityOrZone": "Gambella",
+      "woreda": "across Mobil, next to Wibur Primary and Secondary School",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/gambella/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Gambella city"
+    },
+    {
+      "id": "area.gambella.87",
+      "name": "Gambella One Stop Centre, Gambella General Hospital",
+      "type": "medical",
+      "cityOrZone": "Gambella",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Linked regional call centre provides counselling and confidential referral; number not found in source",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/unfpa-supported-toll-free-call-centre-launched-gambella-region"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Gambella city"
+    },
+    {
+      "id": "area.gambella.99",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Gambella",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Gambella city"
+    },
+    {
+      "id": "area.gambella.127",
+      "name": "Gambella regional GBV and health call centre",
+      "type": "hotline",
+      "cityOrZone": "Gambella General Hospital",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Counselling and referral reported in Amharic, Agnuwa and Nuer; current status unknown",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/unfpa-supported-toll-free-call-centre-launched-gambella-region"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Gambella city"
+    }
+  ]
 }

@@ -1,6 +1,169 @@
 {
-  "region": "afar",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Afar",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.afar.6",
+      "name": "Berhale Primary Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Zone 2",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/unfpa-handed-over-supplies-one-stop-centre-berhale-hospital"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Kilbet Rasu (Zone 2)"
+    },
+    {
+      "id": "area.afar.7",
+      "name": "Dubti General Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Zone 1",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://amref.org/news/usaid-transform-health-developing-regions-program-launches-gbv-one-stop-centre-afar-region/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.8",
+      "name": "Chifra Hospital One Stop Center",
+      "type": "medical",
+      "cityOrZone": "Zone 1",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/106369"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.17",
+      "name": "Abala Hospital One Stop Centre (same EU project)",
+      "type": "medical",
+      "cityOrZone": "Zone 2, Abala",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": false,
+      "sources": [
+        "https://www.eeas.europa.eu/delegations/ethiopia/adwa-and-abala-hospitals-rehabilitation-project-ethiopia_en"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Kilbet Rasu (Zone 2)"
+    },
+    {
+      "id": "area.afar.29",
+      "name": "WGFS at Chifra Primary Hospital (temporary)",
+      "type": "counselling",
+      "cityOrZone": "Zone 1",
+      "woreda": "Chifra",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/152182"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.38",
+      "name": "EWLA Semera branch",
+      "type": "legal",
+      "cityOrZone": "Semera",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.64",
+      "name": "EHRC Semera (Afar)",
+      "type": "legal",
+      "cityOrZone": "Semera",
+      "woreda": "beside Immigration and Citizenship Service branch, in front of Ruftana Hotel",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/afar/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.94",
+      "name": "Women and Girls Friendly Space, Chifra Hospital",
+      "type": "counselling",
+      "cityOrZone": "Chifra",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.un.org/en/323711-women-and-girls-friendly-spaces-transform-lives-conflict-affected-women-and-girls"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    },
+    {
+      "id": "area.afar.100",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Semera",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Awsi Rasu (Zone 1)"
+    }
+  ]
 }

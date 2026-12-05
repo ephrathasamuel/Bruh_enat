@@ -1,6 +1,319 @@
 {
-  "region": "addis-ababa",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Addis Ababa",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.addis-ababa.18",
+      "name": "AWSAD head office and Addis safe house",
+      "type": "shelter",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "AWSAD says it runs 6 safe houses; no locations on site",
+      "sourceNamed": false,
+      "sources": [
+        "https://awsadethiopia.org.et/contact/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.55",
+      "name": "Addis Ababa University legal aid, 6 Kilo campus",
+      "type": "legal",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "UNHCR page: refugees must show refugee document; AAU also serves locals",
+      "sourceNamed": true,
+      "sources": [
+        "https://help.unhcr.org/ethiopia/services/legal/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.56",
+      "name": "Legal aid centre at Federal High Court, Lideta",
+      "type": "legal",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "Lideta",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://help.unhcr.org/ethiopia/services/legal/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Lideta"
+    },
+    {
+      "id": "area.addis-ababa.58",
+      "name": "EHRC head office + report line",
+      "type": "legal / hotline",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "Sunshine Tower No. 5, Meskel Square, Bole Road next to Hyatt Regency",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/contact-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.71",
+      "name": "Ministry of Women and Social Affairs (MoWSA) head office",
+      "type": "government office",
+      "cityOrZone": "4 Kilo, behind Tourist Hotel",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "site has no regional office list (\"Regional Offices\" link is empty)",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.mowsa.gov.et/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.73",
+      "name": "Ambulance (Red Cross, Addis Ababa)",
+      "type": "hotline",
+      "cityOrZone": "",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "UK travel advice lists 911 for police and 907 for Addis ambulance; Ethiopian source not found",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.75",
+      "name": "Addis Ababa sub city police \"Children and Women\" units",
+      "type": "safety",
+      "cityOrZone": "sub city police departments",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "UNFPA equipped units in two sub cities; names of sub cities not given",
+      "sourceNamed": false,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/50752"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.77",
+      "name": "Gandhi Memorial Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free services for rape and sexual assault at One Stop Centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault",
+        "https://ethiopia.unfpa.org/en/news/canadian-minister-international-cooperation-visits-unfpa-supported-one-stop-center-gandhi"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.78",
+      "name": "St. Paul’s Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free services for rape and sexual assault at One Stop Centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.79",
+      "name": "Menelik II Comprehensive Specialized Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free services for rape and sexual assault at One Stop Centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.80",
+      "name": "Tirunesh Beijing General Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free services for rape and sexual assault at One Stop Centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.81",
+      "name": "Abebech Gobena MCH Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free services for rape and sexual assault at One Stop Centres",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.gov.uk/government/publications/ethiopia-information-for-survivors-of-rape-and-sexual-assault/ethiopia-information-for-survivors-of-rape-and-sexual-assault"
+      ],
+      "foundBy": [
+        "codex",
+        "copilot"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.98",
+      "name": "Ethiopian Women Lawyers’ Association head office",
+      "type": "legal",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "7711 is described as toll free; head office hours not found",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.108",
+      "name": "Addis Ababa University Center for Human Rights free legal service",
+      "type": "legal",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal advice for vulnerable people",
+      "sourceNamed": true,
+      "sources": [
+        "https://chr-aau.org/free-legal-service-centers/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.121",
+      "name": "Addis Ababa Police Commission emergency",
+      "type": "hotline",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Police emergency page lists this number",
+      "sourceNamed": true,
+      "sources": [
+        "https://addispolice.gov.et/emergency"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.130",
+      "name": "Addis Ababa Bureau of Women, Children and Social Affairs",
+      "type": "government office",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://aawcsa.gov.et/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": ""
+    },
+    {
+      "id": "area.addis-ababa.143",
+      "name": "MSI Ethiopia support office",
+      "type": "counselling",
+      "cityOrZone": "Addis Ababa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Sexual and reproductive health services; office address and phone published",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.msichoices.org/what-we-do/where-we-work/ethiopia/"
+      ],
+      "foundBy": [
+        "copilot"
+      ],
+      "level2": ""
+    }
+  ]
 }

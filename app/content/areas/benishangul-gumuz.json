@@ -1,6 +1,79 @@
 {
-  "region": "benishangul-gumuz",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Benishangul Gumuz",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.benishangul-gumuz.28",
+      "name": "Mujejeguwa Loka Women Development Association (MLWDA) safe house",
+      "type": "shelter",
+      "cityOrZone": "Metekel Zone, Gilgel Beles",
+      "woreda": "Mandura",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "up to 100 women; also serves Assosa zuria",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/node/26110"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Metekel"
+    },
+    {
+      "id": "area.benishangul-gumuz.36",
+      "name": "EWLA Asosa branch",
+      "type": "legal",
+      "cityOrZone": "Asosa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Asosa"
+    },
+    {
+      "id": "area.benishangul-gumuz.67",
+      "name": "EHRC Assosa",
+      "type": "legal",
+      "cityOrZone": "Assosa",
+      "woreda": "Woreda 1, across Electric Corporation branch office",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/benishangul-gumuz/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Asosa"
+    },
+    {
+      "id": "area.benishangul-gumuz.105",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Assosa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Asosa"
+    }
+  ]
 }

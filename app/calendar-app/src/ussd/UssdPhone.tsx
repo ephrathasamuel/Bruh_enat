@@ -1,3 +1,4 @@
+import { setAboutLang } from '../ui/about';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { onAssistLang, savedAssistLang } from '../shell/assist';
 import { makeCode } from '../../../shared/report';
@@ -108,6 +109,15 @@ const languageNames: { code: UssdLang; name: string }[] = [
   { code: 'ti', name: 'ትግርኛ' }, { code: 'so', name: 'Soomaali' }, { code: 'en', name: 'English' },
 ];
 const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+// Language inside the phone menu too (owner 6 Dec): root option 4 opens a language list, like a real USSD menu.
+const LANG_WORD: Record<UssdLang, string> = { en: 'Language', am: 'ቋንቋ', om: 'Afaan', ti: 'ቋንቋ', so: 'Luqadda' };
+const DELETE_ONE: Record<UssdLang, string> = { en: 'Delete one', am: 'አንድ አጥፋ', om: 'Tokko haqi', ti: 'ሓደ ደምስስ', so: 'Mid tirtir' };
+const langNode = (lang: UssdLang): UssdNode => ({
+  id: 'language', text: [LANG_WORD[lang], ...languageNames.map((l, i) => `${i + 1} ${l.name}`), '0 ←'].join('\n'),
+});
+const withLanguage = (root: UssdNode, lang: UssdLang): UssdNode => ({ ...root, text: `${root.text}\n4 ${LANG_WORD[lang]}` });
+// A language chosen in the phone menu opens the new menu at once (the page re-creates the phone for the new language).
+let reopen = false;
 
 type PhoneSession = { node: UssdNode; deadline: number; reference: string };
 
@@ -116,11 +126,15 @@ export function nextNode(lang: UssdLang, node: UssdNode, key: string): UssdNode 
   return menu ? lookupNode(menu, node, key) : null;
 }
 
-export function UssdPhone({ lang }: { lang: UssdLang }) {
+export function UssdPhone({ lang, onLang }: { lang: UssdLang; onLang?(l: UssdLang): void }) {
   const menu = menus?.[lang];
   const [input, setInput] = useState('');
   const [contact, setContact] = useState('');
-  const [phone, setPhone] = useState<PhoneSession | null>(null);
+  const [phone, setPhone] = useState<PhoneSession | null>(() => {
+    if (!reopen || !menu?.root) return null;
+    reopen = false;
+    return { node: menu.root, reference: makeCode(), deadline: Date.now() + SCREEN_MS };
+  });
   const [finished, setFinished] = useState(false);
   const [notice, setNotice] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -171,6 +185,21 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
       setNotice('');
       return;
     }
+    if (phone.node.id === 'root' && typed === '4') {
+      setPhone({ ...phone, node: langNode(lang), deadline: Date.now() + SCREEN_MS });
+      setInput(''); setNotice('');
+      return;
+    }
+    if (phone.node.id === 'language') {
+      if (typed === '0') { setPhone({ ...phone, node: menu.root, deadline: Date.now() + SCREEN_MS }); setInput(''); setNotice(''); return; }
+      const picked = languageNames[Number(typed) - 1];
+      if (!picked) { setNotice(t(lang, 'invalidOption')); return; }
+      setInput(''); setNotice('');
+      if (picked.code === lang) { setPhone({ ...phone, node: menu.root, deadline: Date.now() + SCREEN_MS }); return; }
+      reopen = true;
+      onLang?.(picked.code);
+      return;
+    }
     const next = contactStep(menu, phone.node, typed, contact);
     if (!next) {
       setNotice(t(lang, 'invalidOption'));
@@ -185,7 +214,8 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
 
   if (!menu?.root) return <p role="status">{t(lang, 'missing')}</p>;
 
-  const screenText = phone?.node.id === 'talk' ? verifiedReferralText(phone.node.text, allowedNumbers) : phone?.node.text;
+  const screenText = phone?.node.id === 'talk' ? verifiedReferralText(phone.node.text, allowedNumbers)
+    : phone?.node.id === 'root' ? withLanguage(phone.node, lang).text : phone?.node.text;
   return <div className="ussd-phone">
     <p className="ussd-screen" role="status" lang={lang}>
       {phone ? (screenText ? fillScreen(screenText, phone.reference, contact) : t(lang, 'referralsUnavailable')) : t(lang, 'prompt')}
@@ -201,6 +231,7 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
           {keys.map((key) => <button type="button" key={key} onClick={() => setInput((value) => (value + key).slice(0, 13))}>{key}</button>)}
         </div>
         <div className="ussd-actions">
+          <button type="button" className="ussd-del" onClick={() => setInput((value) => value.slice(0, -1))} disabled={!input} aria-label={DELETE_ONE[lang]}>⌫</button>
           <button type="submit" disabled={!input}>{t(lang, 'submit')}</button>
           <button type="button" onClick={restart}>{t(lang, 'end')}</button>
         </div>
@@ -211,11 +242,12 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
 export function UssdDemo() {
   const [lang, setLang] = useState<UssdLang>(() => savedAssistLang() ?? 'en');
   useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
+  useEffect(() => setAboutLang(lang), [lang]);
   const langs = languageNames.map(({ code, name }) => [code, name] as const);
   return <main className="ussd-demo" lang={lang}>
     <div className="staff-top"><h1>{t(lang, 'title')}</h1><PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={langs} onLang={(l) => setLang(l)} /></div>
     <p>{t(lang, 'licence')}</p>
     <p>{t(lang, 'synthetic')}</p>
-    <UssdPhone key={lang} lang={lang} />
+    <UssdPhone key={lang} lang={lang} onLang={setLang} />
   </main>;
 }

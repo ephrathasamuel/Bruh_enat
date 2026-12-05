@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { currentLook, LOOKS, setLook, type Look } from '../shell/theme';
+import { Icon } from './Icon';
 
 // Language and look pickers for the top of every page, side by side, never overlapping.
 // Words come from the caller (each page has its own word list), so this works on her app and on staff pages.
@@ -18,7 +19,7 @@ export function PageTools<L extends string>({ words, lang, langs, onLang }: Prop
       {onLang && langs && (
         <label className="tool">
           <span className="sr">{words.language}</span>
-          <span className="tool-ic" aria-hidden="true">🌐</span>
+          <span className="tool-ic" aria-hidden="true"><Icon name="globe" size={18} /></span>
           <select value={lang} onChange={(e) => onLang(e.target.value as L)}>
             {langs.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
           </select>

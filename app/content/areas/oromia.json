@@ -1,6 +1,386 @@
 {
-  "region": "oromia",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Oromia",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.oromia.10",
+      "name": "Bule Hora Teaching Hospital One Stop Centre (police and prosecutor based on site)",
+      "type": "medical",
+      "cityOrZone": "West Guji Zone, Bule Hora",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.unfpa.org/news/supporting-survivors-sexual-assault-ethiopia-and-working-stop-violence-it-starts"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Guji"
+    },
+    {
+      "id": "area.oromia.11",
+      "name": "Adama Hospital One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "East Shewa, Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.unicef.org/ethiopia/stories/providing-coordinated-response-survivors-sexual-violence-oromia-region"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "East Shewa"
+    },
+    {
+      "id": "area.oromia.12",
+      "name": "Shashemene One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "West Arsi, Shashemene",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.unicef.org/ethiopia/stories/providing-coordinated-response-survivors-sexual-violence-oromia-region"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Arsi"
+    },
+    {
+      "id": "area.oromia.13",
+      "name": "Jimma One Stop Centre",
+      "type": "medical",
+      "cityOrZone": "Jimma",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "free",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.unicef.org/ethiopia/stories/providing-coordinated-response-survivors-sexual-violence-oromia-region"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Jimma"
+    },
+    {
+      "id": "area.oromia.19",
+      "name": "AWSAD Adama safe house (first in Oromia, 2011)",
+      "type": "shelter",
+      "cityOrZone": "East Shewa, Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "food, medical, legal, counselling",
+      "sourceNamed": true,
+      "sources": [
+        "https://africa.unwomen.org/en/stories/interview/2024/11/addressing-the-huge-demand-for-services-by-survivors-of-violence-against-women-and-girls-in-ethiopia"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "East Shewa"
+    },
+    {
+      "id": "area.oromia.32",
+      "name": "EWLA Adama branch",
+      "type": "legal",
+      "cityOrZone": "Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Adama"
+    },
+    {
+      "id": "area.oromia.48",
+      "name": "HU legal aid, Mirab (West) Arsi Zone, woreda court branch",
+      "type": "legal",
+      "cityOrZone": "West Arsi",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Arsi"
+    },
+    {
+      "id": "area.oromia.50",
+      "name": "Ambo University Free Legal Service, main office (main campus gate)",
+      "type": "legal",
+      "cityOrZone": "West Shewa, Ambo",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "women, children, elderly and others",
+      "sourceNamed": true,
+      "sources": [
+        "https://ambou.edu.et/?p=3567"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "West Shewa"
+    },
+    {
+      "id": "area.oromia.51",
+      "name": "Ambo University legal aid at Ambo Woreda Court",
+      "type": "legal",
+      "cityOrZone": "West Shewa",
+      "woreda": "Ambo",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://ambou.edu.et/?p=3567"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "West Shewa"
+    },
+    {
+      "id": "area.oromia.52",
+      "name": "Ambo University legal aid near West Shoa High Court",
+      "type": "legal",
+      "cityOrZone": "West Shewa, Ambo",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://ambou.edu.et/?p=3567"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "West Shewa"
+    },
+    {
+      "id": "area.oromia.53",
+      "name": "Ambo University legal aid at Toke Kutaye Woreda Court",
+      "type": "legal",
+      "cityOrZone": "West Shewa",
+      "woreda": "Toke Kutaye",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "same",
+      "sourceNamed": true,
+      "sources": [
+        "https://ambou.edu.et/?p=3567"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "West Shewa"
+    },
+    {
+      "id": "area.oromia.54",
+      "name": "Jimma University School of Law Free Legal Aid Center (11 centres incl. Setema woreda, 2021)",
+      "type": "legal",
+      "cityOrZone": "Jimma",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "needy people in and around Jimma",
+      "sourceNamed": true,
+      "sources": [
+        "https://ju.edu.et/law-and-governance/?p=2861",
+        "https://ejhs.ju.edu.et/index.php/jlaw/article/view/3513"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Jimma"
+    },
+    {
+      "id": "area.oromia.61",
+      "name": "EHRC Jimma (Oromia)",
+      "type": "legal",
+      "cityOrZone": "Jimma",
+      "woreda": "Kebele Awetu Mendara, next to Jimma Zone High Court, Abune Estifanos Building",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ehrc.org/regions/oromia/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Jimma"
+    },
+    {
+      "id": "area.oromia.84",
+      "name": "Adama One Stop Centre, Adama Hospital",
+      "type": "medical",
+      "cityOrZone": "Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://data.unhcr.org/es/documents/download/66785"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Adama"
+    },
+    {
+      "id": "area.oromia.85",
+      "name": "Jimma One Stop Centre, Jimma University",
+      "type": "medical",
+      "cityOrZone": "Jimma",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://data.unhcr.org/es/documents/download/66785"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Jimma"
+    },
+    {
+      "id": "area.oromia.96",
+      "name": "Women and Girls Friendly Space",
+      "type": "counselling",
+      "cityOrZone": "Chinaksen",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ethiopia.unfpa.org/en/news/fulfilling-protection-needs-women-and-girls-affected-conflict-and-drought-oromia-ethiopia"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "East Hararghe"
+    },
+    {
+      "id": "area.oromia.97",
+      "name": "Women and Girls Friendly Spaces, two named towns",
+      "type": "counselling",
+      "cityOrZone": "Dilla, Gedeo Zone; Bule Hora, West Guji Zone",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Safe psychosocial and sexual and reproductive health services reported",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.dsw.org/en/dsw-ethiopia-pilots-woman-girls-friendly-spaces/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Guji"
+    },
+    {
+      "id": "area.oromia.104",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Adama"
+    },
+    {
+      "id": "area.oromia.109",
+      "name": "Addis Ababa University Center for Human Rights free legal service",
+      "type": "legal",
+      "cityOrZone": "Adama",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal advice",
+      "sourceNamed": true,
+      "sources": [
+        "https://chr-aau.org/free-legal-service-centers/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Adama"
+    },
+    {
+      "id": "area.oromia.117",
+      "name": "Hawassa University Free Legal Aid Center, Mirab Arsi branch",
+      "type": "legal",
+      "cityOrZone": "Mirab Arsi Zone",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Free legal aid; current operation should be confirmed",
+      "sourceNamed": true,
+      "sources": [
+        "https://www.hu.edu.et/free-legal-aid-service"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Arsi"
+    },
+    {
+      "id": "area.oromia.137",
+      "name": "Jimma University Free Legal Aid Center",
+      "type": "legal",
+      "cityOrZone": "Jimma",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Official page found, contact and active locations not confirmed in this search",
+      "sourceNamed": false,
+      "sources": [
+        "https://ju.edu.et/law-and-governance/free-legal-aid/"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Jimma"
+    }
+  ]
 }

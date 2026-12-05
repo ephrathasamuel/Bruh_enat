@@ -14,20 +14,19 @@ interface Props {
   onNew(text: string): Row;
   /** Every change of the add box (the cover's hidden door listens here). */
   onTyping?(text: string): void;
-  /** Before adding: true means the text was used (the hidden door opened), so it is never saved. */
-  beforeAdd?(text: string): Promise<boolean>;
+  /** True means Add does nothing for this text: it stays in the box and is never saved (the cover's door). */
+  holdAdd?(text: string): boolean;
 }
 
-export function EditableList({ rows, newKey, emptyKey, checkable, onChange, onNew, onTyping, beforeAdd }: Props) {
+export function EditableList({ rows, newKey, emptyKey, checkable, onChange, onNew, onTyping, holdAdd }: Props) {
   const [text, setText] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const add = async () => {
+  const add = () => {
     const v = text.trim();
-    if (!v) return;
+    if (!v || holdAdd?.(v)) return;
     setText('');
     onTyping?.('');
-    if (beforeAdd && (await beforeAdd(v))) return;
     onChange([...rows, onNew(v)]);
   };
   const save = (id: string) => { const v = draft.trim(); if (v) onChange(rows.map((r) => (r.id === id ? { ...r, text: v } : r))); setEditing(null); };
@@ -60,7 +59,7 @@ export function EditableList({ rows, newKey, emptyKey, checkable, onChange, onNe
           ))}
         </ul>
       )}
-      <form className="row" onSubmit={(e) => { e.preventDefault(); void add(); }}>
+      <form className="row" onSubmit={(e) => { e.preventDefault(); add(); }}>
         <label htmlFor="new-in" className="sr">{t(newKey)}</label>
         <input id="new-in" {...FIELD} value={text} placeholder={t(newKey)} onChange={(e) => { setText(e.target.value); onTyping?.(e.target.value); }} />
         <button type="submit">{t('cover.add')}</button>

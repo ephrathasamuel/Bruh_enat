@@ -1,6 +1,61 @@
 {
-  "region": "dire-dawa",
-  "packVersion": 1,
-  "note": "Synthetic directory pack. Area details require partner verification before use.",
-  "entries": []
+  "region": "Dire Dawa",
+  "packVersion": "2026-12-01",
+  "note": "Researched public listings (Dec 2026). Phone numbers removed until checked by phone.",
+  "entries": [
+    {
+      "id": "area.dire-dawa.39",
+      "name": "EWLA Dire Dawa branch",
+      "type": "legal",
+      "cityOrZone": "Dire Dawa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/about-us/"
+      ],
+      "foundBy": [
+        "claude"
+      ],
+      "level2": "Dire Dawa city (urban kebeles)"
+    },
+    {
+      "id": "area.dire-dawa.83",
+      "name": "Dire Dawa One Stop Centre, Dilchora Hospital",
+      "type": "medical",
+      "cityOrZone": "Dire Dawa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "",
+      "sourceNamed": true,
+      "sources": [
+        "https://data.unhcr.org/es/documents/download/66785"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Dire Dawa city (urban kebeles)"
+    },
+    {
+      "id": "area.dire-dawa.106",
+      "name": "EWLA regional branch",
+      "type": "legal",
+      "cityOrZone": "Dire Dawa",
+      "woreda": "",
+      "phoneVerified": false,
+      "checkedOn": null,
+      "costOrHours": "Contact branch or 7711",
+      "sourceNamed": true,
+      "sources": [
+        "https://ewla-et.org/wp-content/uploads/2023/10/NDI-Policy-Brief-Booklet.pdf"
+      ],
+      "foundBy": [
+        "codex"
+      ],
+      "level2": "Dire Dawa city (urban kebeles)"
+    }
+  ]
 }

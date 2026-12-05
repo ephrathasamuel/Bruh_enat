@@ -1,6 +1,12 @@
-export const t = (key: keyof typeof strings) => strings[key];
+import { PARTNER_WORDS } from './strings-i18n';
 
-const strings = {
+// Page words in 5 languages (owner 6 Dec). The page sets the language before it draws; English fills any gap.
+export type PartnerLang = 'en' | 'am' | 'om' | 'ti' | 'so';
+let current: PartnerLang = 'en';
+export const setPartnerLang = (l: PartnerLang): void => { current = l; };
+export const t = (key: keyof typeof strings): string => (current === 'en' ? undefined : PARTNER_WORDS[current]?.[key]) ?? strings[key];
+
+export const strings = {
   title: 'Partner inbox',
   demo: 'Rehearsal only. Use fictional information and the demo accounts.',
   intro: 'Choose the service, then type the username and password. The demo logins are at the bottom of this page.',
