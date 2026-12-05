@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Neighbourhood News (SYNTHETIC DEMO)</title>
+    <style>
+      /* This is a pretend host website. Its own loud styles prove the widget is not affected by them. */
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #eef1f4; color: #222; }
+      header { background: #7a1f2b; color: #fff; padding: 14px 16px; }
+      header h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.02em; }
+      header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
+      nav { background: #5b1620; padding: 8px 16px; display: flex; gap: 16px; flex-wrap: wrap; }
+      nav a { color: #ffd9de; font-size: 0.95rem; }
+      main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+      @media (min-width: 900px) { main { grid-template-columns: minmax(0, 1fr) 380px; } }
+      article { background: #fff; padding: 16px; border-radius: 4px; margin-bottom: 16px; }
+      article h2 { margin-top: 0; font-size: 1.25rem; color: #7a1f2b; }
+      .tag { display: inline-block; background: #ffe08a; padding: 2px 8px; font: bold 0.75rem sans-serif; text-transform: uppercase; }
+      aside h2 { font-size: 1.05rem; margin: 0 0 8px; font-family: sans-serif; text-transform: uppercase; color: #5b1620; }
+      /* Hostile global rules a real site might have: the widget must look the same anyway. */
+      button { background: hotpink; font-size: 30px; }
+      h1, h2, h3 { text-transform: uppercase; }
+      footer { text-align: center; padding: 24px 16px; font-size: 0.85rem; color: #555; }
+      .demo-note { background: #fff7d6; border: 1px dashed #b08900; padding: 10px 12px; font: 0.9rem sans-serif; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Neighbourhood News</h1>
+      <p>Stories from around the block. Synthetic demo page, not a real site.</p>
+    </header>
+    <nav aria-label="Sections">
+      <a href="#">Local</a><a href="#">Markets</a><a href="#">Sport</a><a href="#">Community</a>
+    </nav>
+    <main>
+      <div>
+        <p class="demo-note">Demo: this pretend news page shows how any website can add the Learn panel with two lines of HTML.</p>
+        <article>
+          <span class="tag">Community</span>
+          <h2>New reading corner opens at the youth centre</h2>
+          <p>Volunteers painted shelves and donated more than two hundred books. The corner is open every afternoon after school, and older students will help younger ones with homework on Saturdays.</p>
+        </article>
+        <article>
+          <span class="tag">Markets</span>
+          <h2>Vegetable prices steady this week</h2>
+          <p>Traders at the morning market said onions and tomatoes cost about the same as last week. A cooperative of small farmers plans a second stall near the bus stop next month.</p>
+        </article>
+        <article>
+          <span class="tag">Sport</span>
+          <h2>Mixed relay team wins the district fun run</h2>
+          <p>A team of four neighbours, two women and two men, finished first in the five kilometre relay. They thanked their families for sharing the chores while they trained.</p>
+        </article>
+      </div>
+      <aside>
+        <h2>Learn something new</h2>
+        <div id="aw-learn"></div>
+        <script src="/learn-embed.js" data-lang="en" data-theme="auto" async></script>
+      </aside>
+    </main>
+    <footer>Neighbourhood News is a synthetic demo page. All stories are invented.</footer>
+  </body>
+</html>

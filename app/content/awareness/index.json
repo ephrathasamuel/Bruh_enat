@@ -1,0 +1,43 @@
+{
+  "_note": "Structure of the public awareness Learn widget. Words live in en.json, am.json, om.json, ti.json, so.json in this folder. Help lines are ids from content/services.json (verified only).",
+  "languages": [
+    { "code": "en", "name": "English" },
+    { "code": "am", "name": "አማርኛ" },
+    { "code": "om", "name": "Afaan Oromoo" },
+    { "code": "ti", "name": "ትግርኛ" },
+    { "code": "so", "name": "Soomaali" }
+  ],
+  "help": ["svc.7711", "svc.991"],
+  "topics": [
+    { "id": "home", "icon": "home", "lessons": [
+      { "id": "home1", "slides": 4, "choices": ["pot", "people", "list"] },
+      { "id": "home2", "slides": 4, "choices": ["chat", "ear", "leaf"] },
+      { "id": "home3", "slides": 4, "choices": ["leaf", "home", "star"] }
+    ] },
+    { "id": "choice", "icon": "heart", "lessons": [
+      { "id": "choice1", "slides": 4, "choices": ["chat", "heart", "clock"] },
+      { "id": "choice2", "slides": 4, "choices": ["chat", "heart", "hands"] },
+      { "id": "choice3", "slides": 4, "choices": ["book", "ear", "leaf"] }
+    ] },
+    { "id": "rights", "icon": "book", "lessons": [
+      { "id": "rights1", "slides": 4, "choices": ["book", "clock", "heart"] },
+      { "id": "rights2", "slides": 4, "choices": ["list", "coin", "wallet"] },
+      { "id": "rights3", "slides": 4, "choices": ["home", "star", "clock"] }
+    ] },
+    { "id": "talk", "icon": "chat", "lessons": [
+      { "id": "talk1", "slides": 4, "choices": ["eye", "ear", "heart"] },
+      { "id": "talk2", "slides": 4, "choices": ["leaf", "sun", "chat"] },
+      { "id": "talk3", "slides": 4, "choices": ["people", "book", "chat"] }
+    ] },
+    { "id": "online", "icon": "phone", "lessons": [
+      { "id": "online1", "slides": 4, "choices": ["chat", "heart", "lock"] },
+      { "id": "online2", "slides": 4, "choices": ["lock", "clock", "heart"] },
+      { "id": "online3", "slides": 4, "choices": ["heart", "hand", "chat"] }
+    ] },
+    { "id": "friend", "icon": "people", "lessons": [
+      { "id": "friend1", "slides": 4, "choices": ["cup", "phone", "sun"] },
+      { "id": "friend2", "slides": 4, "choices": ["basket", "sun", "home"] },
+      { "id": "friend3", "slides": 4, "choices": ["chat", "people", "heart"] }
+    ] }
+  ]
+}

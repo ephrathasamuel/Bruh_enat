@@ -4,4 +4,5 @@
 13:47 | DONE | all | Lane C Task 6: audited and merged the available language strings. Main packs have no empty values or placeholder mismatches; strengthened t.test.ts to guard both.
 13:56 | DONE | all | Lane C Stretch 7: added ShareCard for help, private counsellor, and chat choices, integrated it into LearnPage views. Full npm run check passes: 10 files, 44 tests.
 14:06 | DONE | all | Lane C Stretch 8: added RegisteredPlaces, filters by region and zone, loads /api/registry/places only after the explicit button tap, uses tel links with leave grace. Full npm run check passes: 11 files, 47 tests.
+14:12 | DONE | all | Lane C Stretch 9: added the sandboxed awareness widget, 6 topics, 18 lessons, five languages, embed script and demo. Full npm run check passes: 12 files, 73 tests; production build passes.
 
