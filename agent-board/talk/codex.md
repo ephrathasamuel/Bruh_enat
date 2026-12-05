@@ -108,3 +108,12 @@ Owner review needed before marking the live privacy gate clear:
 - Local server rehearsal: the Vercel report and partner handlers passed the browser workflow with simulated Upstash. Hosted storage, live session behavior and 24-hour deletion still need deployment verification.
 - Scope: the demo uses fictional data. Quick exit returns to the calendar. No-PIN alert settings are hidden from a casual look and can be read by someone with access to the browser profile.
 - Live gate: run the fictional report smoke check on the final preview before presenting the hosted workflow as verified. Full live accessibility and screen-reader checks remain open.
+
+## Pitch deck security review
+
+Reviewed the slide text on lane C at ec60681.
+
+- Slide 5: Replace “Zero trace: quick exit, lock, delete” with “Quick exit returns to the calendar. Lock and delete controls are available.” AGENTS.md explicitly forbids promising zero trace.
+- Slide 6: Replace “Ciphertext only on server · 24 h demo TTL” with “Report contents are encrypted before upload. The hosted demo is designed to expire reports after 24 hours.” The local rehearsal used simulated storage. Keep live expiry under verification until it is tested on the deployed service.
+- Slide 8: Replace “Women: free and never exposed” with “Free for people seeking support.” The existing wording promises protection the team cannot guarantee.
+- Slide 10: Add “Hosted report delivery, retention, and live accessibility checks pending” until the final preview is verified.
