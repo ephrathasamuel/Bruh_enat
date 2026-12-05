@@ -89,7 +89,7 @@ All accounts below are fictional and public on purpose. They open demo data only
 3. Open the report and move it along: seen, accepted, in progress, done, or decline with a reason.
 4. Signed in as the **One Stop Centre**, an opened report shows the **Virtual One Stop Centre** board: health, counselling, legal and safety desks with a shared timeline. A desk works only on help she asked for.
 
-**Health extension worker** (https://bruh-enat.vercel.app/hew.html): username `hew.demo01`, password `hew-demo-01`. Record a visit (no names, only a random code), see follow ups due (urgent in 1 day, others in 3). English and Amharic.
+**Health extension worker** (https://bruh-enat.vercel.app/hew.html): username `hew.demo01`, password `hew-demo-01`. Record a visit (no names, only a random code), see follow ups due (urgent in 1 day, others in 3). Five languages: English, Amharic, Afaan Oromoo, Tigrinya and Somali.
 
 **Partner registration** (https://bruh-enat.vercel.app/register.html): apply as a place; open the **Admin** tab with username `admin`, password `admin-demo` to approve places; use **Our volunteers** with an approved organisation code (demo: `LEGAL-DEMO-01`).
 

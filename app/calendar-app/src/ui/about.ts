@@ -27,7 +27,7 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
       'See the follow ups that are due, ordered by date. Records end after 7 days.',
     ],
     model: 'WHO first line support (LIVES: Listen, Inquire about needs, Validate, Enhance safety, Support) and Ethiopia’s Health Extension Programme, where trusted community workers visit homes. Like a ride app, every visit has a clear next step and a due time.',
-    note: 'Demo only: fictional visits. Works in English and Amharic.',
+    note: 'Demo only: fictional visits. Works in English, Amharic, Afaan Oromoo, Tigrinya and Somali.',
   },
   register: {
     title: 'About this page: Partner registration',

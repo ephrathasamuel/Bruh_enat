@@ -5,7 +5,7 @@ import type { NeedArea } from '../../../shared/types';
 import { HewRequestError, hewRequest } from './api';
 import { PageTools } from '../ui/PageTools';
 import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
-import { t, type HewKey, type HewLang } from './strings';
+import { HEW_LANGS, t, type HewKey, type HewLang } from './strings';
 
 interface Session { token: string; expiresAt: number }
 const directory = import.meta.glob<{ default: ChatService[] }>('../../../content/services.json', { eager: true });
@@ -13,7 +13,7 @@ const listedNumbers = verifiedPhones(Object.values(directory)[0]?.default ?? [])
 const privateField = { autoComplete: 'off', autoCorrect: 'off', spellCheck: false };
 
 function date(value: number, lang: HewLang): string {
-  return new Intl.DateTimeFormat(lang === 'am' ? 'am-ET' : 'en-ET', {
+  return new Intl.DateTimeFormat(`${lang}-ET`, {
     dateStyle: 'medium', timeZone: 'Africa/Addis_Ababa',
   }).format(value);
 }
@@ -66,7 +66,7 @@ export function HewApp() {
     </header>
     <p className="hew-demo">{t(lang, 'demo')}</p>
     <div className="hew-actions">
-      <PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={[['en', 'English'], ['am', 'አማርኛ']] as const} onLang={(l) => setLang(l)} />
+      <PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={HEW_LANGS} onLang={(l) => setLang(l)} />
     </div>
     {notice && <p role="status">{t(lang, notice)}</p>}
     {session ? <Workspace key={session.token} lang={lang} session={session} onExpire={() => clear(session.token, 'expired')} />

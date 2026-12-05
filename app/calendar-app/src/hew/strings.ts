@@ -48,7 +48,83 @@ const am: Record<keyof typeof en, string> = {
   wait: 'እባክዎ ይጠብቁ…', language: 'ቋንቋ',
 };
 
-export type HewLang = 'en' | 'am';
+const om: Record<keyof typeof en, string> = {
+  title: 'Hojjettuu ekisteenshinii fayyaa',
+  demo: 'Shaakala fakkeessaa qofa. Odeeffannoo dhugaa nama kamiyyuu hin galchin.',
+  worker: 'Maqaa fayyadamaa (eenyummaa hojjetaa)', pass: 'Jecha icciitii', login: 'Seeni', leave: 'Amma ba’i',
+  loginError: 'Seenuun hin milkoofne. Odeeffannoo kee ykn shaakalli kun banamuu isaa mirkaneeffadhu.',
+  expired: 'Yeroon seensaa xumurameera. Irra deebi’ii seeni.',
+  exitUnknown: 'Fuulli kun qulqullaa’eera. Sarvarii irraa ba’uun hin mirkanoofne.',
+  visit: 'Daawwannaa dhuunfaa', cases: 'Tarree hordoffii', privateQuestion: 'Dhuunfaatti fi nagaan haasa’uu dandeessuu?',
+  yes: 'Eeyyee, dhuunfaatti haasa’uu dandeenya', no: 'Lakki, asitti dhaabi', paused: 'Hanga dhuunfaatti haasa’uu dandeessanitti daawwannaan dhaabateera.',
+  needs: 'Deeggarsa akkamii gargaara?', health: 'Yaala fayyaa', psychosocial: 'Nama itti dubbattu', legal: 'Gargaarsa seeraa', safety: 'Nagaan jiraachuuf gargaarsa',
+  timing: 'Yeroo taatee fakkeessaa irraa darbe (yoo beekame, sa’aatiin)', review: 'Ilaalchi ogeessa fayyaa eegamaa jira',
+  handoff: 'Ogeessi fayyaa filannoowwan dafee ilaaluu qaba, yeroon yoo hin beekamne ykn yeroowwan kana alatti yoo ta’e illee.',
+  unknown: 'Yeroon hin beekamu.',
+  within72: 'Yeroo sa’aatii 72 HIV PEP fi yeroo guyyaa shanii ittisa ulfaa hatattamaa keessa jira.',
+  within120: 'Yeroo sa’aatii 72 HIV PEP darbeera. Yeroo guyyaa shanii ittisa ulfaa hatattamaa keessa jira.',
+  later: 'Yeroowwan fakkeenyaa shaakala kana keessatti agarsiifaman darbeera.',
+  urgent: 'Hordoffii fakkeessaa kana akka ariifachisaatti mallatteessi', choice: 'Tarkaanfii itti aanu fakkeessaa filadhu',
+  'keep-code': 'Koodii eeruu qabadhu', 'conversation-concept': 'Haasawa dhuunfaa karoorfadhu (fakkeessa qofa)',
+  concept: 'Beellamni hin qabamu, gara tajaajila biraattis hin ergamu. Shaakalli kun eeruu, guyyaa hordoffii fi tarkaanfii filatame qofa olkaa’a.',
+  save: 'Daawwannaa fakkeessaa olkaa’i', saveError: 'Daawwannaa fakkeessaa olkaa’uun hin danda’amne.',
+  print: 'Eeruu maxxansi', code: 'Eeruu', date: 'Guyyaa hordoffii yaadame', another: 'Daawwannaa biraa jalqabi',
+  empty: 'Hordoffiin fakkeessaa olkaa’ame hin jiru.', listError: 'Tarree hordoffii kee banuun hin danda’amne.',
+  wait: 'Maaloo eegi…', language: 'Afaan',
+};
+
+const ti: Record<keyof typeof en, string> = {
+  title: 'ሰራሕተኛ ኤክስቴንሽን ጥዕና',
+  demo: 'ናይ ልምምድ መርኣያ ጥራይ። ናይ ዝኾነ ሰብ ሓቀኛ ሓበሬታ ኣይተእትዉ።',
+  worker: 'ስም ተጠቃሚ (መለለዪ ሰራሕተኛ)', pass: 'ምስጢራዊ ቃል', login: 'እቶ', leave: 'ሕጂ ውጻእ',
+  loginError: 'ምእታው ኣይተኻእለን። ሓበሬታኹም ኣረጋግጹ።',
+  expired: 'ግዜ ምእታው ተወዲኡ። እንደገና እተዉ።',
+  exitUnknown: 'እዚ ገጽ ተጸሪዩ። ካብ ሰርቨር ምውጻእ ኣይተረጋገጸን።',
+  visit: 'ብሕታዊ ምብጻሕ', cases: 'ዝርዝር ክትትል', privateQuestion: 'ብሕታውን ብድሕንነትን ክትዘራረቡ ትኽእሉ ዶ?',
+  yes: 'እወ፣ ብሕታዊ ክንዘራረብ ንኽእል', no: 'ኣይፋል፣ ኣብዚ ደው ኣብል', paused: 'ብሕታዊ ክትዘራረቡ ክሳብ ትኽእሉ እቲ ምብጻሕ ደው ኢሉ ኣሎ።',
+  needs: 'እንታይ ዓይነት ደገፍ ክሕግዝ ይኽእል?', health: 'ሕክምና', psychosocial: 'ዘዘራርብ ሰብ', legal: 'ሕጋዊ ሓገዝ', safety: 'ብድሕንነት ንምጽናሕ ሓገዝ',
+  timing: 'ካብቲ ናይ ልምምድ ፍጻመ ዝሓለፈ ግዜ (እንተተፈሊጡ፣ ብሰዓት)', review: 'ግምገማ ሞያዊ ጥዕና ይጽበ ኣሎ',
+  handoff: 'ግዜ እንተዘይተፈልጠ ወይ ካብዞም ግዜታት እንተሓለፈ እውን፣ ሞያዊ ጥዕና ብቕልጡፍ ክግምግም ኣለዎ።',
+  unknown: 'እቲ ግዜ ኣይተፈልጠን።',
+  within72: 'ኣብ ውሽጢ 72 ሰዓት ን HIV PEP፣ ኣብ ውሽጢ 5 መዓልቲ ድማ ንህጹጽ መከላኸሊ ጥንሲ።',
+  within120: 'ናይ HIV PEP 72 ሰዓት ሓሊፉ። ንህጹጽ መከላኸሊ ጥንሲ ኣብ ውሽጢ 5 መዓልቲ እዩ።',
+  later: 'ኣብዚ ልምምድ ዝተጠቕሱ ግዜታት ሓሊፎም።',
+  urgent: 'ነዚ ናይ ልምምድ ክትትል ህጹጽ ኢልካ ምልክት ግበር', choice: 'ናይ መርኣያ ዝቕጽል ስጉምቲ ምረጽ',
+  'keep-code': 'ኮድ መወከሲ ዓቅብ', 'conversation-concept': 'ብሕታዊ ዘተ ኣዳልው (መርኣያ ጥራይ)',
+  concept: 'ቆጸራ ኣይተሓዝን፣ ናብ ካልእ ኣገልግሎት ድማ ኣይተላእከን። እዚ ልምምድ መወከሲ፣ ዕለት ክትትልን ዝተመርጸ ስጉምትን ጥራይ ይዕቅብ።',
+  save: 'ናይ ልምምድ ምብጻሕ ዓቅብ', saveError: 'ናይ ልምምድ ምብጻሕ ክዕቀብ ኣይከኣለን።',
+  print: 'መወከሲ ሕተም', code: 'መወከሲ', date: 'ዝተሓበረ ዕለት ክትትል', another: 'ካልእ ምብጻሕ ጀምር',
+  empty: 'ዝተዓቀበ ናይ ልምምድ ክትትል የለን።', listError: 'ዝርዝር ክትትል ክኽፈት ኣይከኣለን።',
+  wait: 'በጃኹም ተጸበዩ…', language: 'ቋንቋ',
+};
+
+const so: Record<keyof typeof en, string> = {
+  title: 'Shaqaalaha fidinta caafimaadka',
+  demo: 'Tababar ku dayasho ah oo keliya. Ha gelin macluumaadka dhabta ah ee qofna.',
+  worker: 'Magaca isticmaalaha (aqoonsiga shaqaalaha)', pass: 'Erayga sirta ah', login: 'Gal', leave: 'Hadda bax',
+  loginError: 'Gelitaanku wuu fashilmay. Hubi macluumaadkaaga ama in tababarkan la furay.',
+  expired: 'Fadhigu wuu dhammaaday. Mar kale gal.',
+  exitUnknown: 'Shaashaddan waa la nadiifiyay. Ka bixitaanka server ka lama xaqiijin.',
+  visit: 'Booqasho gaar ah', cases: 'Liiska dabagalka', privateQuestion: 'Ma ku hadli kartaa si gaar ah oo ammaan ah?',
+  yes: 'Haa, si gaar ah ayaan u hadli karnaa', no: 'Maya, halkan ku jooji', paused: 'Booqashadu way joogsatay ilaa aad si gaar ah u hadli kartaan.',
+  needs: 'Taageero noocee ah ayaa caawin lahayd?', health: 'Daryeel caafimaad', psychosocial: 'Qof aad la hadasho', legal: 'Caawimo sharci', safety: 'Caawimo ammaan',
+  timing: 'Waqtiga ka dib dhacdada tababarka (saacado, haddii la ogyahay)', review: 'Dib u eegista xirfadlaha caafimaadka ayaa la sugayaa',
+  handoff: 'Xirfadle caafimaad waa inuu sida ugu dhakhsaha badan u qiimeeyaa xulashooyinka, xitaa haddii waqtigu aan la hubin ama uu ka baxsan yahay waqtiyadan.',
+  unknown: 'Waqtiga lama yaqaan.',
+  within72: 'Gudaha 72 saacadood ee HIV PEP iyo shanta maalmood ee ka hortagga uurka degdegga ah.',
+  within120: 'Waxay dhaaftay 72 saacadood ee HIV PEP. Waxay ku jirtaa shanta maalmood ee ka hortagga uurka degdegga ah.',
+  later: 'Waxay dhaaftay waqtiyada tusaalaha ah ee tababarkan.',
+  urgent: 'U calaamadee dabagalkan tababarka inuu degdeg yahay', choice: 'Dooro tallaabada xigta ee tusaalaha',
+  'keep-code': 'Hay koodh tixraac', 'conversation-concept': 'Qorshee wada hadal gaar ah (tusaale keliya)',
+  concept: 'Ballan lama qabanayo, wax tixraacna looma dirayo adeeg kale. Tababarkani wuxuu kaydiyaa tixraaca, taariikhda dabagalka iyo tallaabada la doortay oo keliya.',
+  save: 'Kaydi booqashada tababarka', saveError: 'Booqashada tababarka lama kaydin karin.',
+  print: 'Daabac tixraaca', code: 'Tixraac', date: 'Dabagalka la soo jeediyay', another: 'Bilow booqasho kale',
+  empty: 'Ma jiro dabagal tababar oo la kaydiyay.', listError: 'Liiska dabagalka lama furi karin.',
+  wait: 'Fadlan sug…', language: 'Luqadda',
+};
+
+export type HewLang = 'en' | 'am' | 'om' | 'ti' | 'so';
+export const HEW_LANGS = [['en', 'English'], ['am', 'አማርኛ'], ['om', 'Afaan Oromoo'], ['ti', 'ትግርኛ'], ['so', 'Soomaali']] as const;
 export type HewKey = keyof typeof en;
-export const hewStrings = { en, am };
+export const hewStrings = { en, am, om, ti, so };
 export function t(lang: HewLang, key: HewKey): string { return hewStrings[lang][key]; }

@@ -8,3 +8,5 @@ import { mountAbout } from '../ui/about';
 mountAbout('hew');
 
 createRoot(document.getElementById('root')!).render(<HewApp />);
+import { loadAssist } from '../shell/assist';
+loadAssist('en'); // accessibility bar on every page (owner 5 Dec)
