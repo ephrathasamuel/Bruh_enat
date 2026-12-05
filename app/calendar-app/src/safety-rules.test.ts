@@ -20,7 +20,7 @@ function scan(directory: string): Source[] {
 }
 
 const browser = scan(join(app, 'calendar-app', 'src'));
-const sources = [...browser, ...['shared', 'calendar-app/api', 'calendar-app/api-dev', 'calendar-app/public'].flatMap((path) => scan(join(app, path)))];
+const sources = [...browser, ...['shared', 'calendar-app/server', 'calendar-app/api-dev', 'calendar-app/public'].flatMap((path) => scan(join(app, path)))];
 const harsh = /\b(?:violence|abuse|victim|sexual|rape|attack|danger|gbv|traffick)\w*\b/i;
 const englishPath = join(app, 'content', 'en.json');
 const menuPath = join(app, 'shared', 'ussd-menu.ts');

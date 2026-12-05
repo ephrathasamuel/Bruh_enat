@@ -4,16 +4,16 @@ import { join } from 'node:path';
 import partner from './partner/[route].js';
 import report from './report/[route].js';
 
-// Vercel Hobby allows 12 functions per deployment; every api file not starting with _ is one function.
+// Vercel Hobby allows 12 functions per deployment; every built file in api/ is one function (see scripts/bundle-api.mjs).
 const functions = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
   const full = join(dir, name);
   if (statSync(full).isDirectory()) return name.startsWith('_') ? [] : functions(full);
-  return name.endsWith('.ts') && !name.startsWith('_') ? [full] : [];
+  return name.endsWith('.js') && !name.startsWith('_') ? [full] : [];
 });
 
 describe('merged api routes', () => {
   it('stays within the Hobby function limit', () => {
-    expect(functions(join(__dirname)).length).toBeLessThanOrEqual(12);
+    expect(functions(join(__dirname, '..', 'api')).length).toBeLessThanOrEqual(12);
   });
   it('sends each path to its own handler', async () => {
     expect((await partner.fetch(new Request('https://d.test/api/partner/list', { method: 'POST' }))).status).toBe(405);

@@ -15,5 +15,5 @@
     "noEmit": true,
     "paths": { "vitest": ["./node_modules/vitest"] }
   },
-  "include": ["src", "api", "../shared", "../content", "vite.config.ts"]
+  "include": ["src", "server", "../shared", "../content", "vite.config.ts"]
 }

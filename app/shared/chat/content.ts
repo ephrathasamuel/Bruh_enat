@@ -1,33 +1,33 @@
-import { readFile } from 'node:fs/promises';
 import type { Lang } from '../types.js';
 import type { ChatContent } from './retrieve.js';
 
-const wordsByLanguage = {
-  en: new URL('../../content/en.json', import.meta.url),
-  am: new URL('../../content/am.json', import.meta.url),
-  om: new URL('../../content/om.json', import.meta.url),
-  ti: new URL('../../content/ti.json', import.meta.url),
-  so: new URL('../../content/so.json', import.meta.url),
-};
-const lessonsByLanguage = {
-  en: new URL('../../content/learn/en.json', import.meta.url),
-  am: new URL('../../content/learn/am.json', import.meta.url),
-  om: new URL('../../content/learn/om.json', import.meta.url),
-  ti: new URL('../../content/learn/ti.json', import.meta.url),
-  so: new URL('../../content/learn/so.json', import.meta.url),
-};
+// JSON is imported (not read from disk at run time), so the built server function carries its own copy of the content
+// and needs no files beside it on the host (scripts/bundle-api.mjs, owner 5 Dec). Each language loads only when asked.
+type Json = { default: unknown };
+const asJson = <T>(load: Promise<Json>): Promise<T> => load.then((m) => m.default as T);
 
-async function json<T>(path: URL): Promise<T> {
-  return JSON.parse(await readFile(path, 'utf8')) as T;
-}
+const wordsByLanguage: Record<Lang, () => Promise<Json>> = {
+  en: () => import('../../content/en.json', { with: { type: 'json' } }),
+  am: () => import('../../content/am.json', { with: { type: 'json' } }),
+  om: () => import('../../content/om.json', { with: { type: 'json' } }),
+  ti: () => import('../../content/ti.json', { with: { type: 'json' } }),
+  so: () => import('../../content/so.json', { with: { type: 'json' } }),
+};
+const lessonsByLanguage: Record<Lang, () => Promise<Json>> = {
+  en: () => import('../../content/learn/en.json', { with: { type: 'json' } }),
+  am: () => import('../../content/learn/am.json', { with: { type: 'json' } }),
+  om: () => import('../../content/learn/om.json', { with: { type: 'json' } }),
+  ti: () => import('../../content/learn/ti.json', { with: { type: 'json' } }),
+  so: () => import('../../content/learn/so.json', { with: { type: 'json' } }),
+};
 
 export async function loadChatContent(lang: Lang): Promise<ChatContent> {
   const [words, lessons, cards, guide, services] = await Promise.all([
-    json<ChatContent['words']>(wordsByLanguage[lang]),
-    json<ChatContent['lessons']>(lessonsByLanguage[lang]),
-    json<ChatContent['cards']>(new URL('../../content/cards.json', import.meta.url)),
-    json<ChatContent['guide']>(new URL('../../content/guide.json', import.meta.url)),
-    json<ChatContent['services']>(new URL('../../content/services.json', import.meta.url)),
+    asJson<ChatContent['words']>(wordsByLanguage[lang]()),
+    asJson<ChatContent['lessons']>(lessonsByLanguage[lang]()),
+    asJson<ChatContent['cards']>(import('../../content/cards.json', { with: { type: 'json' } })),
+    asJson<ChatContent['guide']>(import('../../content/guide.json', { with: { type: 'json' } })),
+    asJson<ChatContent['services']>(import('../../content/services.json', { with: { type: 'json' } })),
   ]);
   if (!words || !lessons || !Array.isArray(cards) || !Array.isArray(guide?.nodes) || !Array.isArray(services)) {
     throw new Error('Chat content unavailable');

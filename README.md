@@ -147,13 +147,15 @@ Browser checks for any running copy are in `e2e/` (see `e2e/README.md`).
 **Deploy on Vercel**
 
 1. Import the repository in Vercel.
-2. Settings, General: set **Root Directory** to `app/calendar-app`, and tick **Include files outside of the Root Directory in the Build Step**.
+2. Settings, General: set **Root Directory** to `app/calendar-app`. The server functions in `api/` are already built into single files (see below), so nothing outside that folder is needed at run time.
 3. Settings, Environment Variables: add these names with your own values. Never commit them.
    * `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (reports and partner inbox storage, from upstash.com)
    * `CHAT_ENABLED` = `true`, `CHAT_PROVIDERS` = `addis,groq`, `ADDIS_API_KEY`, `GROQ_API_KEY`, `CHAT_RATE_SECRET` (AI helper)
    * `TELEGRAM_BOT_TOKEN`, `LINK_SECRET`, `WEBHOOK_SECRET` (alerts, optional)
 4. Settings, Deployment Protection: turn **Vercel Authentication off** so visitors can open the site.
 5. Deploy. The free plan allows 12 server functions; this project uses 7.
+
+**Server functions:** the source is in `server/` (TypeScript). `npm run build` turns each route into one self contained file in `api/`, which is what Vercel runs. After changing `server/` or `app/shared/`, run `npm run build` and commit `api/` too.
 
 ---
 
@@ -169,7 +171,9 @@ app/
     src/hew/           health extension worker page
     src/register/      partner registration portal
     src/ussd/          USSD prototype
-    api/               server routes on Vercel
+    server/            server routes (TypeScript source)
+    api/               the same routes built into single files for Vercel
+    scripts/           bundle-api.mjs builds server/ into api/
   shared/              code used by the app and the server
   content/             words in five languages, guide, services
 e2e/                   browser checks
