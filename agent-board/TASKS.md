@@ -23,7 +23,7 @@ Only the owner merges into `main`, at the gates below.
 | 6 | Learn, share card | C | 1 | todo |
 | 7 + 7b | Plan, SMS, loud sound; alerts client side (rules 14, 15, 19) | A | 3 | 7 done (a); 7b client waits for server |
 | 7b server | api/alert, api/telegram, link codes with revocation list (rule 20) | B | 1 | todo |
-| 8 + 8b | Where do you want to go, chat helper, voice (on device) | A (words: C) | 3 | todo |
+| 8 + 8b | Where do you want to go, chat helper, voice (on device) | A (words: C) | 3 | 8 done (a); voice cut |
 | 9 | USSD page incl. option 5 | B (menu text: C) | 1 | todo |
 | 8c | Chat helper ask mode (agent-board/KIT/CHAT.md): api/chat, retrieval, urgent words, number filter, Groq + Addis AI slot | B server now; A consent screen + e2e/chat-20.cjs; C urgent word lists | 4 | todo |
 | D | Deploy: Vercel + Upstash. A: project, env vars (owner types secrets on Vercel only), first deploy after Phase 0. B: `shared/kv.ts` + serverless report, partner, hew, registry functions | A + B | 0, 4 | todo |

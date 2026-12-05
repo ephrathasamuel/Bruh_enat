@@ -54,3 +54,5 @@ label[for='ev-note'] { display: block; margin-top: .5rem; } #ev-note { width: 10
 .screen select { max-width: 100%; width: 100%; } .bar select { width: auto; }
 .field { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; } .field textarea { font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; }
 .field small { color: var(--muted); } fieldset { border: 1px solid var(--line); border-radius: 8px; margin: .8rem 0; } legend { padding: 0 .3rem; }
+.ask { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; margin: 1rem 0; }
+.chat { list-style: none; padding: 0; } .chat li { display: block; } .chat .me { font-weight: 600; margin-bottom: .2rem; }
