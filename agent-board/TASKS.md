@@ -21,7 +21,7 @@ Only the owner merges into `main`, at the gates below.
 | 4 + 4b | Report (receipt before send, rules 10, 11), partner page and workflow, logout (12) | B | 1 | todo |
 | 5 | Help near me, places that joined | C | 1 | todo |
 | 6 | Learn, share card | C | 1 | todo |
-| 7 + 7b | Plan, SMS, loud sound; alerts client side (rules 14, 15, 19) | A | 3 | todo |
+| 7 + 7b | Plan, SMS, loud sound; alerts client side (rules 14, 15, 19) | A | 3 | 7 done (a); 7b client waits for server |
 | 7b server | api/alert, api/telegram, link codes with revocation list (rule 20) | B | 1 | todo |
 | 8 + 8b | Where do you want to go, chat helper, voice (on device) | A (words: C) | 3 | todo |
 | 9 | USSD page incl. option 5 | B (menu text: C) | 1 | todo |

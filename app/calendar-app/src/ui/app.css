@@ -52,3 +52,5 @@ audio { width: 100%; }
 .evimg { width: 100%; height: auto; border-radius: 8px; }
 label[for='ev-note'] { display: block; margin-top: .5rem; } #ev-note { width: 100%; }
 .screen select { max-width: 100%; width: 100%; } .bar select { width: auto; }
+.field { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; } .field textarea { font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; }
+.field small { color: var(--muted); } fieldset { border: 1px solid var(--line); border-radius: 8px; margin: .8rem 0; } legend { padding: 0 .3rem; }
