@@ -228,3 +228,12 @@ legend { padding: 0 .3rem; font-weight: 600; }
 .notes-btn { border-radius: var(--pill); font-weight: 600; color: var(--accent); background: var(--surface); }
 .bar-end select { max-width: 9.5rem; }
 @media (max-width: 420px) { .screen.calendar .bar h1 { flex: 1 0 100%; } .screen.calendar .bar-end { flex: 1 0 100%; justify-content: space-between; } .bar-end select { flex: 1 1 auto; max-width: none; } }
+
+/* Partner registration page (owner 5 Dec quick fix): full width fields inside cards. */
+form.card { align-items: stretch; }
+form.card > div, form.card > label { width: 100%; }
+form.card input:not([type='checkbox']):not([type='radio']), form.card select, form.card textarea { width: 100%; }
+.top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: 1rem 0; }
+.top-bar > div, .top-bar nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+form.card fieldset { width: 100%; }
+form.card input[type='checkbox'] { width: 22px; height: 22px; min-width: 22px; min-height: 22px; flex-shrink: 0; accent-color: var(--accent); }
