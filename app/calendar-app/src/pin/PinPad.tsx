@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { PinPadProps } from '../../../shared/types';
 import { t } from '../i18n/t';
 
-interface Props extends PinPadProps { titleKey?: string; onKeyTap?(key: string): void; errorKey?: string | null }
+interface Props extends PinPadProps { titleKey?: string; onKeyTap?(key: string): void; errorKey?: string | null; noCancel?: boolean }
 
-export function PinPad({ onSubmit, onCancel, titleKey = 'pin.title', onKeyTap, errorKey }: Props) {
+export function PinPad({ onSubmit, onCancel, titleKey = 'pin.title', onKeyTap, errorKey, noCancel }: Props) {
   const [pin, setPin] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,11 +36,11 @@ export function PinPad({ onSubmit, onCancel, titleKey = 'pin.title', onKeyTap, e
       if (/^\d$/.test(e.key)) latest.current(e.key);
       else if (e.key === 'Backspace') latest.current('del');
       else if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) latest.current('ok');
-      else if (e.key === 'Escape') onCancel();
+      else if (e.key === 'Escape' && !noCancel) onCancel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onCancel]);
+  }, [onCancel, noCancel]);
 
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
   return (
@@ -57,7 +57,7 @@ export function PinPad({ onSubmit, onCancel, titleKey = 'pin.title', onKeyTap, e
           </button>
         ))}
       </div>
-      <button type="button" className="link" onClick={onCancel}>{t('pin.cancel')}</button>
+      {!noCancel && <button type="button" className="link" onClick={onCancel}>{t('pin.cancel')}</button>}
     </section>
   );
 }

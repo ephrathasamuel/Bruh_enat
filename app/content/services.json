@@ -1,0 +1,9 @@
+[
+  { "id": "svc.7711", "nameKey": "svc.7711.name", "phone": "7711", "verified": true, "needs": ["legal", "psychosocial", "safety"] },
+  { "id": "svc.991", "nameKey": "svc.991.name", "phone": "991", "verified": true, "needs": ["safety"] },
+  { "id": "svc.ewla", "nameKey": "svc.ewla.name", "phone": "+251115508783", "verified": true, "needs": ["legal"] },
+  { "id": "svc.osc", "nameKey": "svc.osc.name", "verified": false, "needs": ["health", "psychosocial", "legal", "safety"] },
+  { "id": "svc.health", "nameKey": "svc.health.name", "verified": true, "needs": ["health"] },
+  { "id": "svc.8044", "nameKey": "svc.8044.name", "phone": "8044", "verified": true, "needs": ["health"] },
+  { "id": "svc.unhcr", "nameKey": "svc.unhcr.name", "phone": "0905012823", "verified": true, "needs": ["safety", "psychosocial"] }
+]

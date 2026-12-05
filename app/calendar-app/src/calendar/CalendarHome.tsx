@@ -1,10 +1,10 @@
 // The landing page: an ordinary Ethiopian calendar with reminders. "My notes" opens the PIN pad only after
 // 3 taps within 1.5 s. Loud sound with no PIN: same day 10 times in 10 s, or the same sign 10 times in the box.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CalendarHomeProps, EthDay } from '../../../shared/types';
+import type { CalendarHomeProps, EthDay, Lang } from '../../../shared/types';
 import { addMonths, daysInMonth, sameDay, toEth, weekday } from './ethiopian';
 import { emergencySign, isAlarmSign, repeatCounter } from '../safety/alarm';
-import { t } from '../i18n/t';
+import { LANGS, t } from '../i18n/t';
 
 const short = (s: string) => Array.from(s).slice(0, 2).join('');
 const FIELD = { autoComplete: 'off', autoCorrect: 'off', spellCheck: false } as const;
@@ -46,9 +46,8 @@ export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNot
       <header className="bar">
         <h1 id="cal-h" ref={h1} tabIndex={-1}>{t('cal.title')}</h1>
         {onLangChange && (
-          <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as 'am' | 'en')}>
-            <option value="am" lang="am">አማርኛ</option>
-            <option value="en" lang="en">English</option>
+          <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as Lang)}>
+            {LANGS.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
           </select>
         )}
       </header>

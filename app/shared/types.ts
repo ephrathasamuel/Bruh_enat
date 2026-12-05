@@ -131,6 +131,8 @@ export interface Vault {
   /** Creates or replaces the PIN for one slot. Replacing a slot's PIN wipes that slot. */
   setPin(slot: 'A' | 'B', pin: string): Promise<void>;
   unlock(pin: string): Promise<VaultSession>;
+  /** True if the PIN is any of hers (A, B or Quiet PIN). Opens nothing and never wipes (owner, 5 Dec: Stop needs a PIN). */
+  checkPin(pin: string): Promise<boolean>;
   /** Same work as unlock, but only PIN B opens; PIN A and the Quiet PIN do nothing (never wipes B). */
   openSafetyOnly(pin: string): Promise<SafetySession | null>;
   /** Delete everything in the vault: both slots refilled with random bytes, PIN A marker cleared.

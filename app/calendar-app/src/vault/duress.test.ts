@@ -50,3 +50,13 @@ describe('Quiet PIN (B2)', () => {
     await expect(v.setPin('B', '3333')).rejects.toThrow('pin-in-use');
   });
 });
+
+describe('checkPin (Stop needs a PIN)', () => {
+  it('any of her PINs is true, others false, and it never wipes', async () => {
+    const { v, b } = await setup();
+    await b.setDuress('3333');
+    for (const p of ['1111', '2222', '3333']) expect(await v.checkPin(p)).toBe(true);
+    expect(await v.checkPin('9999')).toBe(false);
+    expect((await v.unlock('2222')).layer).toBe('safety'); // the Quiet PIN check above did not wipe B
+  });
+});

@@ -22,7 +22,7 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
     'cover.delete': 'አጥፋ', 'cover.close': 'ዝጋ', 'cover.empty': 'ዝርዝሩ ባዶ ነው', 'cover.bought': 'ተገዝቷል', 'cover.editing': '{item} በማስተካከል ላይ',
     'diary.title': 'ማስታወሻ ደብተር', 'diary.new': 'አዲስ ጽሑፍ', 'diary.empty': 'እስካሁን ምንም የለም',
     'safety.title': 'የእኔ ቦታ', 'safety.soon': 'ይህ ቦታ በሚቀጥለው ደረጃ ይሞላል።', 'shell.lock': 'ቆልፍ', 'shell.exit': 'ውጣ',
-    'alarm.title': 'ድምፅ እየጮኸ ነው', 'alarm.stop': 'ድምፁን አቁም',
+    'alarm.title': 'ድምፅ እየጮኸ ነው', 'alarm.stop': 'ድምፁን አቁም', 'alarm.pin': 'ድምፁን ለማቆም ፒን ያስገቡ',
   },
   en: {
     ...list('cal.m', M_EN), ...list('cal.wd', W_EN, 0),
@@ -39,6 +39,6 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
     'cover.delete': 'Delete', 'cover.close': 'Close', 'cover.empty': 'The list is empty', 'cover.bought': 'Bought', 'cover.editing': 'Editing {item}',
     'diary.title': 'Diary', 'diary.new': 'New entry', 'diary.empty': 'Nothing yet',
     'safety.title': 'My space', 'safety.soon': 'This space is filled in the next phase.', 'shell.lock': 'Lock', 'shell.exit': 'Exit',
-    'alarm.title': 'Sound is playing', 'alarm.stop': 'Stop the sound',
+    'alarm.title': 'Sound is playing', 'alarm.stop': 'Stop the sound', 'alarm.pin': 'Enter a PIN to stop the sound',
   },
 };

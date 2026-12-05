@@ -176,6 +176,10 @@ export function createVault(store: KvStore, fixedIterations?: number): Vault {
       if (hit.B) return safetySession(hit.B);
       return { layer: 'none' };
     },
+    async checkPin(pin) {
+      const hit = await tryAll(pin);
+      return !!(hit.A || hit.B || hit.C);
+    },
     async openSafetyOnly(pin) {
       const hit = await tryAll(pin);
       return hit.B && !hit.C ? safetySession(hit.B) : null;

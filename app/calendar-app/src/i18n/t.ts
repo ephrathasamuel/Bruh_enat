@@ -1,16 +1,33 @@
-// t('key'): every visible word (rule 8). Reads app/content/<lang>.json when lane C has merged it; until then and
-// for missing keys it uses the lane A words in shell-words.ts. NOTE (copilot): keep this signature if you replace it.
+// t('key', vars): every visible word (rule 8). Lane C content (app/content/<lang>.json) first; lane A shell words
+// (shell-words.ts) fill keys lane C has not copied yet; then English; then the key itself.
 import type { Lang } from '../../../shared/types';
 import { SHELL_WORDS } from './shell-words';
 
 const packs = import.meta.glob<Record<string, string>>('../../../content/{am,om,ti,so,en}.json', { eager: true, import: 'default' });
 const pack = (l: Lang): Record<string, string> => packs[`../../../content/${l}.json`] ?? {};
 
-let lang: Lang = 'am';
-export const getLang = (): Lang => lang;
-export function setLang(l: Lang): void { lang = l; document.documentElement.lang = l; }
+export const LANGS: [Lang, string][] = [
+  ['am', 'አማርኛ'],
+  ['om', 'Afaan Oromoo'],
+  ['ti', 'ትግርኛ'],
+  ['so', 'Af Soomaali'],
+  ['en', 'English'],
+];
+
+let current: Lang = 'am';
+export const getLang = (): Lang => current;
+export function setLang(l: Lang): void {
+  current = l;
+  if (typeof document !== 'undefined') document.documentElement.lang = l;
+}
 
 export function t(key: string, vars: Record<string, string | number> = {}): string {
-  const text = pack(lang)[key] ?? SHELL_WORDS[lang === 'en' ? 'en' : 'am'][key] ?? pack('en')[key] ?? SHELL_WORDS.en[key] ?? key;
+  const text = pack(current)[key] ?? SHELL_WORDS[current === 'en' ? 'en' : 'am'][key] ?? pack('en')[key] ?? SHELL_WORDS.en[key] ?? key;
   return Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v)), text);
+}
+
+/** Keys in English content that a language lacks (lane C test). */
+export function missingKeys(lang: Lang): string[] {
+  const table = pack(lang);
+  return Object.keys(pack('en')).filter((key) => !table[key]);
 }

@@ -139,5 +139,5 @@ export function App() {
       );
       break;
   }
-  return <>{screen}<AlarmStop /></>;
+  return <>{screen}<AlarmStop vault={vault} /></>;
 }
