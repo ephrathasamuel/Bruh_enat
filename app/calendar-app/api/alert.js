@@ -19,7 +19,13 @@ function upstashKv(env, send = fetch) {
 	const url = env.UPSTASH_REDIS_REST_URL;
 	const token = env.UPSTASH_REDIS_REST_TOKEN;
 	if (!url || !token) throw new Error("Report storage keys missing");
-	if (new URL(url).protocol !== "https:") throw new Error("Report storage URL must start with https");
+	let scheme;
+	try {
+		scheme = new URL(url).protocol;
+	} catch {
+		throw new Error("Report storage URL is not a valid link");
+	}
+	if (scheme !== "https:") throw new Error("Report storage URL must start with https, found " + scheme.replace(/[^a-z:]/g, ""));
 	async function command(args) {
 		const response = await send(url, {
 			method: "POST",

@@ -66,7 +66,7 @@ export function reportHandler(
     } catch (error) {
       // Setup hint for the owner (owner 5 Dec): which step is missing, never a secret or anything she sent.
       const message = error instanceof Error ? error.message : '';
-      const setup = message.includes('keys missing') ? 'storage-keys-missing' : message.includes('https') ? 'storage-url-not-https' : 'storage-refused-or-down';
+      const setup = message.includes('valid link') ? 'storage-url-invalid; check for quotes or spaces' : message.includes('keys missing') ? 'storage-keys-missing' : message.includes('https') ? 'storage-url-not-https; starts-with=' + (message.split('found ')[1] ?? '?') : 'storage-refused-or-down';
       return reply({ error: 'unavailable' }, 503, { 'X-Setup': setup });
     }
   };

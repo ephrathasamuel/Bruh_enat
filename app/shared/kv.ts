@@ -56,7 +56,10 @@ export function upstashKv(env: Env, send: typeof fetch = fetch): Kv & { incremen
   const url = env.UPSTASH_REDIS_REST_URL;
   const token = env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('Report storage keys missing');
-  if (new URL(url).protocol !== 'https:') throw new Error('Report storage URL must start with https');
+  let scheme: string;
+  try { scheme = new URL(url).protocol; } catch { throw new Error('Report storage URL is not a valid link'); }
+  // only the scheme (e.g. 'rediss:') is ever reported, never the address or token
+  if (scheme !== 'https:') throw new Error('Report storage URL must start with https, found ' + scheme.replace(/[^a-z:]/g, ''));
 
   async function command(args: (string | number)[]): Promise<unknown> {
     const response = await send(url!, {

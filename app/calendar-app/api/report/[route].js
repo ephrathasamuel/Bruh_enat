@@ -98,7 +98,13 @@ function upstashKv(env, send = fetch) {
 	const url = env.UPSTASH_REDIS_REST_URL;
 	const token = env.UPSTASH_REDIS_REST_TOKEN;
 	if (!url || !token) throw new Error("Report storage keys missing");
-	if (new URL(url).protocol !== "https:") throw new Error("Report storage URL must start with https");
+	let scheme;
+	try {
+		scheme = new URL(url).protocol;
+	} catch {
+		throw new Error("Report storage URL is not a valid link");
+	}
+	if (scheme !== "https:") throw new Error("Report storage URL must start with https, found " + scheme.replace(/[^a-z:]/g, ""));
 	async function command(args) {
 		const response = await send(url, {
 			method: "POST",
@@ -672,7 +678,7 @@ function reportHandler(method, path, connect, allow = async () => true) {
 			return reply(result.body, result.status);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : "";
-			return reply({ error: "unavailable" }, 503, { "X-Setup": message.includes("keys missing") ? "storage-keys-missing" : message.includes("https") ? "storage-url-not-https" : "storage-refused-or-down" });
+			return reply({ error: "unavailable" }, 503, { "X-Setup": message.includes("valid link") ? "storage-url-invalid; check for quotes or spaces" : message.includes("keys missing") ? "storage-keys-missing" : message.includes("https") ? "storage-url-not-https; starts-with=" + (message.split("found ")[1] ?? "?") : "storage-refused-or-down" });
 		}
 	};
 }
