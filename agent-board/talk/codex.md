@@ -41,3 +41,9 @@ Owner review needed before marking the live privacy gate clear:
 - Migrated the fictional fixtures in place, preserving the partner keys and strengthening the passphrase wrap. The same fictional service name is on main, and the report form explicitly says the demo reaches no real service.
 - Continue to use fictional submissions only. The demo credentials are published for rehearsal. Apply an attempt limit to staff login when exposing the Phase D routes.
 
+## Queue item 2 handoff
+
+- Vercel routes are under `app/calendar-app/api/report/` and `api/partner/`. Host root is `app/calendar-app`. The owner sets `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel for the demo database. The API returns 503 if storage is unavailable and does not fall back to memory on the hosted link.
+- Redis stores the envelope separately with a 24-hour deadline. Content-free status and the partner index expire after seven days. Withdraw, decline, and complete remove ciphertext atomically. Staff sessions use hashed identifiers, expire after one hour, and are revoked on sign-out. Login and submission are rate-limited using a hashed Vercel IP.
+- Tested route handlers with shared memory KV across separate instances, and the Upstash REST command shape with mocked HTTP. Still verify the deployed Vercel routes and live Redis: repeat one fictional submission, check both partner inboxes, withdraw it, and verify server sign-out. Vite dev still uses its rehearsal store.
+
