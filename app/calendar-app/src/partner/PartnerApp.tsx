@@ -4,8 +4,8 @@ import type { AccessEntry } from '../../../shared/report-store';
 import { t } from './strings';
 
 type Service = { id: string; name: string };
-type Login = { token: string; wrapped: WrappedKey; name: string };
-type Session = { token: string; key: JsonWebKey; name: string };
+type Login = { token: string; wrapped: WrappedKey; name: string; expiresAt: number };
+type Session = { token: string; key: JsonWebKey; name: string; expiresAt: number };
 type Item = { id: string; state: ReportState; sentAt: number; envelope: Envelope | null; reason?: DeclineReason };
 type Action = AccessEntry['action'];
 
@@ -33,19 +33,23 @@ export function PartnerApp() {
   const [session, setSession] = useState<Session | null>(null);
   const [notice, setNotice] = useState('');
   const generation = useRef(0);
+  const activeToken = useRef<string | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const signedIn = session !== null;
 
   useEffect(() => { title.current?.focus(); }, [signedIn]);
 
-  function clearSession(message: string) {
+  function clearSession(token: string, message: string) {
+    if (activeToken.current !== token) return false;
+    activeToken.current = null;
     generation.current++;
     setSession(null);
     setNotice(message);
+    return true;
   }
 
   async function signOut(active: Session) {
-    clearSession(t('localSignOut'));
+    if (!clearSession(active.token, t('localSignOut'))) return;
     const attempt = generation.current;
     try {
       await request('logout', { session: active.token });
@@ -55,13 +59,35 @@ export function PartnerApp() {
     }
   }
 
+  useEffect(() => {
+    if (!session) return;
+    const expireIfDue = () => {
+      if (Date.now() >= session.expiresAt) clearSession(session.token, t('expired'));
+    };
+    const timeout = window.setTimeout(expireIfDue, Math.max(0, session.expiresAt - Date.now()));
+    document.addEventListener('visibilitychange', expireIfDue);
+    window.addEventListener('pageshow', expireIfDue);
+    window.addEventListener('focus', expireIfDue);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener('visibilitychange', expireIfDue);
+      window.removeEventListener('pageshow', expireIfDue);
+      window.removeEventListener('focus', expireIfDue);
+    };
+  }, [session]);
+
   return (
     <main className="partner-shell">
       <h1 tabIndex={-1} ref={title}>{t('title')}</h1>
       <p>{t('demo')}</p>
       {notice && <p role="status">{notice}</p>}
-      {session ? <Inbox session={session} onExpire={() => clearSession(t('expired'))} onSignOut={() => void signOut(session)} />
-        : <SignIn onSignIn={(next) => { generation.current++; setNotice(''); setSession(next); }} />}
+      {session ? <Inbox key={session.token} session={session} onExpire={() => clearSession(session.token, t('expired'))} onSignOut={() => void signOut(session)} />
+        : <SignIn onSignIn={(next) => {
+          generation.current++;
+          activeToken.current = next.token;
+          setNotice('');
+          setSession(next);
+        }} />}
     </main>
   );
 }
@@ -83,7 +109,8 @@ function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {
       const login = await request<Login>('login', { partnerId: service, staffId: fields.get('staff'), pass });
       try {
         const key = await unwrapPrivateKey(login.wrapped, pass);
-        onSignIn({ token: login.token, name: login.name, key });
+        if (!Number.isFinite(login.expiresAt) || login.expiresAt <= Date.now()) throw new Error('Session expired');
+        onSignIn({ token: login.token, name: login.name, key, expiresAt: login.expiresAt });
       } catch (error) {
         await request('logout', { session: login.token }).catch(() => undefined);
         throw error;

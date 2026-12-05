@@ -119,8 +119,9 @@ export function createReportStore(partners: PartnerEntry[], now = Date.now) {
       const staff = partner?.staff.find(({ id }) => id === staffId);
       if (!partner || !staff || staff.passHash !== await sha256(pass)) return unauthorized;
       const token = makeToken();
-      sessions.set(token, { partnerId, staffId: staff.id, expires: now() + SESSION_TTL_MS });
-      return { status: 200, body: { token, wrapped: staff.wrapped, name: partner.name } };
+      const expiresAt = now() + SESSION_TTL_MS;
+      sessions.set(token, { partnerId, staffId: staff.id, expires: expiresAt });
+      return { status: 200, body: { token, wrapped: staff.wrapped, name: partner.name, expiresAt } };
     }
 
     const token = body.session;
