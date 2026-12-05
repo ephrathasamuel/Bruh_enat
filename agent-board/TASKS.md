@@ -25,6 +25,7 @@ Only the owner merges into `main`, at the gates below.
 | 7b server | api/alert, api/telegram, link codes with revocation list (rule 20) | B | 1 | todo |
 | 8 + 8b | Where do you want to go, chat helper, voice (on device) | A (words: C) | 3 | todo |
 | 9 | USSD page incl. option 5 | B (menu text: C) | 1 | todo |
+| 8c | Chat helper ask mode (agent-board/KIT/CHAT.md): api/chat, retrieval, urgent words, number filter, Groq + Addis AI slot | B server now; A consent screen + e2e/chat-20.cjs; C urgent word lists | 4 | todo |
 | D | Deploy: Vercel + Upstash. A: project, env vars (owner types secrets on Vercel only), first deploy after Phase 0. B: `shared/kv.ts` + serverless report, partner, hew, registry functions | A + B | 0, 4 | todo |
 | 10 | Offline service worker, manifest | A | 3 | todo |
 | 11 | Languages am, om, ti, so for every key | C | 3 to 9 strings | todo |
@@ -52,3 +53,4 @@ Stretch (12 to 15) only when your lane's core is merged; stop at 15:00. Cut orde
 * Review verdicts: agent-board/REVIEW-VERDICTS.md (Quiet PIN wipe stays; grace is one leave, not a time window).
 * Accessibility bar: the owner's Digital Bridge bar (db-assist.js, MIT) is plugged into the calendar page through app/calendar-app/src/shell/assist.ts. Pinned copy in public/ (no outside request), voice on the device only, no language pack server, voice typing hidden (browser speech can go to a cloud service). Its saved settings are display choices only, like the theme. Lock and quick exit call quietAssist(); delete everything calls forgetAssist(). Do not edit public/db-assist.js; update it only by copying a new build.
 * Voice (owner, 5 Dec): (1) voice typing in the accessibility bar is allowed only after an in page consent dialog (her voice goes to Google; the yes lasts until the next lock). (2) Voice notes: recorded on the phone (src/shell/recorder.ts), kept in 6 fixed size encrypted blocks (src/vault/voice.ts), key inside SafetyData.voice; Quiet PIN and delete everything refill the blocks. types.ts gained SafetyData.voice and VoiceNote (owner decision). Record button: Phase 3 safety space.
+* Chat helper ask mode (owner, 5 Dec): Groq free tier now, space for Addis AI (adapter ready, off until its key). Opt in after consent, answers only from our cards, 991 and 7711 by code. On only if e2e/chat-20.cjs passes. Deck wording: "can make mistakes, does not replace professional help"; never "private".
