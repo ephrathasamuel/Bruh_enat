@@ -96,7 +96,7 @@ export function createChatHandler(deps: ChatDependencies) {
     if (!providers.length) return failure('unavailable', 503, { 'X-Setup': 'no-provider-keys' + (deps.setup ? '; ' + deps.setup : '') });
     // Setup hint for the owner (owner 5 Dec): which step failed, with a status code at most; never a key or her question.
     const steps: string[] = [];
-    const short = (e: unknown) => (e instanceof Error ? e.message : 'error').replace(/[^A-Za-z0-9 ,:._]/g, '').slice(0, 90);
+    const short = (e: unknown) => (e instanceof Error ? e.message : 'error').replace(/[^A-Za-z0-9 ,:._/-]/g, '').slice(0, 160);
     try {
       try { if (!await deps.allow(request)) return failure('rate', 429); }
       catch (e) { steps.push('rate-limit: ' + short(e)); throw e; }

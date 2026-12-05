@@ -47,24 +47,32 @@ export function createProviders(env: Env): ChatProvider[] {
     id: 'groq',
     available: () => Boolean(env.GROQ_API_KEY),
     async answer(system, cards, q, lang, signal) {
-      let last: unknown = new Error('No Groq model');
+      // Live 6 Dec: a reply with no text. Thinking models (gpt-oss, qwen, deepseek) can spend every token on
+      // thinking, so they get short thinking and more room; an empty reply moves on to the next model.
+      const tried: string[] = [];
       for (const model of groqModels) {
+        const thinking = /gpt-oss|qwen|deepseek/i.test(model);
+        const extra = /gpt-oss/i.test(model) ? { reasoning_effort: 'low', include_reasoning: false }
+          : thinking ? { reasoning_format: 'hidden' } : {};
         try {
           const raw = await send('https://api.groq.com/openai/v1/chat/completions', { Authorization: 'Bearer ' + env.GROQ_API_KEY }, {
-            model, temperature: 0.1, max_completion_tokens: 220,
+            model, temperature: 0.1, max_completion_tokens: thinking ? 700 : 260, ...extra,
             messages: [{ role: 'system', content: system }, {
               role: 'user', content: JSON.stringify({ language: lang, references: cards, question: q }),
             }],
           }, signal) as { choices?: { message?: { content?: unknown } }[] };
           const content = raw.choices?.[0]?.message?.content;
-          if (typeof content !== 'string') throw new Error('Invalid provider reply');
-          return content;
+          if (typeof content === 'string' && content.replace(/<think>[\s\S]*?<\/think>/g, '').trim()) {
+            return content.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+          }
+          tried.push(model + ' empty');
         } catch (e) {
-          last = e;
-          if (!(e instanceof Error) || !/status (404|400)$/.test(e.message)) throw e;
+          const status = e instanceof Error ? /status (\d+)$/.exec(e.message)?.[1] : undefined;
+          if (status !== '404' && status !== '400') throw new Error((e instanceof Error ? e.message : 'error') + ' model ' + model);
+          tried.push(model + ' ' + status);
         }
       }
-      throw last;
+      throw new Error('No Groq model answered: ' + tried.join(', '));
     },
   };
   // Addis AI answers in Amharic and Afaan Oromoo only (live 6 Dec: 400 for English). For other languages it is
