@@ -1,0 +1,11 @@
+{
+ "_note": "Outside sources: shown only as 'read or watch elsewhere' cards. No link opens from the hidden space; copy only after a clipboard warning. Only links an agent opened on 4 Dec 2026 (research/round7/RESULT-claude.md). Licences: not open, so nothing is bundled.",
+ "sources": [
+  { "id": "ewla", "title": "Ethiopian Women Lawyers Association (EWLA): free legal aid, 7711", "maker": "EWLA", "kind": "site", "url": "https://ewla-et.org", "licence": "link only", "checkedOn": "2026-12-04" },
+  { "id": "beka", "title": "BEKA (በቃ), a song for women's safety", "maker": "UNFPA Ethiopia", "kind": "video", "url": "https://ethiopia.unfpa.org/en/video/beka-%E1%89%A0%E1%89%83", "licence": "all rights reserved", "checkedOn": "2026-12-04" },
+  { "id": "nekakat", "title": "Nekakat, a radio drama about early marriage and harm to girls", "maker": "Population Media Center Ethiopia with UNFPA", "kind": "audio", "url": "https://ethiopia.unfpa.org/en/node/67996", "licence": "not stated", "checkedOn": "2026-12-04" },
+  { "id": "arise", "title": "ARISE: savings groups and skills training, South Wollo", "maker": "CARE with the Network of Ethiopian Women's Associations", "kind": "programme", "url": "https://www.eeas.europa.eu/delegations/ethiopia/arise-integrated-gbv-response-and-social-reintegration-south-wollo-ethiopia_en", "licence": "link only", "checkedOn": "2026-12-04" },
+  { "id": "coffee", "title": "Coffee corner women's groups", "maker": "UN Women and partners", "kind": "programme", "url": "https://africa.unwomen.org/en/stories/news/2023/10/un-women-and-partners-fight-gender-based-violence-by-helping-to-change-social-norms-and-attitudes-in-ethiopia", "licence": "link only", "checkedOn": "2026-12-04" },
+  { "id": "mowsa", "title": "Ministry of Women and Social Affairs", "maker": "Government of Ethiopia", "kind": "site", "url": "https://www.mowsa.gov.et", "licence": "link only", "checkedOn": "2026-12-04" }
+ ]
+}
