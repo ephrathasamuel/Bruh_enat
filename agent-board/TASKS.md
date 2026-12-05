@@ -54,3 +54,31 @@ Stretch (12 to 15) only when your lane's core is merged; stop at 15:00. Cut orde
 * Accessibility bar: the owner's Digital Bridge bar (db-assist.js, MIT) is plugged into the calendar page through app/calendar-app/src/shell/assist.ts. Pinned copy in public/ (no outside request), voice on the device only, no language pack server, voice typing hidden (browser speech can go to a cloud service). Its saved settings are display choices only, like the theme. Lock and quick exit call quietAssist(); delete everything calls forgetAssist(). Do not edit public/db-assist.js; update it only by copying a new build.
 * Voice (owner, 5 Dec): (1) voice typing in the accessibility bar is allowed only after an in page consent dialog (her voice goes to Google; the yes lasts until the next lock). (2) Voice notes: recorded on the phone (src/shell/recorder.ts), kept in 6 fixed size encrypted blocks (src/vault/voice.ts), key inside SafetyData.voice; Quiet PIN and delete everything refill the blocks. types.ts gained SafetyData.voice and VoiceNote (owner decision). Record button: Phase 3 safety space.
 * Chat helper ask mode (owner, 5 Dec): Groq free tier now, space for Addis AI (adapter ready, off until its key). Opt in after consent, answers only from our cards, 991 and 7711 by code. On only if e2e/chat-20.cjs passes. Deck wording: "can make mistakes, does not replace professional help"; never "private".
+
+## Task queues (owner, 5 Dec, real clock 13:05). Finish one, commit, push your branch, write DONE in your talk file, start the next.
+Screens inside the safety space: export a component taking `SafetyScreenProps` (app/calendar-app/src/safety/screen-props.ts) from your own file; write NEED claude with the file name and claude adds the tile. Do not edit SafetySpace.tsx or App.tsx.
+
+### Codex (lane B, branch b)
+1. MUST before deploy: rename the demo partner to a plainly fictional service ("Sample legal aid service (DEMO, not a real service)"), regenerate partners.json; staff passHash with PBKDF2 + salt, constant time compare.
+2. Phase D server: `app/shared/kv.ts` (Upstash REST, env UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN) and Vercel functions in `app/calendar-app/api/` for report send, status, withdraw and partner list, login, logout, inbox, action, access, using report-store logic on kv. 24 h ciphertext, nothing identifying in logs (rules 10 to 13).
+3. Phase 8c: `api/chat.ts` + `app/shared/chat/*` exactly as agent-board/KIT/CHAT.md (Groq live, Addis AI adapter ready, off until ADDIS_API_KEY). Unit tests with fake providers.
+4. Phase 4b: her report screen `src/report/ReportScreen.tsx` (SafetyScreenProps): pick partner, short choices, receipt saved in the vault BEFORE send (rule 10), forwarding yes or no (rule 11), status check and withdraw, line "demo: this message reaches no real service".
+5. Phase 7b server: `api/alert.ts`, link codes with revoked id list (rules 14, 20). Only if 1 to 4 are merged.
+6. Phase 9: USSD page (`src/ussd/`), menu text from C.
+7. Stretch 13 (HEW page) only after all above.
+
+### Copilot (lane C, branch c)
+1. MUST: services.json: add `checkedOn` and `source` to every entry with a phone; check each against the official source today; anything not confirmed gets `verified: false` (EWLA office and UNHCR numbers first).
+2. Strings: copy every key from `src/i18n/shell-words.ts` into am, om, ti, so, en content (also voice.*, alarm.*, voiceTyping.*, what.voice). Keep `missingKeys` test green.
+3. 8c urgent words: `app/shared/chat/urgent-words.json` `{ "am": [...], "om": [...], "ti": [...], "so": [...], "en": [...] }`, gentle reviewed phrases that mean "I am not safe now".
+4. Phase 5: `src/help/HelpNear.tsx` (SafetyScreenProps): pick region, list places, phone only when phoneVerified with checkedOn.
+5. Phase 6: `src/learn/Learn.tsx` (SafetyScreenProps): paths and lessons from content/learn, progress in `data.learn`.
+6. Phase 9 menu text for codex; slides from agent-board/KIT/PITCH-NOTES.md.
+7. Stretch 14, then 15, only after all above.
+
+### Claude (lane A, branch a)
+1. Phase D: deploy setup with the owner (Vercel project, env names; the owner types secrets).
+2. Phase 7 + 7b client: safety plan, SMS to her person, alerts client (rules 14, 15, 19).
+3. Phase 8 + 8b + 8c screen: where do you want to go, closed chat helper, ask mode consent screen, on device voice.
+4. Wire B and C screens as they land; merge lanes at each gate with the owner.
+5. Phase 10 offline, then Phase 16 checks on the live link, e2e/chat-20.cjs.
