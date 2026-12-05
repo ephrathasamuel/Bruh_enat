@@ -129,3 +129,8 @@ If the live link breaks: switch to the laptop dev server build at the same step.
 
 ## Deck outline (third member, 10 slides)
 1 Title + one line · 2 Problem with the three numbers · 3 Who she is (shared phone, button phone) · 4 How it works (calendar, door, safety space) · 5 Safety by design (the five trainer words, consent points) · 6 Report to a chosen service (encryption diagram, 24 h) · 7 Inclusion (5 languages, offline, USSD, picture PINs) · 8 Business: "Free for her. Sustained by institutions." three columns: women (free) / institutions (plug in, yearly fee) / how it is paid (fees, grants, sponsors in kind); AGPL v3 · 9 Feasibility table + costs + the ask · 10 Honest "not yet verified" + team.
+
+## Chat helper ask mode (owner decision 5 Dec)
+* Slide line: "Ask mode answers only from our checked cards. It can make mistakes and does not replace professional help."
+* Say: "Off by default. She sees what leaves the phone before her first question." Never say "private", "secure chat" or "Addis AI partner".
+* Say what was tested: the 20 question check (e2e/chat-20.cjs) and which languages a native speaker reviewed. If a language was not reviewed, say so.
