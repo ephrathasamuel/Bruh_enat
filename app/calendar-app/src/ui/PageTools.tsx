@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { translateFooters } from './footer-i18n';
 import { currentLook, LOOKS, setLook, type Look } from '../shell/theme';
 import { Icon } from './Icon';
 
@@ -13,6 +14,7 @@ interface Props<L extends string> {
 const ICON: Record<Look, string> = { light: '☀', dark: '☾', contrast: '◐', 'dark-contrast': '◑' };
 
 export function PageTools<L extends string>({ words, lang, langs, onLang }: Props<L>) {
+  useEffect(() => translateFooters(lang ?? 'en'), [lang]); // demo login footer follows the page language
   const [look, setLookState] = useState<Look>(currentLook);
   return (
     <div className="page-tools">

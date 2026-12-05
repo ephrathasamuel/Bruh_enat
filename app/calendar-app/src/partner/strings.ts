@@ -4,6 +4,7 @@ import { PARTNER_WORDS } from './strings-i18n';
 export type PartnerLang = 'en' | 'am' | 'om' | 'ti' | 'so';
 let current: PartnerLang = 'en';
 export const setPartnerLang = (l: PartnerLang): void => { current = l; };
+export const getPartnerLang = (): PartnerLang => current;
 export const t = (key: keyof typeof strings): string => (current === 'en' ? undefined : PARTNER_WORDS[current]?.[key]) ?? strings[key];
 
 export const strings = {

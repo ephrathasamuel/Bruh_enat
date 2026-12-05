@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CreatorTab } from './CreatorTab';
 import { onAssistLang, savedAssistLang } from '../shell/assist';
 import { REGISTER_WORDS } from './text-i18n';
+import { REGISTER_EXTRA } from './extra-i18n';
 import placesData from '../../../content/places.json';
 import { PageTools } from '../ui/PageTools';
 import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
@@ -44,6 +45,8 @@ const TEXT_EN = {
     languages: 'Languages spoken',
     services: 'Services offered',
     contactPhone: 'Organisation contact phone (synthetic)',
+    hoursHint: 'Mon to Fri, 08:30 to 17:00',
+    roleHint: 'e.g. Case coordinator or clinic nurse',
     focalRole: 'Focal person role (no personal names)',
     agreements: 'Safety agreements (all required)',
     agConfidentiality: 'Confidentiality: we keep every woman’s visit and details private.',
@@ -80,6 +83,8 @@ const TEXT_EN = {
     addHeading: 'Add a vetted volunteer by role',
     role: 'Role',
     trainingDate: 'Training date',
+    areaHint: 'e.g. Kirkos, Woreda 2',
+    daysHint: 'e.g. Mon, Wed, Fri',
     area: 'Area (woreda or zone)',
     dutyDays: 'Duty days',
     addBtn: 'Add volunteer',
@@ -148,6 +153,15 @@ interface RegionEntry {
 }
 
 const REGIONS = (placesData as { regions: RegionEntry[] }).regions;
+// Addis Ababa has no level 2 list in the places data: use its 11 sub cities (same list as the directory, 6 Dec).
+// Any other region without a list shows its own name, not its slug.
+const ADDIS_SUBCITIES = ['Addis Ketema', 'Akaky Kaliti', 'Arada', 'Bole', 'Gullele', 'Kirkos', 'Kolfe Keranio', 'Lemi Kura', 'Lideta', 'Nifas Silk Lafto', 'Yeka'];
+function zonesOf(slug: string): { en: string }[] {
+  const r = REGIONS.find((x) => x.slug === slug);
+  if (r?.level2?.length) return r.level2;
+  if (slug === 'addis-ababa') return ADDIS_SUBCITIES.map((en) => ({ en }));
+  return [{ en: r?.en ?? slug }];
+}
 
 async function api<T>(url: string, opts?: RequestInit): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const deep = /^\/api\/registry\/([a-z]+\/[a-z/]+)$/.exec(url); // Vercel 404s two level paths: use ?p= (6 Dec)
@@ -168,7 +182,7 @@ export function RegisterApp() {
   useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => setAboutLang(lang), [lang]);
-  TEXT = lang === 'en' ? TEXT_EN : merge(TEXT_EN, REGISTER_WORDS[lang]);
+  TEXT = lang === 'en' ? TEXT_EN : merge(merge(TEXT_EN, REGISTER_WORDS[lang]), REGISTER_EXTRA[lang] as RegisterWords);
   const [tab, setTab] = useState<'apply' | 'admin' | 'volunteers' | 'courses'>('apply');
 
   return (
@@ -210,7 +224,7 @@ function ApplyTab() {
   const [type, setType] = useState<PlaceType>('one_stop_centre');
   const [name, setName] = useState('');
   const [region, setRegion] = useState(defaultRegion);
-  const zones = useMemo(() => REGIONS.find((r) => r.slug === region)?.level2 ?? [], [region]);
+  const zones = useMemo(() => zonesOf(region), [region]);
   const [zone, setZone] = useState(zones[0]?.en ?? '');
   const [addressNote, setAddressNote] = useState('');
   const [hours, setHours] = useState('');
@@ -227,7 +241,7 @@ function ApplyTab() {
 
   const onRegionChange = (next: string) => {
     setRegion(next);
-    const nextZones = REGIONS.find((r) => r.slug === next)?.level2 ?? [];
+    const nextZones = zonesOf(next);
     setZone(nextZones[0]?.en ?? '');
   };
 
@@ -334,7 +348,7 @@ function ApplyTab() {
         <div>
           <label className="field-label" htmlFor="reg-hours">{TEXT.apply.hours}</label>
           <input id="reg-hours" className="text-input wide" autoComplete="off" autoCorrect="off" spellCheck={false}
-            placeholder="Mon to Fri, 08:30 to 17:00" value={hours} onChange={(e) => setHours(e.target.value)} maxLength={80} />
+            placeholder={TEXT.apply.hoursHint} value={hours} onChange={(e) => setHours(e.target.value)} maxLength={80} />
         </div>
         <div>
           <label className="field-label" htmlFor="reg-phone">{TEXT.apply.contactPhone}</label>
@@ -346,7 +360,7 @@ function ApplyTab() {
       <div>
         <label className="field-label" htmlFor="reg-focal">{TEXT.apply.focalRole}</label>
         <input id="reg-focal" className="text-input wide" autoComplete="off" autoCorrect="off" spellCheck={false}
-          placeholder="e.g. Case coordinator or clinic nurse" value={focalRole} onChange={(e) => setFocalRole(e.target.value)} maxLength={80} required />
+          placeholder={TEXT.apply.roleHint} value={focalRole} onChange={(e) => setFocalRole(e.target.value)} maxLength={80} required />
       </div>
 
       <div>
@@ -631,12 +645,12 @@ function VolunteersTab() {
           <div>
             <label className="field-label" htmlFor="vol-area">{TEXT.volunteers.area}</label>
             <input id="vol-area" className="text-input wide" autoComplete="off" autoCorrect="off" spellCheck={false}
-              placeholder="e.g. Kirkos, Woreda 2" value={area} onChange={(e) => setArea(e.target.value)} required />
+              placeholder={TEXT.volunteers.areaHint} value={area} onChange={(e) => setArea(e.target.value)} required />
           </div>
           <div>
             <label className="field-label" htmlFor="vol-days">{TEXT.volunteers.dutyDays}</label>
             <input id="vol-days" className="text-input wide" autoComplete="off" autoCorrect="off" spellCheck={false}
-              placeholder="e.g. Mon, Wed, Fri" value={dutyDays} onChange={(e) => setDutyDays(e.target.value)} required />
+              placeholder={TEXT.volunteers.daysHint} value={dutyDays} onChange={(e) => setDutyDays(e.target.value)} required />
           </div>
         </div>
         {err && <p className="status-msg" role="alert">{err}</p>}

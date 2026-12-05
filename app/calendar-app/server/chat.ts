@@ -1,7 +1,7 @@
 import type { Lang } from '../../shared/types.js';
 import { loadChatContent } from '../../shared/chat/content.js';
 import { filterNumbers } from '../../shared/chat/numbers.js';
-import { createProviders, type ChatProvider } from '../../shared/chat/providers.js';
+import { createProviders, providerSetup, type ChatProvider } from '../../shared/chat/providers.js';
 import { allowChatRequest } from '../../shared/chat/rate.js';
 import { retrieve, verifiedPhones, type ChatContent } from '../../shared/chat/retrieve.js';
 import { isUrgent } from '../../shared/chat/urgent.js';
@@ -29,6 +29,7 @@ function failure(error: ErrorCode, status: number, headers?: Record<string, stri
 
 interface ChatDependencies {
   providers: ChatProvider[];
+  setup?: string;
   content(lang: Lang): Promise<ChatContent>;
   allow(request: Request): Promise<boolean>;
   timeoutMs?: number;
@@ -92,10 +93,10 @@ export function createChatHandler(deps: ChatDependencies) {
     if (!question) return failure('unavailable', 400);
 
     const providers = deps.providers.filter((provider) => provider.available());
-    if (!providers.length) return failure('unavailable', 503, { 'X-Setup': 'no-provider-keys' });
+    if (!providers.length) return failure('unavailable', 503, { 'X-Setup': 'no-provider-keys' + (deps.setup ? '; ' + deps.setup : '') });
     // Setup hint for the owner (owner 5 Dec): which step failed, with a status code at most; never a key or her question.
     const steps: string[] = [];
-    const short = (e: unknown) => (e instanceof Error ? e.message : 'error').replace(/[^A-Za-z0-9 ,:]/g, '').slice(0, 60);
+    const short = (e: unknown) => (e instanceof Error ? e.message : 'error').replace(/[^A-Za-z0-9 ,:._]/g, '').slice(0, 90);
     try {
       try { if (!await deps.allow(request)) return failure('rate', 429); }
       catch (e) { steps.push('rate-limit: ' + short(e)); throw e; }
@@ -120,6 +121,7 @@ export function createChatHandler(deps: ChatDependencies) {
       // Missing directory content and unavailable rate limiting fall back to the closed helper.
       if (!steps.length) steps.push('content: ' + short(e));
     }
+    if (deps.setup) steps.push(deps.setup);
     return failure('unavailable', 503, steps.length ? { 'X-Setup': steps.join('; ') } : undefined);
   };
 }
@@ -129,6 +131,7 @@ export async function POST(request: Request): Promise<Response> {
   if (process.env.CHAT_ENABLED !== 'true') return failure('unavailable', 503, { 'X-Setup': 'chat-enabled-not-true' });
   return createChatHandler({
     providers: createProviders(process.env),
+    setup: providerSetup(process.env),
     content: loadChatContent,
     allow: (input) => allowChatRequest(input, process.env),
   })(request);

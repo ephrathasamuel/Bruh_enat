@@ -4268,6 +4268,37 @@ async function send(url, auth, body, signal) {
 	if (!response.ok) throw new Error("Chat provider unavailable, status " + response.status);
 	return await response.json();
 }
+function readAddisReply(raw) {
+	const r = raw && typeof raw === "object" ? raw : {};
+	const inner = r.data && typeof r.data === "object" ? r.data : r.result && typeof r.result === "object" ? r.result : {};
+	if ([r.finish_reason, inner.finish_reason].includes("content_filter")) throw new Error("Invalid provider reply: filtered");
+	const found = [
+		r.response_text,
+		inner.response_text,
+		r.text,
+		inner.text,
+		r.response,
+		inner.response,
+		r.answer,
+		inner.answer,
+		r.content,
+		inner.content,
+		r.output,
+		inner.output,
+		typeof r.data === "string" ? r.data : void 0,
+		r.choices?.[0]?.message?.content,
+		inner.choices?.[0]?.message?.content,
+		r.candidates?.[0]?.content?.parts?.[0]?.text
+	].find((v) => typeof v === "string" && v.trim().length > 0);
+	if (found) return found;
+	const fields = Object.keys(r).concat(Object.keys(inner).map((k) => "data." + k)).join(" ").slice(0, 50);
+	throw new Error("Invalid provider reply, fields " + fields);
+}
+function providerSetup(env) {
+	const list = (env.CHAT_PROVIDERS || "addis,groq (default)").replace(/[^A-Za-z0-9 ,()]/g, "");
+	const near = Object.keys(env).filter((k) => /groq|addis/i.test(k) && k !== "GROQ_API_KEY" && k !== "ADDIS_API_KEY" && k !== "GROQ_MODEL").join(" ");
+	return "providers " + list + ", groq key " + (env.GROQ_API_KEY ? "yes" : "no") + ", addis key " + (env.ADDIS_API_KEY ? "yes" : "no") + (near ? ", other names " + near : "");
+}
 function createProviders(env) {
 	const groqModels = [...new Set([
 		env.GROQ_MODEL,
@@ -4312,7 +4343,7 @@ function createProviders(env) {
 		available: () => Boolean(env.ADDIS_API_KEY),
 		async answer(system, cards, q, lang, signal) {
 			if (!addisLangs.has(lang)) throw new Error("Language not offered");
-			const raw = await send("https://api.addisassistant.com/api/v1/chat_generate", { "X-API-Key": env.ADDIS_API_KEY ?? "" }, {
+			return readAddisReply(await send("https://api.addisassistant.com/api/v1/chat_generate", { "X-API-Key": env.ADDIS_API_KEY ?? "" }, {
 				target_language: lang,
 				prompt: system + "\n\n" + JSON.stringify({
 					references: cards,
@@ -4322,9 +4353,7 @@ function createProviders(env) {
 					temperature: .1,
 					maxOutputTokens: 220
 				}
-			}, signal);
-			if (raw.finish_reason === "content_filter" || typeof raw.response_text !== "string") throw new Error("Invalid provider reply");
-			return raw.response_text;
+			}, signal));
 		}
 	};
 	const choices = (env.CHAT_PROVIDERS || "addis,groq").split(",").map((value) => value.trim());
@@ -4531,9 +4560,9 @@ function createChatHandler(deps) {
 		const question = filterNumbers(q, noNumbers);
 		if (!question) return failure("unavailable", 400);
 		const providers = deps.providers.filter((provider) => provider.available());
-		if (!providers.length) return failure("unavailable", 503, { "X-Setup": "no-provider-keys" });
+		if (!providers.length) return failure("unavailable", 503, { "X-Setup": "no-provider-keys" + (deps.setup ? "; " + deps.setup : "") });
 		const steps = [];
-		const short = (e) => (e instanceof Error ? e.message : "error").replace(/[^A-Za-z0-9 ,:]/g, "").slice(0, 60);
+		const short = (e) => (e instanceof Error ? e.message : "error").replace(/[^A-Za-z0-9 ,:._]/g, "").slice(0, 90);
 		try {
 			try {
 				if (!await deps.allow(request)) return failure("rate", 429);
@@ -4568,6 +4597,7 @@ function createChatHandler(deps) {
 		} catch (e) {
 			if (!steps.length) steps.push("content: " + short(e));
 		}
+		if (deps.setup) steps.push(deps.setup);
 		return failure("unavailable", 503, steps.length ? { "X-Setup": steps.join("; ") } : void 0);
 	};
 }
@@ -4576,6 +4606,7 @@ async function POST(request) {
 	if (process.env.CHAT_ENABLED !== "true") return failure("unavailable", 503, { "X-Setup": "chat-enabled-not-true" });
 	return createChatHandler({
 		providers: createProviders(process.env),
+		setup: providerSetup(process.env),
 		content: loadChatContent,
 		allow: (input) => allowChatRequest(input, process.env)
 	})(request);

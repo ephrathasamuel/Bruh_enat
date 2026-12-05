@@ -3,6 +3,7 @@
 // nonprofit creators); 70% of net course income to the creator, 30% to the platform, after payment fees and refunds;
 // every course passes a safety review first. Demo: nothing is sent or stored, no payment is taken.
 import { useState, type FormEvent } from 'react';
+import { CREATOR_WORDS } from './extra-i18n';
 
 type L = 'en' | 'am' | 'om' | 'ti' | 'so';
 const EN = {
@@ -47,7 +48,9 @@ const AM: Partial<typeof EN> = {
 const FIELD = { autoComplete: 'off', autoCorrect: 'off', spellCheck: false } as const;
 
 export function CreatorTab({ lang }: { lang: L }) {
-  const w = lang === 'am' ? { ...EN, ...AM } : EN;
+  // Each language over English; topics merged one level down so a missing topic falls back to English (6 Dec).
+  const extra = (lang === 'en' ? {} : CREATOR_WORDS[lang]) as Partial<typeof EN>;
+  const w = { ...EN, ...(lang === 'am' ? AM : {}), ...extra, topics: { ...EN.topics, ...(extra.topics ?? {}) } };
   const [title, setTitle] = useState('');
   const [topic, setTopic] = useState('');
   const [about, setAbout] = useState('');
