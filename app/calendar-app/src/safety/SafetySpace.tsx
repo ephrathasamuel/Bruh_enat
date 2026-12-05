@@ -20,15 +20,16 @@ import { SafetyPlanScreen, SendToPerson } from './SafetyPlan';
 import { AskAi, Assistant } from './Assistant';
 import type { SentReport } from '../../../shared/types';
 import { t } from '../i18n/t';
+import { QuietPin } from './QuietPin';
 import { Icon } from '../ui/Icon';
 
 const SERVICES = servicesJson as ServiceEntry[];
 const GUIDE = guideJson as GuidePack;
-type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'report' | 'mine' | 'log' | 'learn' | 'plan' | 'ask' | 'wipe';
+type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'report' | 'mine' | 'log' | 'learn' | 'plan' | 'ask' | 'quiet' | 'wipe';
 /** Screens from other lanes that bring their own h1 (one h1 per screen). */
 const OWN_H1: View[] = ['report', 'mine', 'log'];
-const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', report: 'report.title', mine: 'report.mine', log: 'log.title', learn: 'learn.title', plan: 'plan.title', ask: 'chat.title', wipe: 'wipe.title' };
-const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', report: 'what.report', mine: 'what.mine', log: 'what.log', learn: 'what.learn', plan: 'what.plan', ask: 'what.ask', wipe: 'wipe.text' };
+const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', report: 'report.title', mine: 'report.mine', log: 'log.title', learn: 'learn.title', plan: 'plan.title', ask: 'chat.title', quiet: 'quiet.title', wipe: 'wipe.title' };
+const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', report: 'what.report', mine: 'what.mine', log: 'what.log', learn: 'what.learn', plan: 'what.plan', ask: 'what.ask', quiet: 'what.quiet', wipe: 'wipe.text' };
 
 function Card({ id }: { id: string }) {
   const s = SERVICES.find((x) => x.id === id);
@@ -74,8 +75,8 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
     );
   }
 
-  const tiles: [View, string][] = [['plan', 'plan.title'], ['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['ask', 'chat.title'], ['wipe', 'wipe.title']];
-  const ICON: Record<string, string> = { plan: 'list', guide: 'question', services: 'phone', near: 'pin', online: 'lock', money: 'coin', evidence: 'camera', voice: 'mic', report: 'send', mine: 'note', log: 'clock', learn: 'bulb', ask: 'chat', wipe: 'trash' };
+  const tiles: [View, string][] = [['plan', 'plan.title'], ['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['ask', 'chat.title'], ['quiet', 'quiet.title'], ['wipe', 'wipe.title']];
+  const ICON: Record<string, string> = { plan: 'list', guide: 'question', services: 'phone', near: 'pin', online: 'lock', money: 'coin', evidence: 'camera', voice: 'mic', report: 'send', mine: 'note', log: 'clock', learn: 'bulb', ask: 'chat', quiet: 'key', wipe: 'trash' };
   const saveData = async (d: SafetyData) => { await session.write(d); setData(d); };
   return (
     <section className="screen" aria-labelledby="sp-h">
@@ -130,6 +131,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
         {view === 'plan' && <SafetyPlanScreen session={session} data={data} onData={saveData} expectLeave={expectLeave} />}
         {view === 'ask' && <AskAi Card={Card} expectLeave={expectLeave} />}
         {view === 'voice' && <VoiceNotes session={session} voice={voice} data={data} onData={setData} expectLeave={expectLeave} />}
+        {view === 'quiet' && <QuietPin session={session} />}
         {view === 'wipe' && (sure ? (
           <div role="alertdialog" aria-labelledby="wipe-q">
             <p id="wipe-q"><strong>{t('wipe.confirm')}</strong></p>

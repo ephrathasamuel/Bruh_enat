@@ -48,22 +48,18 @@ export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNot
       <header className="bar">
         <h1 id="cal-h" ref={h1} tabIndex={-1}>{t('cal.title')}</h1>
         <div className="bar-end">
-        <button type="button" className="theme-btn" onClick={() => setDark(toggleTheme() === 'dark')} aria-pressed={dark} aria-label={t('cal.dark')}>
-          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
-        </button>
         {onLangChange && (
           <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as Lang)}>
             {LANGS.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
           </select>
         )}
+        <button type="button" className="theme-btn" onClick={() => setDark(toggleTheme() === 'dark')} aria-pressed={dark} aria-label={t('cal.dark')}>
+          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+        </button>
+        <button type="button" className="notes-btn" onClick={tapNotes} aria-describedby="notes-hint">{t('nav.notes')}</button>
+        <span id="notes-hint" className="sr">{t('nav.notesHint')}</span>
         </div>
       </header>
-      <nav className="tabs" aria-label={t('cal.title')}>
-        <button type="button" aria-current="page">{t('cal.monthTab')}</button>
-        <button type="button" onClick={() => { setView({ year: today.year, month: today.month }); setSel(today); }}>{t('cal.today')}</button>
-        <button type="button" onClick={tapNotes} aria-describedby="notes-hint">{t('nav.notes')}</button>
-        <span id="notes-hint" className="sr">{t('nav.notesHint')}</span>
-      </nav>
       <div className="cal-body"><div className="cal-main">
       <div className="month">
         <button type="button" onClick={() => setView(addMonths(view.year, view.month, -1))} aria-label={t('cal.prev')}>‹</button>

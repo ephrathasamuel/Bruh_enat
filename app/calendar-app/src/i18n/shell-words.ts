@@ -9,7 +9,7 @@ const list = (p: string, xs: string[], from = 1) => Object.fromEntries(xs.map((x
 export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
   am: {
     ...list('cal.m', M_AM), ...list('cal.wd', W_AM, 0),
-    'cal.title': 'ቀን መቁጠሪያ', 'cal.monthTab': 'ወር', 'cal.dark': 'ጨለማ ገጽታ', 'cal.prev': 'ያለፈው ወር', 'cal.next': 'የሚቀጥለው ወር', 'cal.today': 'ዛሬ',
+    'cal.title': 'ቀን መቁጠሪያ', 'cal.monthTab': 'ወር', 'quiet.title': 'ጸጥ ያለ ፒን', 'what.quiet': 'አንድ ሰው ስልኩን እንዲከፍቱ ቢያስገድድዎ ይህን ፒን ያስገቡ። ቀላል ማስታወሻ ደብተር ይከፈታል፣ የእርስዎ ቦታ ደግሞ በዚያው ቅጽበት ይጠፋል።', 'quiet.text': 'ከ4 እስከ 12 ቁጥሮች ይምረጡ። ከሌሎቹ ፒኖችዎ የተለየ ይሁን።', 'quiet.new': 'አዲስ ጸጥ ያለ ፒን', 'quiet.again': 'እንደገና ያስገቡ', 'quiet.save': 'አስቀምጥ', 'quiet.remove': 'ጸጥ ያለ ፒንን አስወግድ', 'quiet.bad': 'ከ4 እስከ 12 ቁጥሮች ያስገቡ።', 'quiet.differ': 'ሁለቱ ፒኖች አይመሳሰሉም።', 'quiet.saved': 'ተቀምጧል። ይህ ፒን ማስታወሻ ደብተሩን ይከፍታል እና ቦታዎን ያጠፋል።', 'quiet.removed': 'ጸጥ ያለ ፒን ተወግዷል።', 'cal.dark': 'ጨለማ ገጽታ', 'cal.prev': 'ያለፈው ወር', 'cal.next': 'የሚቀጥለው ወር', 'cal.today': 'ዛሬ',
     'cal.dayTitle': '{month} {day}', 'cal.reminder': 'ማስታወሻ ለዚህ ቀን', 'cal.add': 'ጨምር', 'cal.delete': 'አጥፋ',
     'cal.none': 'ለዚህ ቀን ማስታወሻ የለም', 'cal.hasNotes': 'ማስታወሻ አለ',
     'nav.notes': 'የእኔ ማስታወሻዎች', 'nav.notesHint': 'ለመክፈት ሦስት ጊዜ ይንኩ',
@@ -63,7 +63,7 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
   },
   en: {
     ...list('cal.m', M_EN), ...list('cal.wd', W_EN, 0),
-    'cal.title': 'Calendar', 'cal.monthTab': 'Month', 'cal.dark': 'Dark mode', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.today': 'Today',
+    'cal.title': 'Calendar', 'cal.monthTab': 'Month', 'quiet.title': 'Quiet PIN', 'what.quiet': 'If someone forces you to open the app, type this PIN. A plain diary opens, and your space is wiped at the same moment.', 'quiet.text': 'Choose 4 to 12 digits, different from your other PINs.', 'quiet.new': 'New Quiet PIN', 'quiet.again': 'Type it again', 'quiet.save': 'Save', 'quiet.remove': 'Remove Quiet PIN', 'quiet.bad': 'Type 4 to 12 digits.', 'quiet.differ': 'The two PINs are not the same.', 'quiet.saved': 'Saved. This PIN opens the diary and wipes your space.', 'quiet.removed': 'Quiet PIN removed.', 'cal.dark': 'Dark mode', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.today': 'Today',
     'cal.dayTitle': '{month} {day}', 'cal.reminder': 'Reminder for this day', 'cal.add': 'Add', 'cal.delete': 'Delete',
     'cal.none': 'No reminders for this day', 'cal.hasNotes': 'has reminders',
     'nav.notes': 'My notes', 'nav.notesHint': 'Tap three times to open',

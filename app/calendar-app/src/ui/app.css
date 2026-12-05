@@ -192,8 +192,8 @@ legend { padding: 0 .3rem; font-weight: 600; }
 }
 .screen.calendar .bar { border-bottom-color: transparent; }
 .screen.calendar h1, .screen.calendar .month h2 { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
-@media (min-width: 700px) { .screen.calendar::before { background-size: auto 120vh; background-position: top right;
-  -webkit-mask-image: linear-gradient(to left, #000 calc(120vh * .22), transparent calc(120vh * .38)); mask-image: linear-gradient(to left, #000 calc(120vh * .22), transparent calc(120vh * .38)); } }
+@media (min-width: 700px) { .screen.calendar::before { background-size: auto 175vh; background-position: top right;
+  -webkit-mask-image: linear-gradient(to left, #000 calc(175vh * .36), transparent calc(175vh * .47)); mask-image: linear-gradient(to left, #000 calc(175vh * .36), transparent calc(175vh * .47)); } }
 :root[data-theme='dark'] .screen.calendar::before { filter: brightness(.36) saturate(1.1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .screen.calendar::before { filter: brightness(.36) saturate(1.1); } }
 .theme-btn { padding: 0; width: 44px; border-radius: var(--pill); font-size: 1.1rem; }
@@ -222,3 +222,9 @@ legend { padding: 0 .3rem; font-weight: 600; }
   h1 { font-size: 1.75rem; }
 }
 @media (min-width: 1200px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .screen { max-width: 56rem; } .screen.calendar { max-width: 72rem; } }
+
+/* Header: language, theme, then My notes, which looks like a quiet tab (owner 5 Dec). */
+.bar-end { flex-wrap: wrap; justify-content: flex-end; }
+.notes-btn { border-radius: var(--pill); font-weight: 600; color: var(--accent); background: var(--surface); }
+.bar-end select { max-width: 9.5rem; }
+@media (max-width: 420px) { .screen.calendar .bar h1 { flex: 1 0 100%; } .screen.calendar .bar-end { flex: 1 0 100%; justify-content: space-between; } .bar-end select { flex: 1 1 auto; max-width: none; } }
