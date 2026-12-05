@@ -1,10 +1,11 @@
 // The landing page: an ordinary Ethiopian calendar with reminders. "My notes" opens the PIN pad only after
 // 3 taps within 1.5 s. Loud sound with no PIN: same day 10 times in 10 s, or the same sign 10 times in the box.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CalendarHomeProps, EthDay, Lang } from '../../../shared/types';
+import type { CalendarHomeProps, EthDay } from '../../../shared/types';
 import { addMonths, daysInMonth, sameDay, toEth, weekday } from './ethiopian';
 import { emergencySign, isAlarmSign, repeatCounter } from '../safety/alarm';
-import { currentTheme, toggleTheme } from '../shell/theme';
+import { PageTools } from '../ui/PageTools';
+import { toolWords } from '../ui/tool-words';
 import { LANGS, t } from '../i18n/t';
 
 const short = (s: string) => Array.from(s).slice(0, 2).join('');
@@ -14,7 +15,6 @@ export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNot
   const today = useMemo(() => toEth(new Date()), []);
   const [view, setView] = useState({ year: today.year, month: today.month });
   const [sel, setSel] = useState<EthDay>(today);
-  const [dark, setDark] = useState(() => currentTheme() === 'dark');
   const [text, setText] = useState('');
   const dayHit = useRef(repeatCounter());
   const notesTaps = useRef<number[]>([]);
@@ -48,14 +48,7 @@ export function CalendarHome({ reminders, onAddReminder, onDeleteReminder, onNot
       <header className="bar">
         <h1 id="cal-h" ref={h1} tabIndex={-1}>{t('cal.title')}</h1>
         <div className="bar-end">
-        {onLangChange && (
-          <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as Lang)}>
-            {LANGS.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
-          </select>
-        )}
-        <button type="button" className="theme-btn" onClick={() => setDark(toggleTheme() === 'dark')} aria-pressed={dark} aria-label={t('cal.dark')}>
-          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
-        </button>
+        <PageTools words={toolWords()} lang={lang} langs={LANGS} onLang={onLangChange} />
         <button type="button" className="notes-btn" onClick={tapNotes} aria-describedby="notes-hint">{t('nav.notes')}</button>
         <span id="notes-hint" className="sr">{t('nav.notesHint')}</span>
         </div>

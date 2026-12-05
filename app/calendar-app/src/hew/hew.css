@@ -18,11 +18,16 @@ body.hew-page { margin: 0; background: #eff5f4; color: #192c29; font: 1rem/1.5 s
 .hew-app :focus-visible { outline: 3px solid #94431c; outline-offset: 2px; }
 .hew-print { display: none; }
 @media (prefers-color-scheme: dark) {
-  body.hew-page { background: #142521; color: #e9f4ef; }
-  .hew-card, .hew-follow-ups li { background: #203b34; }
-  .hew-app button { color: #143127; background: #b7e0d1; }
-  .hew-app :focus-visible { outline-color: #ffc28c; }
+  :root:not([data-theme]) body.hew-page { background: #142521; color: #e9f4ef; }
+  :root:not([data-theme]) .hew-card, :root:not([data-theme]) .hew-follow-ups li { background: #203b34; }
+  :root:not([data-theme]) .hew-app button { color: #143127; background: #b7e0d1; }
+  :root:not([data-theme]) .hew-app :focus-visible { outline-color: #ffc28c; }
 }
+:root[data-theme="dark"] body.hew-page { background: #142521; color: #e9f4ef; }
+:root[data-theme="dark"] .hew-card, :root[data-theme="dark"] .hew-follow-ups li { background: #203b34; }
+:root[data-theme="dark"] .hew-app button { color: #143127; background: #b7e0d1; }
+:root[data-theme="dark"] .hew-app :focus-visible { outline-color: #ffc28c; }
+
 @media print {
   .hew-app > * { display: none !important; }
   .hew-app .hew-print { display: block !important; color: #000; }
@@ -34,6 +39,16 @@ body.hew-page { margin: 0; background: #eff5f4; color: #192c29; font: 1rem/1.5 s
 .hew-app :is(input:not([type=checkbox]), select, button) { border-radius: 10px; }
 .hew-app button { border-color: #215147; font-weight: 600; }
 .hew-app select { background: #fff; }
-@media (prefers-color-scheme: dark) { .hew-card, .hew-follow-ups li { border-color: #36524b; } .hew-app select { background: #203b34; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hew-card, :root:not([data-theme]) .hew-follow-ups li { border-color: #36524b; }
+  :root:not([data-theme]) .hew-app select { background: #203b34; }
+}
+:root[data-theme="dark"] .hew-card, :root[data-theme="dark"] .hew-follow-ups li { border-color: #36524b; }
+:root[data-theme="dark"] .hew-app select { background: #203b34; }
+
 .hew-app button[type=submit], .hew-app form button:last-child { background: #215147; color: #fff; border-color: #215147; }
-@media (prefers-color-scheme: dark) { .hew-app button[type=submit], .hew-app form button:last-child { background: #b7e0d1; color: #143127; border-color: #b7e0d1; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hew-app button[type=submit], :root:not([data-theme]) .hew-app form button:last-child { background: #b7e0d1; color: #143127; border-color: #b7e0d1; }
+}
+:root[data-theme="dark"] .hew-app button[type=submit], :root[data-theme="dark"] .hew-app form button:last-child { background: #b7e0d1; color: #143127; border-color: #b7e0d1; }
+

@@ -1,0 +1,97 @@
+/* Shared look for every page (owner 5 Dec): high contrast looks, the language and look pickers, the netela backdrop,
+   and the round help robot. Her app gets the tokens from app.css; staff pages get the overrides at the bottom. */
+
+/* High contrast, light: pure black on white, every border visible. */
+:root[data-theme='contrast'] {
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #FFFFFF; --fg: #000000; --muted: #000000;
+  --accent: #00307A; --accent-fg: #FFFFFF; --soft: #FFFFFF; --border: #000000; --line: #000000;
+  --today: #FFE600; --focus: #C80000; --exit: #A30000; --on-exit: #FFFFFF;
+  --info-bg: #FFFFFF; --warn-bg: #FFFFFF; --warn-text: #000000; --danger: #A30000;
+  --shadow-1: none; --shadow-2: none;
+}
+/* High contrast, dark: white and yellow on black. */
+:root[data-theme='dark-contrast'] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #000000; --surface-2: #000000; --fg: #FFFFFF; --muted: #FFFFFF;
+  --accent: #FFE600; --accent-fg: #000000; --soft: #000000; --border: #FFFFFF; --line: #FFFFFF;
+  --today: #333300; --focus: #00E5FF; --exit: #FF5A4D; --on-exit: #000000;
+  --info-bg: #000000; --warn-bg: #000000; --warn-text: #FFE600; --danger: #FF8A80;
+  --shadow-1: none; --shadow-2: none;
+}
+:root[data-theme$='contrast'] :is(.card, .tiles button, .grid, .reminders, .ask, fieldset, .tabs, .what, .breathe, button, input, select, textarea) { border-width: 2px; border-style: solid; border-color: var(--line); }
+:root[data-theme$='contrast'] :focus-visible { outline-width: 4px; }
+:root[data-theme$='contrast'] a { text-decoration: underline; }
+:root[data-theme$='contrast'] .day.today { color: var(--fg); }
+:root[data-theme$='contrast'] .screen.calendar::before, :root[data-theme$='contrast'] body::before { display: none; }
+
+/* Language and look pickers: one tidy row of pills, wraps instead of overlapping. */
+.page-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.page-tools .tool { position: relative; display: inline-flex; align-items: center; }
+.page-tools .tool-ic { position: absolute; left: .7rem; pointer-events: none; font-size: 1rem; line-height: 1; }
+.page-tools select {
+  appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 11rem; width: auto;
+  padding: .4rem 2rem .4rem 2.1rem; border-radius: 999px; border: 1px solid var(--line, #c9d6d2);
+  background: var(--surface, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .8rem center;
+  color: var(--fg, inherit); font: inherit; font-weight: 600; box-shadow: var(--shadow-1, none); cursor: pointer;
+}
+.bar .page-tools select, .screen .page-tools select { width: auto; max-width: 11rem; }
+.page-tools select:focus-visible { outline: 3px solid var(--focus, #b45309); outline-offset: 2px; }
+@media (max-width: 420px) { .page-tools { flex: 1 1 auto; } .page-tools .tool { flex: 1 1 8rem; } .page-tools select, .bar .page-tools select { width: 100%; max-width: none; } }
+
+/* Netela on every page: on her calendar it fills the page (app.css); elsewhere a calmer drape in the top corner. */
+body:not(:has(.screen.calendar))::before {
+  content: ''; position: fixed; top: 0; right: 0; width: min(440px, 70vw); height: 75vh; z-index: -1; pointer-events: none;
+  background: url('./netela.svg') top right / cover no-repeat; opacity: .55;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 95%); mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+}
+:root[data-theme='dark'] body::before { filter: brightness(.36) saturate(1.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) body::before { filter: brightness(.36) saturate(1.1); } }
+
+/* Round help robot in her space: always in reach, never over Quick exit or the accessibility bar. */
+.help-bot {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 64px; padding: .35rem 1rem .35rem .35rem; border-radius: 999px; border: 2px solid var(--accent-fg, #fff);
+  background: var(--accent, #1F6F6B); color: var(--accent-fg, #fff); font: inherit; font-weight: 700; box-shadow: var(--shadow-2, 0 4px 12px rgb(0 0 0 / .2)); cursor: pointer;
+}
+.help-bot svg { width: 52px; height: 52px; flex-shrink: 0; }
+.help-bot:hover { filter: brightness(1.08); }
+@media (max-width: 420px) { .help-bot .help-bot-word { display: none; } .help-bot { padding: .35rem; } }
+
+/* Staff pages in the high contrast looks */
+:root[data-theme='contrast'] :is(.partner-page, body.hew-page, body.ussd-page) { background: #fff; color: #000; }
+:root[data-theme='dark-contrast'] :is(.partner-page, body.hew-page, body.ussd-page) { background: #000; color: #fff; }
+:root[data-theme='contrast'] :is(.partner-card, .hew-card, .hew-follow-ups li, .osc, .osc-desk, .osc-note, .osc-urgent) { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='dark-contrast'] :is(.partner-card, .hew-card, .hew-follow-ups li, .osc, .osc-desk, .osc-note, .osc-urgent) { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme='contrast'] :is(.partner-shell, .hew-app) :is(input, select, textarea) { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='dark-contrast'] :is(.partner-shell, .hew-app) :is(input, select, textarea) { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme='contrast'] :is(.partner-shell, .hew-app) button { background: #00307A; color: #fff; border: 2px solid #000; }
+:root[data-theme='dark-contrast'] :is(.partner-shell, .hew-app) button { background: #FFE600; color: #000; border: 2px solid #fff; }
+:root[data-theme$='contrast'] .demo-logins { border: 2px solid currentColor !important; }
+/* One Stop Centre board in the dark look */
+:root[data-theme='dark'] :is(.osc, .osc-desk) { background: #1B2427; color: #ECEFEE; border-color: #2A3538; }
+:root[data-theme='dark'] :is(.osc-note) { background: #1C2A3A; }
+:root[data-theme='dark'] :is(.osc-urgent) { background: #33291A; color: #FFE08A; }
+:root[data-theme='dark'] :is(.osc-what) { color: #B5C1C0; }
+:root[data-theme='dark'] :is(.osc-ok) { color: #7CCFC4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.osc, .osc-desk) { background: #1B2427; color: #ECEFEE; border-color: #2A3538; }
+  :root:not([data-theme]) .osc-note { background: #1C2A3A; }
+  :root:not([data-theme]) .osc-urgent { background: #33291A; color: #FFE08A; }
+}
+/* Staff page header: title and pickers on one line, wrapping on small phones */
+.staff-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.staff-top h1 { margin: .5rem 0; }
+/* Staff pages: screen reader only labels, and pickers keep their pill look over the page's own select styles. */
+.page-tools .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page-tools .tool select.tool-select, :is(.partner-shell, .hew-app, .ussd-demo, .screen) .page-tools .tool select {
+  appearance: none; -webkit-appearance: none; width: auto; min-width: 9rem; max-width: 12rem; min-height: 44px;
+  padding: .4rem 2rem .4rem 2.1rem; border-radius: 999px; border: 1px solid var(--line, #9fb3ad); font-weight: 600;
+  background: var(--surface, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .8rem center;
+}
+:root[data-theme='dark'] :is(.partner-shell, .hew-app, .ussd-demo) .page-tools select { background-color: #20352c; color: #edf6f1; }
+:root[data-theme='dark-contrast'] .page-tools select { background-color: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme='contrast'] .page-tools select { background-color: #fff; color: #000; border: 2px solid #000; }
+@media (max-width: 420px) { :is(.partner-shell, .hew-app, .ussd-demo, .screen) .page-tools .tool select { width: 100%; max-width: none; } }
+/* Calmer corner netela where pages carry more text */
+body:not(:has(.screen.calendar))::before { width: min(340px, 55vw); height: 55vh; opacity: .4; }

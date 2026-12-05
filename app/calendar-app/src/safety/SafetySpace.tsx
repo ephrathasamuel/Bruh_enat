@@ -22,6 +22,9 @@ import type { SentReport } from '../../../shared/types';
 import { LANGS, t } from '../i18n/t';
 import type { Lang } from '../../../shared/types';
 import { QuietPin } from './QuietPin';
+import { PageTools } from '../ui/PageTools';
+import { HelpBot } from './HelpBot';
+import { toolWords } from '../ui/tool-words';
 import { Icon } from '../ui/Icon';
 
 const SERVICES = servicesJson as ServiceEntry[];
@@ -67,9 +70,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
   const go = (v: View) => { setSure(false); setSent(null); setView(v); };
   const exit = (
     <div className="bar-end">
-      <select aria-label="ቋንቋ / Language" value={lang} onChange={(e) => onLangChange(e.target.value as Lang)}>
-        {LANGS.map(([v, n]) => <option key={v} value={v} lang={v}>{n}</option>)}
-      </select>
+      <PageTools words={toolWords()} lang={lang} langs={LANGS} onLang={onLangChange} />
       <button type="button" className="exit" onClick={onQuickExit}>{t('safety.quickExit')}</button>
     </div>
   );
@@ -151,6 +152,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
           </div>
         ) : <button type="button" className="danger" onClick={() => setSure(true)}>{t('wipe.button')}</button>)}
       </div>
+      {view !== 'ask' && <HelpBot onOpen={() => go('ask')} />}
       {view !== 'home' && <button type="button" className="home" onClick={() => go('home')}>{t('home.title')}</button>}
     </section>
   );

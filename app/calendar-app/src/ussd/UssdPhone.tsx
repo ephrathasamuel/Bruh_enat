@@ -3,6 +3,8 @@ import { makeCode } from '../../../shared/report';
 import { verifiedPhones, type ChatService } from '../../../shared/chat/retrieve';
 import { contactStep, fillScreen, lookupNode, SCREEN_MS, SHORT_CODE, verifiedReferralText, type UssdLang, type UssdMenus, type UssdNode } from './session';
 import './ussd.css';
+import { PageTools } from '../ui/PageTools';
+import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
 
 export { todayText } from './session';
 export type { UssdLang } from './session';
@@ -139,7 +141,7 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
 export function UssdDemo() {
   const [lang, setLang] = useState<UssdLang>('en');
   return <main className="ussd-demo">
-    <h1>{t('title')}</h1>
+    <div className="staff-top"><h1>{t('title')}</h1><PageTools words={STAFF_TOOL_WORDS.en} /></div>
     <p>{t('licence')}</p>
     <p>{t('synthetic')}</p>
     <label htmlFor="ussd-language">{t('language')}</label>

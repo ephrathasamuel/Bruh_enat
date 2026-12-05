@@ -4,6 +4,8 @@ import { referralServices, referralSummary, referralTargets } from '../../../sha
 import type { AccessEntry } from '../../../shared/report-store';
 import { t } from './strings';
 import { OscBoard } from './OscBoard';
+import { PageTools } from '../ui/PageTools';
+import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
 
 type Service = { id: string; name: string; publicJwk: JsonWebKey };
 type Login = { token: string; wrapped: WrappedKey; name: string; expiresAt: number };
@@ -81,7 +83,7 @@ export function PartnerApp() {
 
   return (
     <main className="partner-shell">
-      <h1 tabIndex={-1} ref={title}>{t('title')}</h1>
+      <div className="staff-top"><h1 tabIndex={-1} ref={title}>{t('title')}</h1><PageTools words={STAFF_TOOL_WORDS.en} /></div>
       <p>{t('demo')}</p>
       {notice && <p role="status">{notice}</p>}
       {session ? <Inbox key={session.token} session={session} onExpire={() => clearSession(session.token, t('expired'))} onSignOut={() => void signOut(session)} />
@@ -95,8 +97,14 @@ export function PartnerApp() {
   );
 }
 
+// The demo services are built in, so the sign in form shows even before (or without) the server list.
+const DEMO_SERVICES: Array<Pick<Service, 'id' | 'name'>> = [
+  { id: 'svc.ewla', name: 'Sample legal aid service (DEMO, not a real service)' },
+  { id: 'demo.osc', name: 'Sample Zone One Stop Centre (SYNTHETIC)' },
+];
+
 function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {
-  const [services, setServices] = useState<Service[]>([]);
+  const [services, setServices] = useState<Array<Pick<Service, 'id' | 'name'>>>(DEMO_SERVICES);
   const [service, setService] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -127,23 +135,14 @@ function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {
     }
   }
 
-  async function loadServices() {
-    setBusy(true);
-    setError('');
-    try {
-      setServices(await request<Service[]>('list'));
-    } catch {
-      setError(t('listError'));
-    } finally {
-      setBusy(false);
-    }
-  }
+  useEffect(() => {
+    request<Service[]>('list').then((list) => { if (list.length) setServices(list); }).catch(() => undefined);
+  }, []);
 
   return (
     <section className="partner-card">
       <p>{t('intro')}</p>
-      {services.length === 0 && <button disabled={busy} onClick={() => void loadServices()}>{t('choose')}</button>}
-      {services.length > 0 && <form className="partner-form" onSubmit={(event) => void signIn(event)}>
+      {<form className="partner-form" onSubmit={(event) => void signIn(event)}>
         <label htmlFor="partner-service">{t('service')}</label>
         <select id="partner-service" required value={service} onChange={(event) => setService(event.target.value)}>
           <option value="">{t('choose')}</option>

@@ -1,7 +1,7 @@
 const en = {
   title: 'Health extension worker',
   demo: 'Fictional rehearsal only. Do not enter anyone’s real details.',
-  worker: 'Demo worker ID', pass: 'Demo passphrase', login: 'Sign in', leave: 'Leave now',
+  worker: 'Username (worker ID)', pass: 'Password', login: 'Sign in', leave: 'Leave now',
   loginError: 'Demo sign-in failed. Check your details or whether this rehearsal is enabled.',
   expired: 'The session ended. Sign in again.',
   exitUnknown: 'This screen was cleared. Server sign-out could not be confirmed.',
@@ -26,7 +26,7 @@ const en = {
 const am: Record<keyof typeof en, string> = {
   title: 'የጤና ኤክስቴንሽን ባለሙያ',
   demo: 'የልምምድ ማሳያ ብቻ። የማንንም እውነተኛ መረጃ አያስገቡ።',
-  worker: 'የማሳያ ሠራተኛ መለያ', pass: 'የማሳያ የይለፍ ቃል', login: 'ይግቡ', leave: 'አሁን ይውጡ',
+  worker: 'የተጠቃሚ ስም (የሠራተኛ መለያ)', pass: 'የይለፍ ቃል', login: 'ይግቡ', leave: 'አሁን ይውጡ',
   loginError: 'ወደ ማሳያው መግባት አልተቻለም። የመግቢያ መረጃዎን ያረጋግጡ።',
   expired: 'ክፍለ ጊዜው አልቋል። እንደገና ይግቡ።',
   exitUnknown: 'ይህ ገጽ ተጸድቷል። ከአገልጋዩ መውጣቱ አልተረጋገጠም።',

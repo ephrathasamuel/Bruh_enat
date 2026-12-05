@@ -72,7 +72,7 @@ function SafeSources() {
         {sources.map((source) => (
           <li key={source.id}>
             <strong>{source.title}</strong>
-            <span> — {source.maker}</span>
+            <span>: {source.maker}</span>
             {asking === source.id ? (
               <div>
                 <p>{lt('learn.safe.copyWarn')}</p>
@@ -150,7 +150,7 @@ export function LearnPage({ session, quickCards, onShare }: { session: SafetySes
         {story && <article><StoryArt /><p>{lt('learn.storyHead')}: {story}</p></article>}
         <button type="button" aria-expanded={revealed} onClick={() => setRevealed(true)}>
           {lt('learn.canNow')}
-          {revealed ? `: ${table[`L.${lesson.id}.do`]}` : ` — ${lt('learn.tapReveal')}`}
+          {revealed ? `: ${table[`L.${lesson.id}.do`]}` : `: ${lt('learn.tapReveal')}`}
         </button>
         <p>{lt('learn.check')}</p>
         <button type="button" onClick={() => { void markDone(lesson.id).then(() => setCheer(true)); }}>{lt('learn.check.ok')}</button>
@@ -174,7 +174,7 @@ export function LearnPage({ session, quickCards, onShare }: { session: SafetySes
             <li key={item.id}>
               <button type="button" onClick={() => setLessonId(item.id)}>
                 {done.includes(item.id) ? '✓ ' : ''}{index + 1}. {lt(`L.${item.id}.t`)}
-                {' — '}{lt('learn.min', item.minutes)}
+                {': '}{lt('learn.min', item.minutes)}
               </button>
             </li>
           ))}
@@ -201,8 +201,8 @@ export function LearnPage({ session, quickCards, onShare }: { session: SafetySes
             <li key={item.id}>
               <button type="button" onClick={() => setPathId(item.id)}>
                 <strong>{lt(`P.${item.id}.t`)}</strong>
-                <span> — {lt(`P.${item.id}.d`)}</span>
-                {item.audience === 'helper' && <span> — {lt('learn.helperTag')}</span>}
+                <span>: {lt(`P.${item.id}.d`)}</span>
+                {item.audience === 'helper' && <span>: {lt('learn.helperTag')}</span>}
               </button>
             </li>
           ))}

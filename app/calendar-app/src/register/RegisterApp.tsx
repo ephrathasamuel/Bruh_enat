@@ -1,5 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import placesData from '../../../content/places.json';
+import { PageTools } from '../ui/PageTools';
+import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
 import {
   PLACE_TYPES,
   REG_LANGS,
@@ -17,7 +19,7 @@ import {
 
 /** All UI text in one object for later translation (TASK-005). */
 const TEXT = {
-  banner: 'SYNTHETIC DEMO — Organisational registration only. No real personal or case data.',
+  banner: 'SYNTHETIC DEMO: Organisational registration only. No real personal or case data.',
   title: 'Partner registration',
   honestRule: 'Places appear to women only after approval and a phone check.',
   orgRule: 'Organisations register, never individuals. Volunteers are vetted and reached only through an approved organisation.',
@@ -152,6 +154,7 @@ export function RegisterApp() {
 
       <header className="top-bar" style={{ flexWrap: 'wrap', gap: 8 }}>
         <h1 className="app-title" style={{ margin: 0 }}>{TEXT.title}</h1>
+        <PageTools words={STAFF_TOOL_WORDS.en} />
         <nav aria-label="Registration sections" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(['apply', 'admin', 'volunteers'] as const).map((k) => (
             <button

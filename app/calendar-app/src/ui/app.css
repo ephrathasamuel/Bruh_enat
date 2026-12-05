@@ -1,3 +1,4 @@
+@import './look.css';
 /* Look and feel (UI uplift 5 Dec). Tokens from the first build (gbv-hackathon round 6): calm teal, red only for quick exit and the loud sound.
    Every text pair is 5.5:1 or more. Local fonts only, never a CDN. Class names unchanged, so behaviour and tests stay the same. */
 :root {
@@ -29,7 +30,7 @@
     --art-warm: #F0C070; --art-leaf: #8FD0B0;
   }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme]) {
     --bg: #12181A; --surface: #1B2427; --surface-2: #222D30;
     --fg: #ECEFEE; --muted: #B5C1C0;
     --accent: #7CCFC4; --accent-fg: #0E2321; --soft: #21403C;
@@ -195,7 +196,7 @@ legend { padding: 0 .3rem; font-weight: 600; }
 @media (min-width: 700px) { .screen.calendar::before { background-size: auto 175vh; background-position: top right;
   -webkit-mask-image: linear-gradient(to left, #000 calc(175vh * .36), transparent calc(175vh * .47)); mask-image: linear-gradient(to left, #000 calc(175vh * .36), transparent calc(175vh * .47)); } }
 :root[data-theme='dark'] .screen.calendar::before { filter: brightness(.36) saturate(1.1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .screen.calendar::before { filter: brightness(.36) saturate(1.1); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .screen.calendar::before { filter: brightness(.36) saturate(1.1); } }
 .theme-btn { padding: 0; width: 44px; border-radius: var(--pill); font-size: 1.1rem; }
 .bar-end { display: flex; gap: .5rem; align-items: center; }
 

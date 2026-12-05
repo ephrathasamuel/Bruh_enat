@@ -23,11 +23,16 @@
 .partner-shell dd { margin-inline-start: 0; margin-block-end: .6rem; white-space: pre-wrap; }
 .partner-shell dt { font-weight: 600; }
 @media (prefers-color-scheme: dark) {
-  .partner-page { color: #edf6f1; background: #14211c; }
-  .partner-card, .partner-shell input, .partner-shell select { background: #20352c; border-color: #a4b8ae; }
-  .partner-shell button { color: #172720; background: #bde7d4; }
-  .partner-shell :focus-visible { outline-color: #ffc18f; }
+  :root:not([data-theme]) .partner-page { color: #edf6f1; background: #14211c; }
+  :root:not([data-theme]) .partner-card, :root:not([data-theme]) .partner-shell input, :root:not([data-theme]) .partner-shell select { background: #20352c; border-color: #a4b8ae; }
+  :root:not([data-theme]) .partner-shell button { color: #172720; background: #bde7d4; }
+  :root:not([data-theme]) .partner-shell :focus-visible { outline-color: #ffc18f; }
 }
+:root[data-theme="dark"] .partner-page { color: #edf6f1; background: #14211c; }
+:root[data-theme="dark"] .partner-card, :root[data-theme="dark"] .partner-shell input, :root[data-theme="dark"] .partner-shell select { background: #20352c; border-color: #a4b8ae; }
+:root[data-theme="dark"] .partner-shell button { color: #172720; background: #bde7d4; }
+:root[data-theme="dark"] .partner-shell :focus-visible { outline-color: #ffc18f; }
+
 
 /* Virtual One Stop Centre board (phase 12) */
 .osc { margin: 1rem 0; padding: 1rem; border: 2px solid #1f6f6b; border-radius: 14px; background: #fff; }

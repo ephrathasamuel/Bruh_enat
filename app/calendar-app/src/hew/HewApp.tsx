@@ -3,6 +3,8 @@ import { careClock, HEW_NEEDS, type HewCase, type HewChoice } from '../../../sha
 import { verifiedPhones, type ChatService } from '../../../shared/chat/retrieve';
 import type { NeedArea } from '../../../shared/types';
 import { HewRequestError, hewRequest } from './api';
+import { PageTools } from '../ui/PageTools';
+import { STAFF_TOOL_WORDS } from '../ui/staff-tool-words';
 import { t, type HewKey, type HewLang } from './strings';
 
 interface Session { token: string; expiresAt: number }
@@ -64,11 +66,7 @@ export function HewApp() {
     </header>
     <p className="hew-demo">{t(lang, 'demo')}</p>
     <div className="hew-actions">
-      <label htmlFor="hew-language">{t(lang, 'language')}</label>
-      <select id="hew-language" value={lang} onChange={(event) => setLang(event.target.value === 'am' ? 'am' : 'en')}>
-        <option value="en" lang="en">English</option>
-        <option value="am" lang="am">አማርኛ</option>
-      </select>
+      <PageTools words={STAFF_TOOL_WORDS[lang]} lang={lang} langs={[['en', 'English'], ['am', 'አማርኛ']] as const} onLang={(l) => setLang(l)} />
     </div>
     {notice && <p role="status">{t(lang, notice)}</p>}
     {session ? <Workspace key={session.token} lang={lang} session={session} onExpire={() => clear(session.token, 'expired')} />
