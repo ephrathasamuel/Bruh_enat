@@ -87,3 +87,9 @@ Owner review needed before marking the live privacy gate clear:
 - Chrome axe WCAG A/AA scan: zero critical or serious findings on the calendar, PIN setup, cover, safety home, report form, partner sign-in, USSD menu, HEW sign-in, and HEW private visit. Ran each in light and dark. Corrected partner and HEW horizontal overflow and repeated the scan at 320 CSS pixels and 390 CSS pixels with the document text set to 200%. All nine audited states had zero horizontal overflow after the fix.
 - Keyboard smoke passed for partner sign-in/sign-out and USSD dialing and menu navigation. Registration and the learning widget were placeholders in this candidate. Hosted verification, screen-reader testing, and additional interactive states are still open.
 
+## Hosted report smoke runner
+
+- Run `node app/scripts/report-release-smoke.mjs` from the repo with `BASE_URL` set to the synthetic-only deployed preview. The runner uses Playwright Core (set `PW_CORE` to the module path if needed) and Edge by default.
+- The runner checks for the fictional-service notice before submitting. It creates one fictional report, checks consent reset and ciphertext on the wire, verifies the second partner cannot see the original, then checks forwarding, withdrawal of the copy, and server sign-out.
+- Passed locally on the temporary integrated candidate. No published preview URL was recorded in the owner handoff when checked, so hosted verification has no result yet.
+
