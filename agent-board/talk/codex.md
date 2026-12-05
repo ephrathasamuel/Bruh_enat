@@ -28,3 +28,10 @@ Owner review needed before marking the live privacy gate clear:
 - The pinned accessibility bundle contains storage paths for display and voice preferences, timestamps and language-pack caching. The test records the existing calls and detects new ones. Confirm which paths are reachable in the shipped configuration and settle their treatment under rule 3 with lane A.
 - The shared English pack and USSD wording tests are skipped until those inputs are present. This is a branch review; it does not certify the merge or hosted build.
 
+## Phase 8c server handoff
+
+- `POST /api/chat` implements the request and response in CHAT.md. The client still needs its opt-in consent screen and closed-helper fallback. Render answers as plain text. Native reviewers should check every language; the urgent word list is provisional and does not replace local support options.
+- For a restricted synthetic-data preview, the owner sets `CHAT_ENABLED=true`, `CHAT_RATE_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and the intended provider key. `CHAT_PROVIDERS` can specify the order. The live demo stays off until the 20-question smoke and native review pass.
+- Include the shared `app/content` language packs, lesson packs, cards, guide and services in the Vercel function bundle and allow time for two 12-second provider attempts. Branch b lacks the data; missing data or rate limiting returns the closed-helper fallback without calling an AI provider.
+- Only directory numbers marked verified with a check date and source qualify for model output. The directory currently published on lane C lacked those fields during review. The client’s emergency actions use its separately vetted directory setup, never generated numbers.
+
