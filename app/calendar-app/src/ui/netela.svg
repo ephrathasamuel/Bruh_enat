@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice">
-  <!-- A netela draped from the top right corner, flowing down to halfway, with its tibeb band along the edge. Still, no animation. -->
+  <!-- A netela draped from the top right corner, flowing down to halfway, with its tibeb band along the edge. Still, no animation.
+       Then it folds back at the left and wraps across the lower page, the same tibeb coming back, like a blanket. -->
   <defs>
     <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0 3h6M3 0v6" stroke="#C9BFA8" stroke-width=".4" opacity=".28"/>
@@ -31,5 +32,16 @@
     <path d="M -10 420 C 95 385 190 320 252 240 S 352 85 400 28" stroke="url(#tibeb)" stroke-width="29"/>
     <!-- fringe -->
     <path d="M -10 438 C 97 403 202 336 266 252 S 368 98 412 40" stroke="#CDBF9E" stroke-width="10" stroke-dasharray="1.2 3.2"/>
+  </g>
+  <!-- the wrap: folds back at the left and returns across the lower page -->
+  <path d="M -10 440 C 130 490 280 575 400 640 L 400 800 C 260 690 120 610 -10 575 Z" fill="#F4EEDF"/>
+  <path d="M -10 440 C 130 490 280 575 400 640 L 400 800 C 260 690 120 610 -10 575 Z" fill="url(#weave)"/>
+  <path d="M -10 505 C 140 550 280 625 400 715" fill="none" stroke="#E4DCC8" stroke-width="2"/>
+  <path d="M -10 440 C 130 490 280 575 400 640" fill="none" stroke="url(#tibeb-thin)" stroke-width="7"/>
+  <path d="M -10 420 C 8 428 10 438 -10 446" fill="none" stroke="#D8CCB0" stroke-width="3"/>
+  <g fill="none">
+    <path d="M -10 575 C 120 610 260 690 400 800" stroke="#D9A21B" stroke-width="36"/>
+    <path d="M -10 575 C 120 610 260 690 400 800" stroke="url(#tibeb)" stroke-width="29"/>
+    <path d="M -10 593 C 118 628 252 708 392 818" stroke="#CDBF9E" stroke-width="10" stroke-dasharray="1.2 3.2"/>
   </g>
 </svg>

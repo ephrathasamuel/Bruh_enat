@@ -9,7 +9,7 @@ const list = (p: string, xs: string[], from = 1) => Object.fromEntries(xs.map((x
 export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
   am: {
     ...list('cal.m', M_AM), ...list('cal.wd', W_AM, 0),
-    'cal.title': 'ቀን መቁጠሪያ', 'cal.prev': 'ያለፈው ወር', 'cal.next': 'የሚቀጥለው ወር', 'cal.today': 'ዛሬ',
+    'cal.title': 'ቀን መቁጠሪያ', 'cal.monthTab': 'ወር', 'cal.dark': 'ጨለማ ገጽታ', 'cal.prev': 'ያለፈው ወር', 'cal.next': 'የሚቀጥለው ወር', 'cal.today': 'ዛሬ',
     'cal.dayTitle': '{month} {day}', 'cal.reminder': 'ማስታወሻ ለዚህ ቀን', 'cal.add': 'ጨምር', 'cal.delete': 'አጥፋ',
     'cal.none': 'ለዚህ ቀን ማስታወሻ የለም', 'cal.hasNotes': 'ማስታወሻ አለ',
     'nav.notes': 'የእኔ ማስታወሻዎች', 'nav.notesHint': 'ለመክፈት ሦስት ጊዜ ይንኩ',
@@ -63,7 +63,7 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
   },
   en: {
     ...list('cal.m', M_EN), ...list('cal.wd', W_EN, 0),
-    'cal.title': 'Calendar', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.today': 'Today',
+    'cal.title': 'Calendar', 'cal.monthTab': 'Month', 'cal.dark': 'Dark mode', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.today': 'Today',
     'cal.dayTitle': '{month} {day}', 'cal.reminder': 'Reminder for this day', 'cal.add': 'Add', 'cal.delete': 'Delete',
     'cal.none': 'No reminders for this day', 'cal.hasNotes': 'has reminders',
     'nav.notes': 'My notes', 'nav.notesHint': 'Tap three times to open',

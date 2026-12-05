@@ -7,6 +7,7 @@ import guideJson from '../../../content/guide.json';
 import servicesJson from '../../../content/services.json';
 import type { BlockStore, VoiceStore } from '../vault/voice';
 import { forgetAssist } from '../shell/assist';
+import { forgetTheme } from '../shell/theme';
 import { ReadAloud } from './ReadAloud';
 import { VoiceNotes } from './VoiceNotes';
 import { Evidence } from './Evidence';
@@ -134,7 +135,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
             <p id="wipe-q"><strong>{t('wipe.confirm')}</strong></p>
             <div className="row">
               <button type="button" onClick={() => setSure(false)}>{t('wipe.cancel')}</button>
-              <button type="button" className="danger" onClick={() => void session.deleteAll().then(() => { forgetAssist(); onWiped(); })}>{t('wipe.yes')}</button>
+              <button type="button" className="danger" onClick={() => void session.deleteAll().then(() => { forgetAssist(); forgetTheme(); onWiped(); })}>{t('wipe.yes')}</button>
             </div>
           </div>
         ) : <button type="button" className="danger" onClick={() => setSure(true)}>{t('wipe.button')}</button>)}

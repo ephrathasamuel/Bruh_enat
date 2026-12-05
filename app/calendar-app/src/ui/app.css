@@ -16,8 +16,20 @@
   font-family: "Noto Sans Ethiopic", "Nyala", "Ebrima", system-ui, sans-serif;
   line-height: 1.6; /* Ethiopic needs more room than Latin */
 }
+:root[data-theme='dark'] {
+    --bg: #12181A; --surface: #1B2427; --surface-2: #222D30;
+    --fg: #ECEFEE; --muted: #B5C1C0;
+    --accent: #7CCFC4; --accent-fg: #0E2321; --soft: #21403C;
+    --border: #6E8083; --line: #2A3538;
+    --today: #21403C; --focus: #F0A93B;
+    --exit: #C4320A; --on-exit: #FFFFFF;
+    --info-bg: #1C2A3A; --warn-bg: #33291A; --warn-text: #FFE08A;
+    --danger: #FF9A8F;
+    --shadow-1: none; --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+    --art-warm: #F0C070; --art-leaf: #8FD0B0;
+  }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #12181A; --surface: #1B2427; --surface-2: #222D30;
     --fg: #ECEFEE; --muted: #B5C1C0;
     --accent: #7CCFC4; --accent-fg: #0E2321; --soft: #21403C;
@@ -30,6 +42,8 @@
     --art-warm: #F0C070; --art-leaf: #8FD0B0;
   }
 }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 /* Base */
 * { box-sizing: border-box; }
@@ -178,5 +192,33 @@ legend { padding: 0 .3rem; font-weight: 600; }
 }
 .screen.calendar .bar { border-bottom-color: transparent; }
 .screen.calendar h1, .screen.calendar .month h2 { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
-@media (min-width: 700px) { .screen.calendar::before { background-size: 700px auto; background-position: top right; } }
-@media (prefers-color-scheme: dark) { .screen.calendar::before { opacity: .35; } }
+@media (min-width: 700px) { .screen.calendar::before { background-size: auto 120vh; background-position: top right;
+  -webkit-mask-image: linear-gradient(to left, #000 calc(120vh * .22), transparent calc(120vh * .38)); mask-image: linear-gradient(to left, #000 calc(120vh * .22), transparent calc(120vh * .38)); } }
+:root[data-theme='dark'] .screen.calendar::before { filter: brightness(.36) saturate(1.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .screen.calendar::before { filter: brightness(.36) saturate(1.1); } }
+.theme-btn { padding: 0; width: 44px; border-radius: var(--pill); font-size: 1.1rem; }
+.bar-end { display: flex; gap: .5rem; align-items: center; }
+
+/* Calendar tabs (owner 5 Dec): "My notes" sits with the other tabs, so it looks like any calendar site. */
+.tabs { display: flex; gap: .25rem; padding: .25rem; margin: 0 0 1rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--pill); box-shadow: var(--shadow-1); }
+.tabs button { flex: 1 1 0; min-width: 0; border: 0; box-shadow: none; background: transparent; border-radius: var(--pill);
+  padding: .4rem .5rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs button:hover { background: var(--surface-2); color: var(--fg); }
+.tabs button[aria-current='page'] { background: var(--soft); color: var(--accent); }
+.screen.calendar .reminders { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: .9rem 1rem; box-shadow: var(--shadow-1); }
+.screen.calendar .reminders h2 { margin-top: 0; }
+
+/* Larger screens: more room, two columns where it helps */
+@media (min-width: 900px) {
+  .screen { max-width: 46rem; padding-top: 2rem; }
+  .screen.calendar { max-width: 64rem; }
+  .cal-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+  .cal-body .grid { margin-bottom: 0; }
+  .day { min-height: 56px; font-size: 1.05rem; }
+  .screen.calendar .reminders { margin-top: 3.4rem; }
+  .tabs { max-width: 28rem; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  h1 { font-size: 1.75rem; }
+}
+@media (min-width: 1200px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .screen { max-width: 56rem; } .screen.calendar { max-width: 72rem; } }
