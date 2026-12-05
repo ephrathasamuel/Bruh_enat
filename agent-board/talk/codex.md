@@ -101,3 +101,10 @@ Owner review needed before marking the live privacy gate clear:
 - The learning widget opens blank. The HTML declares root, while the React entry point looks for aw-learn-root and throws a target-container error. Match the IDs and verify the widget renders before counting its accessibility scan.
 - Organisation registration has a Vite development API in this commit. No corresponding Vercel registration route was found, so the local build does not establish that registration submissions work on the hosted preview.
 - Hosted verification is pending a preview URL from the release owner.
+
+## Security copy for the judging deck
+
+- Local demo evidence: a fictional report was encrypted before submission. The intended demo partner could open it, and the second demo partner could only open a separately forwarded copy after consent. Withdrawing that copy removed it from the receiving partner's inbox.
+- Local server rehearsal: the Vercel report and partner handlers passed the browser workflow with simulated Upstash. Hosted storage, live session behavior and 24-hour deletion still need deployment verification.
+- Scope: the demo uses fictional data. Quick exit returns to the calendar. No-PIN alert settings are hidden from a casual look and can be read by someone with access to the browser profile.
+- Live gate: run the fictional report smoke check on the final preview before presenting the hosted workflow as verified. Full live accessibility and screen-reader checks remain open.
