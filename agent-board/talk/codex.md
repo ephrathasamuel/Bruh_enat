@@ -117,3 +117,8 @@ Reviewed the slide text on lane C at ec60681.
 - Slide 6: Replace “Ciphertext only on server · 24 h demo TTL” with “Report contents are encrypted before upload. The hosted demo is designed to expire reports after 24 hours.” The local rehearsal used simulated storage. Keep live expiry under verification until it is tested on the deployed service.
 - Slide 8: Replace “Women: free and never exposed” with “Free for people seeking support.” The existing wording promises protection the team cannot guarantee.
 - Slide 10: Add “Hosted report delivery, retention, and live accessibility checks pending” until the final preview is verified.
+
+## Hosted preview access check
+
+- The owner-provided Vercel branch preview returned HTTP 302 to Vercel SSO for an unauthenticated visitor. The hosted browser smoke test stopped at the calendar language selector before submitting any fictional data. Hosted report delivery, partner access and storage remain unverified.
+- Resume on an HTTPS synthetic-only demo URL accessible to the test browser and intended judges, or with approved access to this protected preview.
