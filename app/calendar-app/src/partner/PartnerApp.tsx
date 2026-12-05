@@ -1,0 +1,253 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { decryptReport, unwrapPrivateKey, type DeclineReason, type Envelope, type ReportPayload, type ReportState, type WrappedKey } from '../../../shared/report';
+import type { AccessEntry } from '../../../shared/report-store';
+import { t } from './strings';
+
+type Service = { id: string; name: string };
+type Login = { token: string; wrapped: WrappedKey; name: string };
+type Session = { token: string; key: JsonWebKey; name: string };
+type Item = { id: string; state: ReportState; sentAt: number; envelope: Envelope | null; reason?: DeclineReason };
+type Action = AccessEntry['action'];
+
+const stateLabel = {
+  sent: 'sent', seen: 'seen', accepted: 'acceptedState', declined: 'declinedState',
+  done: 'doneState', withdrawn: 'withdrawn', expired: 'expiredReport',
+} as const;
+const reasons: DeclineReason[] = ['full', 'not-right', 'outside-area'];
+const formatTime = (time: number) => new Date(time).toLocaleString();
+
+class RequestError extends Error {
+  constructor(readonly status: number) { super('Partner request failed'); }
+}
+
+async function request<T>(route: string, body?: Record<string, unknown>): Promise<T> {
+  const response = await fetch('/api/partner/' + route, {
+    cache: 'no-store',
+    ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+  });
+  if (!response.ok) throw new RequestError(response.status);
+  return await response.json() as T;
+}
+
+export function PartnerApp() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [notice, setNotice] = useState('');
+  const generation = useRef(0);
+  const title = useRef<HTMLHeadingElement>(null);
+  const signedIn = session !== null;
+
+  useEffect(() => { title.current?.focus(); }, [signedIn]);
+
+  function clearSession(message: string) {
+    generation.current++;
+    setSession(null);
+    setNotice(message);
+  }
+
+  async function signOut(active: Session) {
+    clearSession(t('localSignOut'));
+    const attempt = generation.current;
+    try {
+      await request('logout', { session: active.token });
+      if (generation.current === attempt) setNotice(t('signedOut'));
+    } catch {
+      // The local view is already cleared.
+    }
+  }
+
+  return (
+    <main className="partner-shell">
+      <h1 tabIndex={-1} ref={title}>{t('title')}</h1>
+      <p>{t('demo')}</p>
+      {notice && <p role="status">{notice}</p>}
+      {session ? <Inbox session={session} onExpire={() => clearSession(t('expired'))} onSignOut={() => void signOut(session)} />
+        : <SignIn onSignIn={(next) => { generation.current++; setNotice(''); setSession(next); }} />}
+    </main>
+  );
+}
+
+function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {
+  const [services, setServices] = useState<Service[]>([]);
+  const [service, setService] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const pass = String(fields.get('pass') ?? '');
+    try {
+      const login = await request<Login>('login', { partnerId: service, staffId: fields.get('staff'), pass });
+      try {
+        const key = await unwrapPrivateKey(login.wrapped, pass);
+        onSignIn({ token: login.token, name: login.name, key });
+      } catch (error) {
+        await request('logout', { session: login.token }).catch(() => undefined);
+        throw error;
+      }
+    } catch {
+      setError(t('loginError'));
+    } finally {
+      const password = form.elements.namedItem('pass');
+      if (password instanceof HTMLInputElement) password.value = '';
+      setBusy(false);
+    }
+  }
+
+  async function loadServices() {
+    setBusy(true);
+    setError('');
+    try {
+      setServices(await request<Service[]>('list'));
+    } catch {
+      setError(t('listError'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="partner-card">
+      <p>{t('intro')}</p>
+      {services.length === 0 && <button disabled={busy} onClick={() => void loadServices()}>{t('choose')}</button>}
+      {services.length > 0 && <form className="partner-form" onSubmit={(event) => void signIn(event)}>
+        <label htmlFor="partner-service">{t('service')}</label>
+        <select id="partner-service" required value={service} onChange={(event) => setService(event.target.value)}>
+          <option value="">{t('choose')}</option>
+          {services.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
+        </select>
+        <label htmlFor="partner-staff">{t('staff')}</label>
+        <input id="partner-staff" name="staff" required autoComplete="off" autoCorrect="off" spellCheck={false} />
+        <label htmlFor="partner-pass">{t('pass')}</label>
+        <input id="partner-pass" name="pass" required type="password" autoComplete="off" autoCorrect="off" spellCheck={false} />
+        <button disabled={busy}>{t(busy ? 'signingIn' : 'signIn')}</button>
+      </form>}
+      {error && <p role="status">{error}</p>}
+    </section>
+  );
+}
+
+function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: () => void; onSignOut: () => void }) {
+  const [items, setItems] = useState<Item[]>([]);
+  const [access, setAccess] = useState<AccessEntry[] | null>(null);
+  const [opened, setOpened] = useState<{ id: string; report: ReportPayload } | null>(null);
+  const [reason, setReason] = useState<DeclineReason | ''>('');
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const reportTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (opened) reportTitle.current?.focus(); }, [opened]);
+
+  async function run(work: () => Promise<void>, failure: string) {
+    setBusy(true);
+    setNotice('');
+    try {
+      await work();
+    } catch (error) {
+      if (error instanceof RequestError && error.status === 401) onExpire();
+      else setNotice(failure);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function refresh() {
+    setOpened(null);
+    setAccess(null);
+    await run(async () => {
+      const next = await request<Item[]>('inbox', { session: session.token });
+      setItems(next.sort((a, b) => b.sentAt - a.sentAt));
+      if (next.length === 0) setNotice(t('empty'));
+    }, t('inboxError'));
+  }
+
+  async function act(item: Item, action: Action) {
+    await run(async () => {
+      if (action === 'open') {
+        setOpened(null);
+        setReason('');
+      }
+      const state = await request<Pick<Item, 'state' | 'reason'>>('action', {
+        session: session.token, id: item.id, action,
+        ...(action === 'declined' && { reason }),
+      });
+      const terminal = action === 'done' || action === 'declined';
+      setItems((current) => current.map((entry) => entry.id === item.id
+        ? { ...entry, ...state, envelope: terminal ? null : entry.envelope } : entry));
+      setAccess(null);
+      if (terminal) setOpened(null);
+      if (action === 'open' && item.envelope) {
+        try {
+          const report = await decryptReport(item.envelope, session.key);
+          if (report.synthetic !== true) throw new Error('Expected fictional report');
+          setOpened({ id: item.id, report });
+        } catch {
+          setNotice(t('decryptError'));
+        }
+      }
+    }, t('actionError'));
+  }
+
+  const selected = items.find((item) => item.id === opened?.id);
+  return (
+    <section className="partner-card">
+      <h2>{session.name}</h2>
+      <div className="partner-actions">
+        <button onClick={onSignOut}>{t('signOut')}</button>
+        <button disabled={busy} onClick={() => void refresh()}>{t('refresh')}</button>
+        <button disabled={busy} onClick={() => void run(async () => {
+          setAccess(await request<AccessEntry[]>('access', { session: session.token }));
+        }, t('accessError'))}>{t('access')}</button>
+      </div>
+      {busy && <p role="status">{t('loading')}</p>}
+      {notice && <p role="status">{notice}</p>}
+      <h3>{t('inbox')}</h3>
+      <ul className="partner-list">
+        {items.map((item) => <li key={item.id}>
+          <span>{formatTime(item.sentAt)} · {t(stateLabel[item.state])}{item.reason && ' · ' + t(item.reason)}</span>
+          {item.envelope && <div className="partner-actions">
+            <button disabled={busy} onClick={() => void act(item, 'open')}>{t('open')} · {item.id.slice(0, 8)}</button>
+          </div>}
+        </li>)}
+      </ul>
+      {opened && selected && <section className="partner-card">
+        <h3 tabIndex={-1} ref={reportTitle}>{t('report')} · {opened.report.code}</h3>
+        <dl>
+          <dt>{t('needs')}</dt><dd>{opened.report.needs.map(t).join(', ')}</dd>
+          <dt>{t('urgency')}</dt><dd>{t(opened.report.urgency)}</dd>
+          <dt>{t('language')}</dt><dd>{opened.report.lang}</dd>
+          <dt>{t('contact')}</dt><dd>{t(opened.report.contact)}</dd>
+          {opened.report.safeNumber && <><dt>{t('number')}</dt><dd>{opened.report.safeNumber}</dd></>}
+          {opened.report.safeTime && <><dt>{t('safeTime')}</dt><dd>{opened.report.safeTime}</dd></>}
+          {opened.report.note && <><dt>{t('note')}</dt><dd>{opened.report.note}</dd></>}
+          {!!opened.report.log?.length && <><dt>{t('attachments')}</dt><dd><ul>
+            {opened.report.log.map((entry, index) => <li key={index}>{formatTime(entry.at)} {entry.text}</li>)}
+          </ul></dd></>}
+        </dl>
+        <div className="partner-actions">
+          <button disabled={busy} onClick={() => setOpened(null)}>{t('close')}</button>
+          {selected.state === 'seen' && <button disabled={busy} onClick={() => void act(selected, 'accepted')}>{t('accepted')}</button>}
+          {selected.state === 'accepted' && <button disabled={busy} onClick={() => void act(selected, 'done')}>{t('done')}</button>}
+        </div>
+        {selected.state === 'seen' && <div className="partner-form">
+          <label htmlFor="partner-reason">{t('reason')}</label>
+          <select id="partner-reason" value={reason} onChange={(event) => setReason(event.target.value as DeclineReason | '')}>
+            <option value="">{t('pickReason')}</option>
+            {reasons.map((option) => <option value={option} key={option}>{t(option)}</option>)}
+          </select>
+          <button disabled={busy || reason === ''} onClick={() => void act(selected, 'declined')}>{t('declined')}</button>
+        </div>}
+      </section>}
+      {access && <section className="partner-card">
+        <h3>{t('access')}</h3>
+        {access.length === 0 ? <p>{t('noAccess')}</p> : <ul>
+          {access.map((entry, index) => <li key={index}>
+            {t('staffColumn')}: {entry.staffId} · {t('reference')}: {entry.ref} · {t('action')}: {t(entry.action)} · {t('time')}: {formatTime(entry.at)}
+          </li>)}
+        </ul>}
+      </section>}
+    </section>
+  );
+}
