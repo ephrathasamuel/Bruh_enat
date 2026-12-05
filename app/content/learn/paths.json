@@ -1,0 +1,44 @@
+{
+ "_note": "Learn paths (round 7 merge, research/round7/SCOREBOARD.md). Structure only; words live in learn/<lang>.json. reviewedBy stays null until EWLA or One Stop Centre staff approve. longRun marks a lesson that helps in the long run.",
+ "paths": [
+  { "id": "a", "icon": "heart", "audience": "her", "lessons": [
+   { "id": "a1", "minutes": 1, "longRun": false },
+   { "id": "a2", "minutes": 1, "longRun": false },
+   { "id": "a3", "minutes": 1, "longRun": false },
+   { "id": "a4", "minutes": 1, "longRun": false }
+  ]},
+  { "id": "b", "icon": "legal", "audience": "her", "lessons": [
+   { "id": "b1", "minutes": 1, "longRun": "legal" },
+   { "id": "b2", "minutes": 1, "longRun": "legal" },
+   { "id": "b3", "minutes": 2, "longRun": "legal" },
+   { "id": "b4", "minutes": 2, "longRun": "legal" }
+  ]},
+  { "id": "c", "icon": "medical", "audience": "her", "lessons": [
+   { "id": "c1", "minutes": 1, "longRun": false },
+   { "id": "c2", "minutes": 1, "longRun": false },
+   { "id": "c3", "minutes": 1, "longRun": "support" }
+  ]},
+  { "id": "d", "icon": "safety", "audience": "her", "lessons": [
+   { "id": "d1", "minutes": 1, "longRun": false },
+   { "id": "d2", "minutes": 1, "longRun": false },
+   { "id": "d3", "minutes": 1, "longRun": "housing" }
+  ]},
+  { "id": "e", "icon": "coin", "audience": "her", "lessons": [
+   { "id": "e1", "minutes": 1, "longRun": "income" },
+   { "id": "e2", "minutes": 2, "longRun": "income" },
+   { "id": "e3", "minutes": 2, "longRun": "education" },
+   { "id": "e4", "minutes": 1, "longRun": "income" }
+  ]},
+  { "id": "f", "icon": "child", "audience": "her", "lessons": [
+   { "id": "f1", "minutes": 1, "longRun": false },
+   { "id": "f2", "minutes": 1, "longRun": "education" }
+  ]},
+  { "id": "g", "icon": "hands", "audience": "helper", "lessons": [
+   { "id": "g1", "minutes": 1, "longRun": false },
+   { "id": "g2", "minutes": 1, "longRun": false },
+   { "id": "g3", "minutes": 1, "longRun": "support" }
+  ]}
+ ],
+ "reviewedBy": null,
+ "reviewedOn": null
+}
