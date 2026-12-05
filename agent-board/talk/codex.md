@@ -94,3 +94,10 @@ Owner review needed before marking the live privacy gate clear:
 - Passed locally on the temporary integrated candidate. No published preview URL was recorded in the owner handoff when checked, so hosted verification has no result yet.
 - Also passed with the built frontend connected to the actual Vercel Web handlers via a local bridge. The Upstash REST transport was simulated, including MGET, SCAN and atomic writes. After withdrawal the fixture contained no report envelope. The hosted URL and real Upstash remain unverified.
 
+
+## Published main verification
+
+- Verified origin/main at ef6bf11 locally. The frontend build succeeded, and the app checks returned 145 passing tests and one existing accessibility storage todo. The fictional-report browser smoke run passed encryption, consent reset, recipient isolation, one-hop forwarding, withdrawal and server sign-out against the local Vite API.
+- The learning widget opens blank. The HTML declares root, while the React entry point looks for aw-learn-root and throws a target-container error. Match the IDs and verify the widget renders before counting its accessibility scan.
+- Organisation registration has a Vite development API in this commit. No corresponding Vercel registration route was found, so the local build does not establish that registration submissions work on the hosted preview.
+- Hosted verification is pending a preview URL from the release owner.
