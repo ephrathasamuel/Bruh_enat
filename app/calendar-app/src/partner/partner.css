@@ -28,3 +28,18 @@
   .partner-shell button { color: #172720; background: #bde7d4; }
   .partner-shell :focus-visible { outline-color: #ffc18f; }
 }
+
+/* Virtual One Stop Centre board (phase 12) */
+.osc { margin: 1rem 0; padding: 1rem; border: 2px solid #1f6f6b; border-radius: 14px; background: #fff; }
+.osc h3 { margin-top: 0; }
+.osc-note { padding: .5rem .75rem; border-radius: 8px; background: #eef3fb; }
+.osc-urgent { padding: .5rem .75rem; border-radius: 8px; background: #fff6e0; color: #5c4400; font-weight: 600; }
+.osc-desks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem; }
+.osc-desk { display: flex; flex-direction: column; gap: .35rem; padding: .75rem; border: 1px solid #c9d6d2; border-radius: 12px; background: #f7faf9; }
+.osc-desk h4 { margin: 0; }
+.osc-desk.is-off { opacity: .85; background: #f3f3f3; }
+.osc-desk :is(select, textarea, button) { font: inherit; min-height: 44px; width: 100%; }
+.osc-what { margin: 0; color: #4a5a5f; font-size: .9rem; }
+.osc-ok { margin: 0; color: #1f6f6b; font-weight: 600; }
+.osc-wait { margin: 0; color: #5c4400; }
+.osc-steps { padding-left: 1.2rem; }

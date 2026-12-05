@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { decryptReport, encryptReport, unwrapPrivateKey, type CaseState, type DeclineReason, type Envelope, type ReportPayload, type WrappedKey } from '../../../shared/report';
-import { referralSummary, referralTargets } from '../../../shared/partner-workflow';
+import { referralServices, referralSummary, referralTargets } from '../../../shared/partner-workflow';
 import type { AccessEntry } from '../../../shared/report-store';
 import { t } from './strings';
+import { OscBoard } from './OscBoard';
 
 type Service = { id: string; name: string; publicJwk: JsonWebKey };
 type Login = { token: string; wrapped: WrappedKey; name: string; expiresAt: number };
@@ -285,6 +286,7 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
             {opened.report.log.map((entry, index) => <li key={index}>{formatTime(entry.at)} {entry.text}</li>)}
           </ul></dd></>}
         </dl>
+        {session.partnerId === referralServices.health && <OscBoard key={opened.id} report={opened.report} />}
         <div className="partner-actions">
           <button disabled={busy} onClick={() => { setOpened(null); clearForwarding(); }}>{t('close')}</button>
           {selected.state === 'seen' && <button disabled={busy} onClick={() => void act(selected, 'accepted')}>{t('accepted')}</button>}
