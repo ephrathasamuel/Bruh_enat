@@ -23,7 +23,7 @@ import { LANGS, t } from '../i18n/t';
 import type { Lang } from '../../../shared/types';
 import { QuietPin } from './QuietPin';
 import { PageTools } from '../ui/PageTools';
-import { HelpBot } from './HelpBot';
+import { ChatDock } from './HelpBot';
 import { toolWords } from '../ui/tool-words';
 import { Icon } from '../ui/Icon';
 
@@ -55,6 +55,7 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
   const [data, setData] = useState<SafetyData | null>(null);
   const [view, setView] = useState<View>('home');
   const [sure, setSure] = useState(false);
+  const [botOpen, setBotOpen] = useState(false); // chat dock open at the side
   const [sent, setSent] = useState<SentReport | null>(null);
   const walker = useMemo(() => createWalker(GUIDE), []);
   const [node, setNode] = useState(walker.current());
@@ -152,7 +153,11 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
           </div>
         ) : <button type="button" className="danger" onClick={() => setSure(true)}>{t('wipe.button')}</button>)}
       </div>
-      {view !== 'ask' && <HelpBot onOpen={() => go('ask')} />}
+      {view !== 'ask' && (
+        <ChatDock open={botOpen} onOpen={() => setBotOpen(true)} onClose={() => setBotOpen(false)} onFull={() => { setBotOpen(false); go('ask'); }}>
+          <AskAi Card={Card} expectLeave={expectLeave} />
+        </ChatDock>
+      )}
       {view !== 'home' && <button type="button" className="home" onClick={() => go('home')}>{t('home.title')}</button>}
     </section>
   );

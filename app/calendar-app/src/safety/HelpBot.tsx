@@ -1,3 +1,4 @@
+import { useEffect, useRef, type ReactNode } from 'react';
 import { t } from '../i18n/t';
 
 // Round "Need help?" robot in her space (owner 5 Dec). Opens the computer helper (ask view). Never on the calendar,
@@ -19,5 +20,31 @@ export function HelpBot({ onOpen }: { onOpen(): void }) {
       </svg>
       <span className="help-bot-word">{t('bot.label')}</span>
     </button>
+  );
+}
+
+// Chat dock (owner 5 Dec, like the support bubble on exchange sites): the robot opens a panel at the side of the page with
+// the helper inside, so she can ask while she reads. Minimise keeps the conversation; lock and quick exit end it with
+// the rest of her space. Not a modal: the page behind stays usable. Esc minimises.
+export function ChatDock({ open, onOpen, onClose, onFull, children }: {
+  open: boolean; onOpen(): void; onClose(): void; onFull(): void; children: ReactNode;
+}) {
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (open) title.current?.focus(); }, [open]);
+  return (
+    <>
+      {!open && <HelpBot onOpen={onOpen} />}
+      <aside className="chat-dock" hidden={!open} aria-labelledby="chat-dock-title"
+        onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
+        <header className="chat-dock-head">
+          <h2 id="chat-dock-title" tabIndex={-1} ref={title}>{t('chat.title')}</h2>
+          <button type="button" className="chat-dock-btn" onClick={onFull}>{t('bot.full')}</button>
+          <button type="button" className="chat-dock-btn" onClick={onClose} aria-label={t('bot.minimise')}>
+            <span aria-hidden="true">▾</span>
+          </button>
+        </header>
+        <div className="chat-dock-body">{children}</div>
+      </aside>
+    </>
   );
 }
