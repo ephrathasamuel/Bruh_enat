@@ -1,7 +1,7 @@
 [
   {
     "id": "svc.ewla",
-    "name": "EWLA legal aid (DEMO KEY)",
+    "name": "Sample legal aid service (DEMO, not a real service)",
     "publicJwk": {
       "key_ops": [],
       "ext": true,

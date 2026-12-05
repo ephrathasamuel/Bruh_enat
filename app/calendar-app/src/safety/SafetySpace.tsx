@@ -12,13 +12,19 @@ import { VoiceNotes } from './VoiceNotes';
 import { Evidence } from './Evidence';
 import { MoneyWork } from './MoneyWork';
 import { AreaDirectory } from '../directory/AreaDirectory';
+import { MyReports, ReportForm, SentConfirm, SyntheticBanner } from '../report/ReportScreen';
+import { IncidentLogScreen } from '../log/IncidentLogScreen';
+import { LearnPage } from './learn/LearnPage';
+import type { SentReport } from '../../../shared/types';
 import { t } from '../i18n/t';
 
 const SERVICES = servicesJson as ServiceEntry[];
 const GUIDE = guideJson as GuidePack;
-type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'wipe';
-const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', wipe: 'wipe.title' };
-const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', wipe: 'wipe.text' };
+type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'report' | 'mine' | 'log' | 'learn' | 'wipe';
+/** Screens from other lanes that bring their own h1 (one h1 per screen). */
+const OWN_H1: View[] = ['report', 'mine', 'log'];
+const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', report: 'report.title', mine: 'report.mine', log: 'log.title', learn: 'learn.title', wipe: 'wipe.title' };
+const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', report: 'what.report', mine: 'what.mine', log: 'what.log', learn: 'what.learn', wipe: 'wipe.text' };
 
 function Card({ id }: { id: string }) {
   const s = SERVICES.find((x) => x.id === id);
@@ -39,15 +45,19 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
   const [data, setData] = useState<SafetyData | null>(null);
   const [view, setView] = useState<View>('home');
   const [sure, setSure] = useState(false);
+  const [sent, setSent] = useState<SentReport | null>(null);
   const walker = useMemo(() => createWalker(GUIDE), []);
   const [node, setNode] = useState(walker.current());
   const h1 = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => { void session.read().then(setData); }, [session]);
-  useEffect(() => { h1.current?.focus(); }, [view, data === null, data?.welcomed]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const own = body.current?.querySelector('h1');
+    if (own) { own.tabIndex = -1; own.focus(); } else h1.current?.focus();
+  }, [view, sent, data === null, data?.welcomed]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!data) return <p role="status">…</p>;
 
-  const go = (v: View) => { setSure(false); setView(v); };
+  const go = (v: View) => { setSure(false); setSent(null); setView(v); };
   const exit = <button type="button" className="exit" onClick={onQuickExit}>{t('safety.quickExit')}</button>;
 
   if (!data.welcomed) {
@@ -60,12 +70,12 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
     );
   }
 
-  const tiles: [View, string][] = [['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['wipe', 'wipe.title']];
+  const tiles: [View, string][] = [['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['wipe', 'wipe.title']];
   const saveData = async (d: SafetyData) => { await session.write(d); setData(d); };
   return (
     <section className="screen" aria-labelledby="sp-h">
       <header className="bar">
-        <h1 id="sp-h" ref={h1} tabIndex={-1}>{t(TITLE[view])}</h1>
+        {OWN_H1.includes(view) ? <span /> : <h1 id="sp-h" ref={h1} tabIndex={-1}>{t(TITLE[view])}</h1>}
         {exit}
       </header>
       <p className="what">{t(WHAT[view])} <ReadAloud text={() => body.current?.innerText ?? ''} /></p>
@@ -105,6 +115,11 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
         {view === 'near' && <div onClickCapture={(e) => { if ((e.target as Element).closest('button')?.textContent === t('dir.useLocation')) expectLeave(); }}><AreaDirectory /></div>}
         {view === 'money' && <MoneyWork Card={Card} />}
         {view === 'evidence' && <Evidence session={session} data={data} onData={saveData} expectLeave={expectLeave} blocks={evidence} />}
+        {view === 'report' && (sent ? <SentConfirm report={sent} onMyReports={() => go('mine')} />
+          : <><SyntheticBanner /><ReportForm session={session} onSent={(r) => { setSent(r); void session.read().then(setData); }} /></>)}
+        {view === 'mine' && <MyReports session={session} onNewReport={() => go('report')} />}
+        {view === 'log' && <IncidentLogScreen session={session} />}
+        {view === 'learn' && <LearnPage session={session} quickCards={<><Card id="svc.991" /><Card id="svc.7711" /></>} />}
         {view === 'voice' && <VoiceNotes session={session} voice={voice} data={data} onData={setData} expectLeave={expectLeave} />}
         {view === 'wipe' && (sure ? (
           <div role="alertdialog" aria-labelledby="wipe-q">

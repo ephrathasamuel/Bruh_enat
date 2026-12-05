@@ -3,7 +3,7 @@ import { generatePartnerKeys, sha256, wrapPrivateKey } from '../shared/report.ts
 import type { PartnerEntry } from '../shared/report-store.ts';
 
 const fixtures = [
-  { id: 'svc.ewla', name: 'EWLA legal aid (DEMO KEY)', staff: [
+  { id: 'svc.ewla', name: 'Sample legal aid service (DEMO, not a real service)', staff: [
     { id: 'ewla.staff01', pass: 'ewla-demo-01' },
     { id: 'ewla.staff02', pass: 'ewla-demo-02' },
   ] },
