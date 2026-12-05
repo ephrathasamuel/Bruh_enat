@@ -63,8 +63,11 @@ export function reportHandler(
       if (!await allow(request)) return reply({ error: 'rate' }, 429);
       const result = await connect().handle(method, path, body);
       return reply(result.body, result.status);
-    } catch {
-      return reply({ error: 'unavailable' }, 503);
+    } catch (error) {
+      // Setup hint for the owner (owner 5 Dec): which step is missing, never a secret or anything she sent.
+      const message = error instanceof Error ? error.message : '';
+      const setup = message.includes('keys missing') ? 'storage-keys-missing' : message.includes('https') ? 'storage-url-not-https' : 'storage-refused-or-down';
+      return reply({ error: 'unavailable' }, 503, { 'X-Setup': setup });
     }
   };
 }

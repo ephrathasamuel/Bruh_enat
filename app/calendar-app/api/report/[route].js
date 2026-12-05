@@ -97,7 +97,8 @@ var incrementScript = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.ca
 function upstashKv(env, send = fetch) {
 	const url = env.UPSTASH_REDIS_REST_URL;
 	const token = env.UPSTASH_REDIS_REST_TOKEN;
-	if (!url || !token || new URL(url).protocol !== "https:") throw new Error("Report storage unavailable");
+	if (!url || !token) throw new Error("Report storage keys missing");
+	if (new URL(url).protocol !== "https:") throw new Error("Report storage URL must start with https");
 	async function command(args) {
 		const response = await send(url, {
 			method: "POST",
@@ -669,8 +670,9 @@ function reportHandler(method, path, connect, allow = async () => true) {
 			if (!await allow(request)) return reply({ error: "rate" }, 429);
 			const result = await connect().handle(method, path, body);
 			return reply(result.body, result.status);
-		} catch {
-			return reply({ error: "unavailable" }, 503);
+		} catch (error) {
+			const message = error instanceof Error ? error.message : "";
+			return reply({ error: "unavailable" }, 503, { "X-Setup": message.includes("keys missing") ? "storage-keys-missing" : message.includes("https") ? "storage-url-not-https" : "storage-refused-or-down" });
 		}
 	};
 }

@@ -92,7 +92,7 @@ export function createChatHandler(deps: ChatDependencies) {
     if (!question) return failure('unavailable', 400);
 
     const providers = deps.providers.filter((provider) => provider.available());
-    if (!providers.length) return failure('unavailable', 503);
+    if (!providers.length) return failure('unavailable', 503, { 'X-Setup': 'no-provider-keys' });
     try {
       if (!await deps.allow(request)) return failure('rate', 429);
       const content = await deps.content(language);
@@ -120,7 +120,7 @@ export function createChatHandler(deps: ChatDependencies) {
 
 export async function POST(request: Request): Promise<Response> {
   if (request.method !== 'POST') return failure('unavailable', 405, { Allow: 'POST' });
-  if (process.env.CHAT_ENABLED !== 'true') return failure('unavailable', 503);
+  if (process.env.CHAT_ENABLED !== 'true') return failure('unavailable', 503, { 'X-Setup': 'chat-enabled-not-true' });
   return createChatHandler({
     providers: createProviders(process.env),
     content: loadChatContent,

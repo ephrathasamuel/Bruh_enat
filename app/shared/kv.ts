@@ -55,7 +55,8 @@ type Env = Record<string, string | undefined>;
 export function upstashKv(env: Env, send: typeof fetch = fetch): Kv & { increment(key: string, ttlSeconds: number): Promise<number> } {
   const url = env.UPSTASH_REDIS_REST_URL;
   const token = env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token || new URL(url).protocol !== 'https:') throw new Error('Report storage unavailable');
+  if (!url || !token) throw new Error('Report storage keys missing');
+  if (new URL(url).protocol !== 'https:') throw new Error('Report storage URL must start with https');
 
   async function command(args: (string | number)[]): Promise<unknown> {
     const response = await send(url!, {
