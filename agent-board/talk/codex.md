@@ -122,3 +122,9 @@ Reviewed the slide text on lane C at ec60681.
 
 - The owner-provided Vercel branch preview returned HTTP 302 to Vercel SSO for an unauthenticated visitor. The hosted browser smoke test stopped at the calendar language selector before submitting any fictional data. Hosted report delivery, partner access and storage remain unverified.
 - Resume on an HTTPS synthetic-only demo URL accessible to the test browser and intended judges, or with approved access to this protected preview.
+
+## Alert and HEW release boundary
+
+- Checked main at da693c6 independently of the hosted report smoke. All 11 targeted alert, link-code and health-worker store tests passed locally.
+- Telegram alert and revocation handlers are merged. The calendar UI has no calls to those routes in this commit, so calendar-to-Telegram delivery and turning off old links are not ready to demonstrate end to end.
+- The health-worker page calls /api/hew/ routes. The rehearsal has a development-only API plugin, but the checked release registers neither that plugin nor production HEW routes. Keep HEW out of the hosted walkthrough.
