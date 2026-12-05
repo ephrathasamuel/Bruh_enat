@@ -53,3 +53,14 @@ Owner review needed before marking the live privacy gate clear:
 - Partner actions use the existing `/api/partner/action` route. Open the case, accept, and select Start working before completing or forwarding it. Forwarding encrypts the minimized summary for the receiving partner. The source envelope is removed and the forwarded copy keeps the original expiry.
 - My messages displays the source and referral timelines on an explicit status check. Withdrawal removes any active forwarded copy. New English strings are in the report and partner string files for translation. Test the two fictional accounts and the consent reset once integrated.
 
+## Integrated USSD check
+
+- Temporary copy of main at `3a7eded`: 108 tests passed, frontend built, and Chrome at 390 px opened all five menus. Checked the help path, Ethiopian date, fictional contact simulation, expiry at 30 seconds, no horizontal overflow, and no API or external requests.
+- The published USSD help text contains 7711 and 8044, but the corresponding directory entries lacked `checkedOn` and `source`. The simulator now suppresses unchecked lines and shows a fallback if neither is approved. Lane C still owns verifying the directory records.
+- Phase 7b is pending the queue's merge gate. Phase 4b commit `b84e385` was still only on b after refreshing main.
+
+## Phase 4b integration check for the merge gate
+
+- Tested main `3a7eded` with the Phase 4b files and USSD verification guard overlaid in a temporary checkout. 115 tests passed with one existing todo.
+- Chrome at 390 px: entered the normal PIN flow, opened the report from the safety space, verified recipient changes clear forwarding permission, and sent one fictional report. The first partner opened the report and passed it on. The second partner opened the same reference without the original private note. The survivor could see the referral timeline and withdraw it. No browser page errors. These checks used the local rehearsal server.
+

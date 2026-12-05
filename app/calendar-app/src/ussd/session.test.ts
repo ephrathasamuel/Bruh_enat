@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { contactStep, fillScreen, lookupNode, todayText, validContact, type Menu } from './session';
+import { contactStep, fillScreen, lookupNode, todayText, validContact, verifiedReferralText, type Menu } from './session';
+import { verifiedPhones } from '../../../shared/chat/retrieve';
 
 const menu: Menu = {
   root: { id: 'root', text: 'Demo menu', options: [{ key: '2', label: 'Health', next: 'health' }] },
@@ -16,6 +17,16 @@ const menu: Menu = {
 };
 
 describe('USSD simulator', () => {
+  it('shows a referral line only when its number has a checked directory entry', () => {
+    const text = 'Checked demo service: 1234\nUnchecked demo service: 5678';
+    const approved = verifiedPhones([
+      { id: 'demo-a', nameKey: 'demo-a', phone: '1234', verified: true, checkedOn: '2026-12-05', source: 'Fictional fixture' },
+      { id: 'demo-b', nameKey: 'demo-b', phone: '5678', verified: true },
+    ]);
+    expect(verifiedReferralText(text, approved)).toBe('Checked demo service: 1234');
+    expect(verifiedReferralText(text, new Set())).toBe('');
+  });
+
   it('follows menu options and ignores an unknown key', () => {
     const health = lookupNode(menu, menu.root, '2');
     expect(health?.id).toBe('health');

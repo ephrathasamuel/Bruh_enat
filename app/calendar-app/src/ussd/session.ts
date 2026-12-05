@@ -26,6 +26,13 @@ export function lookupNode(menu: Menu, node: UssdNode, key: string): UssdNode | 
   return target ? menu[target.next] ?? null : null;
 }
 
+export function verifiedReferralText(text: string, verified: ReadonlySet<string>): string {
+  return text.split('\n').filter((line) => {
+    const numbers = [...line.matchAll(/\+?\d(?:[ ().-]*\d){2,14}/g)];
+    return numbers.length > 0 && numbers.every(([number]) => verified.has(number.replace(/\D/g, '')));
+  }).join('\n');
+}
+
 export function contactStep(menu: Menu, node: UssdNode, input: string, number: string) {
   const resolve = (id: string, contact = number) => {
     const next = menu[id];

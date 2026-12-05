@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { makeCode } from '../../../shared/report';
-import { contactStep, fillScreen, lookupNode, SCREEN_MS, SHORT_CODE, type UssdLang, type UssdMenus, type UssdNode } from './session';
+import { verifiedPhones, type ChatService } from '../../../shared/chat/retrieve';
+import { contactStep, fillScreen, lookupNode, SCREEN_MS, SHORT_CODE, verifiedReferralText, type UssdLang, type UssdMenus, type UssdNode } from './session';
 import './ussd.css';
 
 export { todayText } from './session';
@@ -8,6 +9,8 @@ export type { UssdLang } from './session';
 
 const sources = import.meta.glob<{ USSD: UssdMenus }>('../../../shared/ussd-menu.ts', { eager: true });
 const menus = Object.values(sources)[0]?.USSD;
+const directories = import.meta.glob<{ default: ChatService[] }>('../../../content/services.json', { eager: true });
+const allowedNumbers = verifiedPhones(Object.values(directories)[0]?.default ?? []);
 
 const strings = {
   title: 'USSD prototype',
@@ -15,6 +18,7 @@ const strings = {
   synthetic: 'Use fictional information only.',
   language: 'Menu language',
   missing: 'The translated menu is not available in this build.',
+  referralsUnavailable: 'No checked phone numbers are available in this demo menu.',
   prompt: 'Dial *123# to open the demo menu.',
   entry: 'Dial code, menu option, or demo number',
   submit: 'Send',
@@ -109,9 +113,10 @@ export function UssdPhone({ lang }: { lang: UssdLang }) {
 
   if (!menu?.root) return <p role="status">{t('missing')}</p>;
 
+  const screenText = phone?.node.id === 'talk' ? verifiedReferralText(phone.node.text, allowedNumbers) : phone?.node.text;
   return <div className="ussd-phone">
-    <p className="ussd-screen" role="status" lang={phone ? lang : 'en'}>
-      {phone ? fillScreen(phone.node.text, phone.reference, contact) : t('prompt')}
+    <p className="ussd-screen" role="status" lang={screenText ? lang : 'en'}>
+      {phone ? (screenText ? fillScreen(screenText, phone.reference, contact) : t('referralsUnavailable')) : t('prompt')}
     </p>
     {notice && <p className="ussd-notice" role="status">{notice}</p>}
     {finished ? <button type="button" onClick={restart}>{t('again')}</button> :
