@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "start": "q1",
+  "nodes": [
+    { "id": "q1", "textKey": "g.q1", "choices": [{ "labelKey": "g.q1.no", "next": "danger" }, { "labelKey": "g.q1.yes", "next": "q2" }], "cards": [] },
+    { "id": "danger", "textKey": "g.danger", "urgent": true, "choices": [], "cards": ["svc.991", "svc.7711", "card.untilhelp.danger"] },
+    { "id": "q2", "textKey": "g.q2", "choices": [
+      { "labelKey": "g.q2.assault", "next": "assault" },
+      { "labelKey": "g.q2.home", "next": "home" },
+      { "labelKey": "g.q2.marriage", "next": "marriage" },
+      { "labelKey": "g.q2.online", "next": "online" }
+    ], "cards": [] },
+    { "id": "assault", "textKey": "g.assault", "choices": [{ "labelKey": "g.toReport", "next": "report" }], "cards": ["svc.osc", "svc.health", "svc.7711", "card.pep"] },
+    { "id": "home", "textKey": "g.home", "choices": [{ "labelKey": "g.toReport", "next": "report" }], "cards": ["svc.7711", "svc.ewla", "card.safetyplan", "svc.health"] },
+    { "id": "marriage", "textKey": "g.marriage", "choices": [{ "labelKey": "g.toReport", "next": "report" }], "cards": ["svc.ewla", "svc.7711", "svc.991", "card.rights.marriage"] },
+    { "id": "online", "textKey": "g.online", "choices": [{ "labelKey": "g.toReport", "next": "report" }], "cards": ["svc.7711", "svc.ewla", "card.online"] },
+    { "id": "report", "textKey": "g.report", "choices": [], "cards": ["card.reporting", "svc.7711"] }
+  ]
+}
