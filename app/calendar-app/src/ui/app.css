@@ -168,3 +168,15 @@ legend { padding: 0 .3rem; font-weight: 600; }
   .pad button { width: 56px; height: 56px; min-height: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Calendar backdrop (owner 5 Dec): a netela draped from the top corner with its tibeb band flowing halfway down.
+   Drawn once, still (no animation). Behind everything; the month card and controls stay on plain surfaces for contrast. */
+.screen.calendar { position: relative; isolation: isolate; }
+.screen.calendar::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('./netela.svg') top center / cover no-repeat;
+}
+.screen.calendar .bar { border-bottom-color: transparent; }
+.screen.calendar h1, .screen.calendar .month h2 { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
+@media (min-width: 700px) { .screen.calendar::before { background-size: 700px auto; background-position: top right; } }
+@media (prefers-color-scheme: dark) { .screen.calendar::before { opacity: .35; } }

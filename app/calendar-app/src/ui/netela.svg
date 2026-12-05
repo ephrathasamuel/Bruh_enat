@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice">
+  <!-- A netela draped from the top right corner, flowing down to halfway, with its tibeb band along the edge. Still, no animation. -->
+  <defs>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3h6M3 0v6" stroke="#C9BFA8" stroke-width=".4" opacity=".28"/>
+    </pattern>
+    <pattern id="tibeb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-48)">
+      <rect width="22" height="22" fill="#1E6B4A"/>
+      <path d="M11 1 21 11 11 21 1 11z" fill="#D9A21B"/>
+      <path d="M11 6 16 11 11 16 6 11z" fill="#B5332E"/>
+      <path d="M11 9v4M9 11h4" stroke="#F7F1E3" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="1.6" fill="#F7F1E3"/><circle cx="22" cy="0" r="1.6" fill="#F7F1E3"/>
+      <circle cx="0" cy="22" r="1.6" fill="#F7F1E3"/><circle cx="22" cy="22" r="1.6" fill="#F7F1E3"/>
+    </pattern>
+    <pattern id="tibeb-thin" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <rect width="12" height="12" fill="#D9A21B"/>
+      <path d="M6 1 11 6 6 11 1 6z" fill="#1E6B4A"/>
+    </pattern>
+  </defs>
+  <!-- the cotton -->
+  <path d="M150 -10 C125 80 70 160 -10 215 L -10 420 C 95 385 190 320 252 240 S 352 85 400 28 L 400 -10 Z" fill="#FBF8F0"/>
+  <path d="M150 -10 C125 80 70 160 -10 215 L -10 420 C 95 385 190 320 252 240 S 352 85 400 28 L 400 -10 Z" fill="url(#weave)"/>
+  <!-- soft folds -->
+  <path d="M230 -10 C210 90 140 190 -10 300" fill="none" stroke="#E4DCC8" stroke-width="2"/>
+  <path d="M310 -10 C280 120 170 250 -10 365" fill="none" stroke="#E4DCC8" stroke-width="2"/>
+  <!-- narrow tibeb on the inner edge -->
+  <path d="M150 -10 C125 80 70 160 -10 215" fill="none" stroke="url(#tibeb-thin)" stroke-width="7"/>
+  <!-- the wide tibeb band on the hanging edge -->
+  <g fill="none">
+    <path d="M -10 420 C 95 385 190 320 252 240 S 352 85 400 28" stroke="#D9A21B" stroke-width="36"/>
+    <path d="M -10 420 C 95 385 190 320 252 240 S 352 85 400 28" stroke="url(#tibeb)" stroke-width="29"/>
+    <!-- fringe -->
+    <path d="M -10 438 C 97 403 202 336 266 252 S 368 98 412 40" stroke="#CDBF9E" stroke-width="10" stroke-dasharray="1.2 3.2"/>
+  </g>
+</svg>
