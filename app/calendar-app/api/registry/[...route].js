@@ -381,7 +381,7 @@ function createRegistryStore(now = Date.now, seed = {}) {
 		reviewPlace
 	};
 }
-// server/registry/[route].ts
+// server/registry/[...route].ts
 var t = Date.now();
 var store = createRegistryStore(Date.now, {
 	places: [{
@@ -453,7 +453,7 @@ var json = (status, body) => new Response(JSON.stringify(body), {
 		"Cache-Control": "no-store"
 	}
 });
-var _route__default = { async fetch(request) {
+var ____route__default = { async fetch(request) {
 	const url = new URL(request.url);
 	let body = {};
 	if (request.method !== "GET") {
@@ -476,4 +476,4 @@ var _route__default = { async fetch(request) {
 		return json(503, { error: "unavailable" });
 	}
 } };
-export { _route__default as default };
+export { ____route__default as default };

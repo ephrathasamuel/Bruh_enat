@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import route from './registry/[route]';
+import route from './registry/[...route]';
 
 // Demo admin (public on purpose, fictional): admin / admin-demo.
 const post = (path: string, body: unknown) => route.fetch(new Request('https://d.test/api/registry/' + path, {
