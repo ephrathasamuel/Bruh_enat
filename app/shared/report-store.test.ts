@@ -20,7 +20,9 @@ async function fixture() {
   const post = (path: string, body: Record<string, unknown>) => store.handle('POST', '/api/' + path, body);
   const login = async (partnerId = 'partner') => {
     const response = await post('partner/login', { partnerId, staffId: staff.id, pass });
-    return (response.body as { token: string }).token;
+    const { token, expiresAt } = response.body as { token: string; expiresAt: number };
+    expect(expiresAt).toBe(now + 3600_000);
+    return token;
   };
   expect((await post('report/send', submission)).status).toBe(201);
   return { store, post, submission, codeHash, token, login, advance: (ms: number) => { now += ms; } };
