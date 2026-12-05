@@ -4429,11 +4429,13 @@ function retrieve(q, content) {
 			add("learn." + lesson, [title, ...lines].filter((line) => typeof line === "string").join("\n"));
 		}
 	}
-	const query = terms(q);
-	return cards.map((card) => ({
+	const stem = (word) => word.slice(0, 5);
+	const query = new Set([...terms(q)].map(stem));
+	const ranked = cards.map((card) => ({
 		card,
-		score: [...terms(card.text)].filter((word) => query.has(word)).length
+		score: new Set([...terms(card.text)].map(stem).filter((word) => query.has(word))).size
 	})).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map(({ card }) => card);
+	return ranked.length ? ranked : cards.slice(0, 3);
 }
 function verifiedPhones(services) {
 	return new Set(services.flatMap(({ phone, verified, checkedOn, source }) => verified && typeof source === "string" && source.trim() && /^\d{4}-\d{2}-\d{2}$/.test(checkedOn ?? "") && typeof phone === "string" && /^\+?\d(?:[ ().-]*\d){2,14}$/.test(phone) ? [phone.replace(/\D/g, "")] : []));
@@ -4581,7 +4583,10 @@ function createChatHandler(deps) {
 				if (request.signal.aborted) break;
 				try {
 					const rawAnswer = await answerWithin(provider, references, question, language, request, deps.timeoutMs ?? 12e3);
-					if (possibleLeak.test(rawAnswer)) continue;
+					if (possibleLeak.test(rawAnswer)) {
+						steps.push(provider.id + ": reply dropped by safety filter");
+						continue;
+					}
 					const answer = filterNumbers(filterNumbers(rawAnswer.replace(/(?:https?:\/\/|www\.)\S+/gi, " "), allowed).slice(0, 800), allowed);
 					if (answer) return reply({
 						ok: true,
@@ -4590,6 +4595,7 @@ function createChatHandler(deps) {
 						provider: provider.id,
 						cards: cards.map(({ id }) => id)
 					}, 200);
+					steps.push(provider.id + ": empty reply after number filter");
 				} catch (e) {
 					steps.push(provider.id + ": " + short(e));
 				}

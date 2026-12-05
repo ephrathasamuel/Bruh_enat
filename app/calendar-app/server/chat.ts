@@ -108,10 +108,11 @@ export function createChatHandler(deps: ChatDependencies) {
         if (request.signal.aborted) break;
         try {
           const rawAnswer = await answerWithin(provider, references, question, language, request, deps.timeoutMs ?? 12_000);
-          if (possibleLeak.test(rawAnswer)) continue;
+          if (possibleLeak.test(rawAnswer)) { steps.push(provider.id + ': reply dropped by safety filter'); continue; }
           const plain = rawAnswer.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ');
           const answer = filterNumbers(filterNumbers(plain, allowed).slice(0, 800), allowed);
           if (answer) return reply({ ok: true, answer, urgent, provider: provider.id, cards: cards.map(({ id }) => id) }, 200);
+          steps.push(provider.id + ': empty reply after number filter');
         } catch (e) {
           // Try the next provider without recording the question or provider reply.
           steps.push(provider.id + ': ' + short(e));

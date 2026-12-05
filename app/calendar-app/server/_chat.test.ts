@@ -34,7 +34,11 @@ describe('chat safeguards', () => {
     expect(cards).toHaveLength(3);
     expect(cards.map(({ id }) => id)).toContain('card.plan');
     expect(JSON.stringify(cards)).not.toContain('PRIVATE_SENTINEL');
-    expect(retrieve('unrelated', content)).toEqual([]);
+    // No match: the main help cards (6 Dec), still never stories.
+    const fallback = retrieve('unrelated', content);
+    expect(fallback.length).toBeGreaterThan(0);
+    expect(fallback.length).toBeLessThanOrEqual(3);
+    expect(JSON.stringify(fallback)).not.toContain('PRIVATE_SENTINEL');
   });
 
   it('keeps only dated, sourced verified numbers and strips differently formatted unknown numbers', () => {

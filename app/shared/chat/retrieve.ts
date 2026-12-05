@@ -40,14 +40,18 @@ export function retrieve(q: string, content: ChatContent): ChatCard[] {
     }
   }
 
-  const query = terms(q);
-  return cards.map((card) => ({
+  // Match word stems, not exact words (live 6 Dec: "violence" never met "violent", so no card reached the AI).
+  const stem = (word: string) => word.slice(0, 5);
+  const query = new Set([...terms(q)].map(stem));
+  const ranked = cards.map((card) => ({
     card,
-    score: [...terms(card.text)].filter((word) => query.has(word)).length,
+    score: new Set([...terms(card.text)].map(stem).filter((word) => query.has(word))).size,
   })).filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(({ card }) => card);
+  // Nothing matched: give the main help cards, so the AI still points to a safe next step.
+  return ranked.length ? ranked : cards.slice(0, 3);
 }
 
 export function verifiedPhones(services: ChatService[]): Set<string> {
