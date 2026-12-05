@@ -64,3 +64,12 @@ Owner review needed before marking the live privacy gate clear:
 - Tested main `3a7eded` with the Phase 4b files and USSD verification guard overlaid in a temporary checkout. 115 tests passed with one existing todo.
 - Chrome at 390 px: entered the normal PIN flow, opened the report from the safety space, verified recipient changes clear forwarding permission, and sent one fictional report. The first partner opened the report and passed it on. The second partner opened the same reference without the original private note. The survivor could see the referral timeline and withdraw it. No browser page errors. These checks used the local rehearsal server.
 
+## Phase 7b server handoff
+
+- Implemented on b. Keep integration and live delivery behind the owner’s gate. The verification used fictional chat IDs, fake Telegram responses, and memory KV.
+- To send: POST JSON to `/api/alert` with `{ id, codes, phrase, place? }`. Use a cryptographically random 22–64 character URL-safe ID, and reuse it only to check the same alert attempt. Accept encrypted `T1-` codes with 64 Base32 characters, ignoring spaces and hyphens when copying. Each private bot `/start` issues a fresh link valid for 30 days. Location is optional and accepts only the agreed Google Maps coordinate URL.
+- Response counts are `sent`, `failed`, and `unknown`. Sent means Telegram accepted the request. A 202 with `pending: true` means the attempt has already been claimed, with no confirmed result yet. No retry sends the same intent twice. The browser still needs its own in-progress guard before loading settings or location.
+- To revoke: POST `{ action: 'revoke', codes }` to `/api/alert`. Wait for confirmation before labeling the server link revoked. The old code is refused on later alerts. A message already handed off to Telegram cannot be recalled.
+- Owner-only setup on the host: `TELEGRAM_BOT_TOKEN`, a randomly generated `LINK_SECRET` of at least 32 bytes, `WEBHOOK_SECRET`, and the existing Upstash REST variables. Register `/api/telegram` as the webhook with the matching secret header. Live verification requires team-controlled test chats and the lane A client wiring.
+- The report, partner, chat, and alert routes now account for 12 function entry points. API test files have an underscore prefix so Vercel ignores them. Check the deployed function list before adding another route on Hobby.
+
