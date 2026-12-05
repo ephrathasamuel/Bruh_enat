@@ -81,3 +81,9 @@ Owner review needed before marking the live privacy gate clear:
 - The print stylesheet outputs the reference only, plus 7711 if a dated and sourced directory entry authorizes it. The timing card is a fictional example pending clinician and native-language review. Sources: WHO Guidelines for HIV post-exposure prophylaxis (2024) and WHO Emergency contraception fact sheet.
 - Verified at 390 and 1024 px in headless Chrome: demo sign-in, no-private-room pause, timing boundary, reference-only print, follow-up list and server sign-out. Full branch check: 78 passed, two skips awaiting shared content and one existing accessibility review todo.
 
+## Local release audit
+
+- Tested a temporary copy of `main` at `3a7eded` with the lane B files applied. No branch was merged. The integrated check returned 127 passing tests and one existing accessibility storage todo; the frontend built.
+- Chrome axe WCAG A/AA scan: zero critical or serious findings on the calendar, PIN setup, cover, safety home, report form, partner sign-in, USSD menu, HEW sign-in, and HEW private visit. Ran each in light and dark. Corrected partner and HEW horizontal overflow and repeated the scan at 320 CSS pixels and 390 CSS pixels with the document text set to 200%. All nine audited states had zero horizontal overflow after the fix.
+- Keyboard smoke passed for partner sign-in/sign-out and USSD dialing and menu navigation. Registration and the learning widget were placeholders in this candidate. Hosted verification, screen-reader testing, and additional interactive states are still open.
+
