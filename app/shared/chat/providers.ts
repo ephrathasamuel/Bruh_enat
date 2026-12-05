@@ -20,12 +20,16 @@ async function send(url: string, auth: Record<string, string>, body: unknown, si
 // Addis AI's reply shape is not documented publicly (live 6 Dec: 200 but no response_text at the top). Accept the
 // common shapes; when none fits, the error names only the top level field names (never the text) for the setup hint.
 export function readAddisReply(raw: unknown): string {
-  const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, any>;
-  const inner = (r.data && typeof r.data === 'object' ? r.data : r.result && typeof r.result === 'object' ? r.result : {}) as Record<string, any>;
+  type Obj = Record<string, unknown>;
+  const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? v as Obj : {});
+  const first = (v: unknown): Obj => obj(Array.isArray(v) ? v[0] : undefined);
+  const r = obj(raw);
+  const inner = Object.keys(obj(r.data)).length ? obj(r.data) : obj(r.result);
   if ([r.finish_reason, inner.finish_reason].includes('content_filter')) throw new Error('Invalid provider reply: filtered');
   const found = [r.response_text, inner.response_text, r.text, inner.text, r.response, inner.response, r.answer, inner.answer,
     r.content, inner.content, r.output, inner.output, typeof r.data === 'string' ? r.data : undefined,
-    r.choices?.[0]?.message?.content, inner.choices?.[0]?.message?.content, r.candidates?.[0]?.content?.parts?.[0]?.text]
+    obj(first(r.choices).message).content, obj(first(inner.choices).message).content,
+    obj(first(obj(first(r.candidates).content).parts)).text]
     .find((v): v is string => typeof v === 'string' && v.trim().length > 0);
   if (found) return found;
   const fields = Object.keys(r).concat(Object.keys(inner).map((k) => 'data.' + k)).join(' ').slice(0, 50);

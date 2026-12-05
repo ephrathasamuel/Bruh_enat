@@ -26,6 +26,7 @@ export function OrgReport({ session, onMyReports }: { session: SafetySession; on
         <li>{t('org.p1')}</li>
         <li>{t('org.p2')}</li>
         <li>{t('org.p3')}</li>
+        <li className="org-warn"><strong>{t('org.p4')}</strong></li>
       </ul>
       <form className="row" onSubmit={(e) => {
         e.preventDefault();
