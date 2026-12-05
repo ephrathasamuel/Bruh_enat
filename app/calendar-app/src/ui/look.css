@@ -118,3 +118,5 @@ body:not(:has(.screen.calendar))::before { width: min(340px, 55vw); height: 55vh
 :root[data-theme='dark-contrast'] .about-close { background: #FFE600; color: #000; }
 /* keep page titles clear of the About button */
 body:has(.about-open) #root { padding-top: 3rem; }
+/* room under the page so the accessibility button never hides the last lines */
+body:has(.about-open) { padding-bottom: 5rem; }
