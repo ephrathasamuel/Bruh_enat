@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite';
-import { createHewStore } from '../../shared/hew-store';
+import { createHewStore } from '../../shared/hew-store.js';
 
 export function hewApi(): Plugin {
   return {

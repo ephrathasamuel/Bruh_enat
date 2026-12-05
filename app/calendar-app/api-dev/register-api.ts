@@ -1,7 +1,7 @@
 // Dev-only Vite plugin for /api/registry/* (TASK-005).
 // Synthetic demo seed so Admin and Our volunteers tabs work out of the box.
 import type { Plugin } from 'vite';
-import { createRegistryStore } from '../../shared/registry-store';
+import { createRegistryStore } from '../../shared/registry-store.js';
 
 export function registerApi(): Plugin {
   return {

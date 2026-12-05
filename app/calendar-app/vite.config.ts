@@ -2,9 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { registerApi } from './api-dev/register-api';
-import { hewApi } from './api-dev/hew-api';
-import { createReportStore, type PartnerEntry } from '../shared/report-store';
+import { registerApi } from './api-dev/register-api.js';
+import { hewApi } from './api-dev/hew-api.js';
+import { createReportStore, type PartnerEntry } from '../shared/report-store.js';
 
 function reportApi(): Plugin {
   return {

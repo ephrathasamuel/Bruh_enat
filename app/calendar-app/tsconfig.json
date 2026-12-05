@@ -13,8 +13,7 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "paths": { "vitest": ["./node_modules/vitest"] },
-    "types": ["node"]
+    "paths": { "vitest": ["./node_modules/vitest"] }
   },
   "include": ["src", "api", "../shared", "../content", "vite.config.ts"]
 }
