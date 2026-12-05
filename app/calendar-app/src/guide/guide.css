@@ -1,0 +1,38 @@
+/* "How everything connects" page */
+body.guide-page { margin: 0; background: var(--bg, #f3f6f4); color: var(--fg, #182823); font: 1rem/1.6 system-ui, sans-serif; }
+.guide { max-width: 60rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+.guide h2 { margin: 2rem 0 .75rem; font-size: 1.25rem; }
+.guide h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.guide-lead { font-size: 1.05rem; max-width: 44rem; }
+.guide-doors, .guide-next { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.guide-card { display: flex; flex-direction: column; gap: .4rem; padding: 1rem; border: 1px solid #b9c9c4; border-radius: 14px; background: #fff; }
+.guide-card p { margin: 0; }
+.guide-who { font-weight: 600; color: #1F6F6B; }
+.guide-runs { padding: .5rem .7rem; border-radius: 10px; background: #EAF4F1; }
+.guide-note { font-size: .92rem; color: #4a5a56; }
+.guide-go { margin-top: auto; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: .3rem 1rem; border-radius: 999px; background: #1F6F6B; color: #fff; font-weight: 700; text-decoration: none; }
+.guide-go:focus-visible, .guide a:focus-visible { outline: 3px solid #B45309; outline-offset: 2px; }
+.guide a { color: #155E5A; }
+.guide a.guide-go { color: #fff; }
+.guide-pay li { margin: .4rem 0; }
+.guide-facts { margin-top: 1.5rem; padding: .75rem 1rem; border: 1px dashed #7a8a8c; border-radius: 12px; }
+.guide-facts summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.guide-facts li { margin: .35rem 0; }
+:root[data-theme='dark'] body.guide-page { background: #121A1C; color: #ECEFEE; }
+:root[data-theme='dark'] .guide-card { background: #1B2427; border-color: #2A3538; }
+:root[data-theme='dark'] .guide-runs { background: #16302C; }
+:root[data-theme='dark'] :is(.guide-note) { color: #B5C1C0; }
+:root[data-theme='dark'] :is(.guide a:not(.guide-go), .guide-who) { color: #7CCFC4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body.guide-page { background: #121A1C; color: #ECEFEE; }
+  :root:not([data-theme]) .guide-card { background: #1B2427; border-color: #2A3538; }
+  :root:not([data-theme]) .guide-runs { background: #16302C; }
+  :root:not([data-theme]) .guide-note { color: #B5C1C0; }
+  :root:not([data-theme]) :is(.guide a:not(.guide-go), .guide-who) { color: #7CCFC4; }
+}
+:root[data-theme='contrast'] body.guide-page, :root[data-theme='contrast'] :is(.guide-card, .guide-runs) { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] :is(.guide-note, .guide-who, .guide a:not(.guide-go)) { color: #000; }
+:root[data-theme='contrast'] .guide-go { background: #00307A; }
+:root[data-theme='dark-contrast'] body.guide-page, :root[data-theme='dark-contrast'] :is(.guide-card, .guide-runs) { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme='dark-contrast'] :is(.guide-note, .guide-who, .guide a:not(.guide-go)) { color: #fff; }
+:root[data-theme="dark-contrast"] .guide a.guide-go { background: #FFE600; color: #000; }

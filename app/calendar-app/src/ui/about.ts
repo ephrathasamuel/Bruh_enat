@@ -70,7 +70,9 @@ export function mountAbout(page: keyof typeof TEXT): void {
   const note = document.createElement('p'); note.className = 'about-note'; note.textContent = text.note;
   const close = document.createElement('button'); close.type = 'button'; close.className = 'about-close'; close.textContent = 'Start';
   close.addEventListener('click', () => dialog.close());
-  dialog.append(h, para('What it is:', text.what), para('Why it is here:', text.why), para('Model we followed:', text.model), tryHead, list, note, close);
+  const map = document.createElement('p'); const link = document.createElement('a');
+  link.href = '/guide.html'; link.textContent = 'How everything connects (all pages)'; map.append(link);
+  dialog.append(h, para('What it is:', text.what), para('Why it is here:', text.why), para('Model we followed:', text.model), tryHead, list, note, map, close);
   document.body.append(dialog);
 
   const open = document.createElement('button');

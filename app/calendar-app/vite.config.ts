@@ -52,7 +52,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     rollupOptions: {
-      input: { main: 'index.html', partner: 'partner.html', ussd: 'ussd.html', learn: 'learn-widget.html', hew: 'hew.html', register: 'register.html' },
+      input: { main: 'index.html', partner: 'partner.html', ussd: 'ussd.html', learn: 'learn-widget.html', hew: 'hew.html', register: 'register.html', guide: 'guide.html' },
     },
   },
   server: { fs: { allow: ['..'] } }, // the app reads ../shared and ../content
