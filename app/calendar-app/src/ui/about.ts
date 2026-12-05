@@ -1,5 +1,5 @@
 // "About this page" window for the staff pages (owner 5 Dec): what the page is, why it is part of the system, and what
-// a visitor can try. Opens once per visit, then from the "About this page" button. Never used on her calendar app:
+// a visitor can try. Opens on each visit, then from the "About this page" button. Never used on her calendar app:
 // an explanation there would give the disguise away.
 export interface AboutText { title: string; what: string; why: string; tryList: string[]; note: string }
 
@@ -51,8 +51,6 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
   },
 };
 
-const SEEN = (page: string) => 'about-seen-' + page;
-
 export function mountAbout(page: keyof typeof TEXT): void {
   const text = TEXT[page];
   const dialog = document.createElement('dialog');
@@ -76,7 +74,5 @@ export function mountAbout(page: keyof typeof TEXT): void {
   open.addEventListener('click', () => dialog.showModal());
   document.body.prepend(open);
 
-  let seen = false;
-  try { seen = sessionStorage.getItem(SEEN(page)) === '1'; sessionStorage.setItem(SEEN(page), '1'); } catch { /* private mode */ }
-  if (!seen) dialog.showModal();
+  dialog.showModal(); // every visit; nothing is stored (AGENTS.md rule 3)
 }
