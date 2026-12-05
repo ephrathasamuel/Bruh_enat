@@ -31,6 +31,13 @@ export interface Envelope {
 }
 
 export type ReportState = 'sent' | 'seen' | 'accepted' | 'declined' | 'done' | 'withdrawn' | 'expired';
+export type CaseState = ReportState | 'in-progress' | 'referred';
+export interface StatusAnswer {
+  state: CaseState;
+  reason?: DeclineReason;
+  steps?: CaseState[];
+  referral?: { to: string; steps: CaseState[] };
+}
 export type DeclineReason = 'full' | 'not-right' | 'outside-area';
 
 export interface WrappedKey {

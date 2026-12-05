@@ -47,3 +47,9 @@ Owner review needed before marking the live privacy gate clear:
 - Redis stores the envelope separately with a 24-hour deadline. Content-free status and the partner index expire after seven days. Withdraw, decline, and complete remove ciphertext atomically. Staff sessions use hashed identifiers, expire after one hour, and are revoked on sign-out. Login and submission are rate-limited using a hashed Vercel IP.
 - Tested route handlers with shared memory KV across separate instances, and the Upstash REST command shape with mocked HTTP. Still verify the deployed Vercel routes and live Redis: repeat one fictional submission, check both partner inboxes, withdraw it, and verify server sign-out. Vite dev still uses its rehearsal store.
 
+## Queue item 4 handoff
+
+- The survivor may allow one short summary to be forwarded. The choice starts off and resets on a recipient change. The receipt carries the original choice and the server checks its stored value, case ownership, workflow state, and an approved receiving service.
+- Partner actions use the existing `/api/partner/action` route. Open the case, accept, and select Start working before completing or forwarding it. Forwarding encrypts the minimized summary for the receiving partner. The source envelope is removed and the forwarded copy keeps the original expiry.
+- My messages displays the source and referral timelines on an explicit status check. Withdrawal removes any active forwarded copy. New English strings are in the report and partner string files for translation. Test the two fictional accounts and the consent reset once integrated.
+
