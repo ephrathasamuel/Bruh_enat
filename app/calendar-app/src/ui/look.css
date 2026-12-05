@@ -133,3 +133,8 @@ body:has(.about-open) { padding-bottom: 5rem; }
 @media (max-width: 520px) { .chat-dock { right: 0; left: 0; bottom: 0; width: auto; max-height: 75vh; border-radius: 18px 18px 0 0; } .chat-dock-body { padding-bottom: 5rem; } }
 @media (prefers-reduced-motion: no-preference) { .chat-dock:not([hidden]) { animation: dock-in .18s ease-out; } }
 @keyframes dock-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Opportunities (money tile) and stories */
+.opp-call { display: grid; gap: .5rem; max-width: 28rem; }
+.stories { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.stories h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.stories p { margin: 0; }

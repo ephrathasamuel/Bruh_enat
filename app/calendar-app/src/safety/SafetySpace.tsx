@@ -24,16 +24,18 @@ import type { Lang } from '../../../shared/types';
 import { QuietPin } from './QuietPin';
 import { PageTools } from '../ui/PageTools';
 import { ChatDock } from './HelpBot';
+import { Opportunities } from './Opportunities';
+import { Stories } from './Stories';
 import { toolWords } from '../ui/tool-words';
 import { Icon } from '../ui/Icon';
 
 const SERVICES = servicesJson as ServiceEntry[];
 const GUIDE = guideJson as GuidePack;
-type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'report' | 'mine' | 'log' | 'learn' | 'plan' | 'ask' | 'quiet' | 'wipe';
+type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'report' | 'mine' | 'log' | 'learn' | 'plan' | 'ask' | 'quiet' | 'wipe' | 'stories';
 /** Screens from other lanes that bring their own h1 (one h1 per screen). */
 const OWN_H1: View[] = ['report', 'mine', 'log'];
-const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', report: 'report.title', mine: 'report.mine', log: 'log.title', learn: 'learn.title', plan: 'plan.title', ask: 'chat.title', quiet: 'quiet.title', wipe: 'wipe.title' };
-const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', report: 'what.report', mine: 'what.mine', log: 'what.log', learn: 'what.learn', plan: 'what.plan', ask: 'what.ask', quiet: 'what.quiet', wipe: 'wipe.text' };
+const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', report: 'report.title', mine: 'report.mine', log: 'log.title', learn: 'learn.title', plan: 'plan.title', ask: 'chat.title', quiet: 'quiet.title', wipe: 'wipe.title', stories: 'stories.title' };
+const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', report: 'what.report', mine: 'what.mine', log: 'what.log', learn: 'what.learn', plan: 'what.plan', ask: 'what.ask', quiet: 'what.quiet', wipe: 'wipe.text', stories: 'what.stories' };
 
 function Card({ id }: { id: string }) {
   const s = SERVICES.find((x) => x.id === id);
@@ -86,8 +88,8 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
     );
   }
 
-  const tiles: [View, string][] = [['plan', 'plan.title'], ['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['ask', 'chat.title'], ['quiet', 'quiet.title'], ['wipe', 'wipe.title']];
-  const ICON: Record<string, string> = { plan: 'list', guide: 'question', services: 'phone', near: 'pin', online: 'lock', money: 'coin', evidence: 'camera', voice: 'mic', report: 'send', mine: 'note', log: 'clock', learn: 'bulb', ask: 'chat', quiet: 'key', wipe: 'trash' };
+  const tiles: [View, string][] = [['plan', 'plan.title'], ['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['report', 'report.title'], ['mine', 'report.mine'], ['log', 'log.title'], ['learn', 'learn.title'], ['stories', 'stories.title'], ['ask', 'chat.title'], ['quiet', 'quiet.title'], ['wipe', 'wipe.title']];
+  const ICON: Record<string, string> = { plan: 'list', guide: 'question', services: 'phone', near: 'pin', online: 'lock', money: 'coin', evidence: 'camera', voice: 'mic', report: 'send', mine: 'note', log: 'clock', learn: 'bulb', ask: 'chat', stories: 'hands', quiet: 'key', wipe: 'trash' };
   const saveData = async (d: SafetyData) => { await session.write(d); setData(d); };
   return (
     <section className="screen" aria-labelledby="sp-h">
@@ -132,7 +134,8 @@ export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onW
           </>
         )}
         {view === 'near' && <div onClickCapture={(e) => { if ((e.target as Element).closest('button')?.textContent === t('dir.useLocation')) expectLeave(); }}><AreaDirectory /></div>}
-        {view === 'money' && <MoneyWork Card={Card} />}
+        {view === 'money' && <><MoneyWork Card={Card} /><Opportunities /></>}
+        {view === 'stories' && <Stories />}
         {view === 'evidence' && <Evidence session={session} data={data} onData={saveData} expectLeave={expectLeave} blocks={evidence} />}
         {view === 'report' && (sent ? <SentConfirm report={sent} onMyReports={() => go('mine')} />
           : <><SyntheticBanner /><ReportForm session={session} onSent={(r) => { setSent(r); void session.read().then(setData); }} /></>)}
