@@ -16,7 +16,7 @@ Only the owner merges into `main`, at the gates below.
 |---|---|---|---|---|
 | 0 | Scaffold, `npm run check` | A | none | todo |
 | 1 | Contracts (`shared/types.ts`) and vault. Tag `contracts-frozen` | A | 0 | todo |
-| 2 | Calendar, PINs, cover, no PIN loud sound triggers | A | 1 | todo |
+| 2 | Calendar, PINs, cover, no PIN loud sound triggers | A | 1 | done (a) |
 | 3 + 3b | Safety space shell, what lines, read aloud; Photos or messages online | A (3b strings: C) | 2 | todo |
 | 4 + 4b | Report (receipt before send, rules 10, 11), partner page and workflow, logout (12) | B | 1 | todo |
 | 5 | Help near me, places that joined | C | 1 | todo |
