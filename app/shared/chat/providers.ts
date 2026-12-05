@@ -13,7 +13,7 @@ async function send(url: string, auth: Record<string, string>, body: unknown, si
     method: 'POST', headers: { 'Content-Type': 'application/json', ...auth },
     body: JSON.stringify(body), signal, redirect: 'error', cache: 'no-store',
   });
-  if (!response.ok) throw new Error('Chat provider unavailable');
+  if (!response.ok) throw new Error('Chat provider unavailable, status ' + response.status); // status code only, for the setup hint
   return await response.json();
 }
 

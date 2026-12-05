@@ -93,8 +93,12 @@ export function createChatHandler(deps: ChatDependencies) {
 
     const providers = deps.providers.filter((provider) => provider.available());
     if (!providers.length) return failure('unavailable', 503, { 'X-Setup': 'no-provider-keys' });
+    // Setup hint for the owner (owner 5 Dec): which step failed, with a status code at most; never a key or her question.
+    const steps: string[] = [];
+    const short = (e: unknown) => (e instanceof Error ? e.message : 'error').replace(/[^A-Za-z0-9 ,:]/g, '').slice(0, 60);
     try {
-      if (!await deps.allow(request)) return failure('rate', 429);
+      try { if (!await deps.allow(request)) return failure('rate', 429); }
+      catch (e) { steps.push('rate-limit: ' + short(e)); throw e; }
       const content = await deps.content(language);
       const cards = retrieve(question, content);
       const references = JSON.stringify(cards.map(({ id, text }) => ({ id, text: filterNumbers(text, noNumbers) })));
@@ -107,14 +111,16 @@ export function createChatHandler(deps: ChatDependencies) {
           const plain = rawAnswer.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ');
           const answer = filterNumbers(filterNumbers(plain, allowed).slice(0, 800), allowed);
           if (answer) return reply({ ok: true, answer, urgent, provider: provider.id, cards: cards.map(({ id }) => id) }, 200);
-        } catch {
+        } catch (e) {
           // Try the next provider without recording the question or provider reply.
+          steps.push(provider.id + ': ' + short(e));
         }
       }
-    } catch {
+    } catch (e) {
       // Missing directory content and unavailable rate limiting fall back to the closed helper.
+      if (!steps.length) steps.push('content: ' + short(e));
     }
-    return failure('unavailable', 503);
+    return failure('unavailable', 503, steps.length ? { 'X-Setup': steps.join('; ') } : undefined);
   };
 }
 

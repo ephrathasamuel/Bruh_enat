@@ -4237,7 +4237,7 @@ async function send(url, auth, body, signal) {
 		redirect: "error",
 		cache: "no-store"
 	});
-	if (!response.ok) throw new Error("Chat provider unavailable");
+	if (!response.ok) throw new Error("Chat provider unavailable, status " + response.status);
 	return await response.json();
 }
 function createProviders(env) {
@@ -4490,8 +4490,15 @@ function createChatHandler(deps) {
 		if (!question) return failure("unavailable", 400);
 		const providers = deps.providers.filter((provider) => provider.available());
 		if (!providers.length) return failure("unavailable", 503, { "X-Setup": "no-provider-keys" });
+		const steps = [];
+		const short = (e) => (e instanceof Error ? e.message : "error").replace(/[^A-Za-z0-9 ,:]/g, "").slice(0, 60);
 		try {
-			if (!await deps.allow(request)) return failure("rate", 429);
+			try {
+				if (!await deps.allow(request)) return failure("rate", 429);
+			} catch (e) {
+				steps.push("rate-limit: " + short(e));
+				throw e;
+			}
 			const content = await deps.content(language);
 			const cards = retrieve(question, content);
 			const references = JSON.stringify(cards.map(({ id, text }) => ({
@@ -4512,10 +4519,14 @@ function createChatHandler(deps) {
 						provider: provider.id,
 						cards: cards.map(({ id }) => id)
 					}, 200);
-				} catch {}
+				} catch (e) {
+					steps.push(provider.id + ": " + short(e));
+				}
 			}
-		} catch {}
-		return failure("unavailable", 503);
+		} catch (e) {
+			if (!steps.length) steps.push("content: " + short(e));
+		}
+		return failure("unavailable", 503, steps.length ? { "X-Setup": steps.join("; ") } : void 0);
 	};
 }
 async function POST(request) {
