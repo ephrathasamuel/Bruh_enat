@@ -20,6 +20,7 @@ Team **ASPESIA** (BE-2026-TEAM-1059): Ephratha Samuel, Beliul Tilahun, Tision Be
 | Health extension worker | https://bruh-enat.vercel.app/hew.html | Community health workers |
 | Partner registration | https://bruh-enat.vercel.app/register.html | Organisations joining the directory |
 | USSD prototype | https://bruh-enat.vercel.app/ussd.html | Women with a basic phone |
+| How everything connects | https://bruh-enat.vercel.app/guide.html | Everyone: all pages, partners and plans |
 
 Each staff page opens with an **About this page** window that explains what it does, and lists its demo logins at the bottom.
 
@@ -48,18 +49,19 @@ Her app has no explanation on screen on purpose: if someone checks her phone, th
 | Phone lines | Help lines with call buttons (only checked numbers show a number) |
 | Places near me | Services by region and zone |
 | Photos or messages online | Help with online abuse |
-| Money and work | Financial abuse: learn the signs, open her own access, who can help, work paths |
+| Money and work | Financial abuse: learn the signs, open her own access, who can help, work paths; Opportunities: free course seats by voucher code (demo `SEAT-DEMO`), ask a bank women's desk to call her |
 | Evidence | Photos kept encrypted on the phone (location data removed) |
 | Voice notes | Short recordings kept encrypted on the phone |
 | Send a private message | An encrypted report to a service she chooses |
 | Messages I sent | Status of her reports; she can withdraw one |
 | My private notes | An incident log with dates |
 | Good to know | Short illustrated lessons |
+| What other women did | Short stories to read, and a box to share her own (read first, shown without names) |
 | Ask the computer helper | AI helper (Addis AI, then Groq), only after she agrees |
 | Quiet PIN | Sets a PIN that opens a plain diary **and wipes her space** at the same moment, for when someone forces her to open the app |
 | Delete my space | Wipes everything |
 
-The round **robot button** at the bottom right also opens the helper.
+The round **robot button** at the bottom right opens the helper as a chat panel at the side of the page.
 
 **Safety features to try**
 
