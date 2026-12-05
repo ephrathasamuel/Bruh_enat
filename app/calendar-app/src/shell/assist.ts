@@ -1,7 +1,8 @@
 // Digital Bridge accessibility bar (owner's open source project, MIT, public/db-assist.LICENSE.txt), plugged in
 // without changing its code. It is a pinned copy served from our own site (no outside request on load), set up so
 // what she reads stays on the phone:
-// * voice: 'device' and no api: read aloud uses the phone's own voice only; no voice server, no language packs.
+// * voice: 'auto' with the owner's API (owner decision 5 Dec): phone voice first, owner's voice server and language packs
+//   only when the phone lacks the language.
 // * voice typing (owner decision 5 Dec): the browser's speech service sends her voice to a cloud service (Google in
 //   Chrome). So the bar gets a wrapper: before it listens, an in page dialog says so plainly; only her yes starts
 //   it. The yes lasts until the next lock. Our own voice feature takes the real engine from savedRecognition().
@@ -126,7 +127,10 @@ export function loadAssist(lang: 'am' | 'en' = 'am'): void {
   guardRecognition();
   (window as unknown as { DigitalBridgeAssist: Record<string, string> }).DigitalBridgeAssist = {
     lang,
-    voice: 'device',
+    // Owner decision 5 Dec: phone voice first; when the phone has no voice for the language, the bar offers the owner's
+    // Digital Bridge voice server and its language packs (om, ti, so). Only then does read aloud text leave the phone.
+    voice: 'auto',
+    api: 'https://digital-bridge-api.onrender.com/api/v1',
     position: 'left', // Quick exit stays on the right
   };
   const s = document.createElement('script');
