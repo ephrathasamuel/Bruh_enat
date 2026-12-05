@@ -138,6 +138,7 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
     <form className="private-form" onSubmit={(event) => void submit(event)}>
       <h1>{t('report')}</h1>
       <SyntheticBanner />
+      <p>{t('noRealService')}</p>
       <p>{t('intro')}</p>
       {partners.length === 0 ? <button type="button" disabled={busy} onClick={() => void loadPartners()}>{t('load')}</button> : <>
         <label htmlFor="private-recipient">{t('service')}</label>
