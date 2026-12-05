@@ -499,3 +499,4 @@ App.tsx view state (no router, URL never changes): `calendar`, `pin {purpose}`, 
 
 ## 8. Network allow list (rule 2)
 Her phone: `/api/partner/list` (after tap), `/api/report/send|status|withdraw` (after tap), `/api/alert` (mark + PIN A silent alert, the one exception). `/api/chat` only in ask mode, after her consent and her tap (agent-board/KIT/CHAT.md). `sms:` and `tel:` links open her own apps and are not requests. Nothing else, ever. The service worker never caches `/api/*` or `/partner*`.
+Staff pages (never her phone): `partner.html` uses `/api/partner/*`; `hew.html` uses `/api/hew/login|logout|visit|cases` (api/hew/[route].ts, in memory demo store, codes and follow up times only).

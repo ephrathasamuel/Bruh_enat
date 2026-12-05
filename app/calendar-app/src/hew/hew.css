@@ -27,3 +27,13 @@ body.hew-page { margin: 0; background: #eff5f4; color: #192c29; font: 1rem/1.5 s
   .hew-app > * { display: none !important; }
   .hew-app .hew-print { display: block !important; color: #000; }
 }
+
+/* Look fix (owner 5 Dec): no box on the title (it gets focus by script), softer cards like the main app. */
+.hew-app h1:focus, .hew-app h1:focus-visible { outline: none; }
+.hew-card, .hew-follow-ups li { border-color: #c9d6d2; border-radius: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.hew-app :is(input:not([type=checkbox]), select, button) { border-radius: 10px; }
+.hew-app button { border-color: #215147; font-weight: 600; }
+.hew-app select { background: #fff; }
+@media (prefers-color-scheme: dark) { .hew-card, .hew-follow-ups li { border-color: #36524b; } .hew-app select { background: #203b34; } }
+.hew-app button[type=submit], .hew-app form button:last-child { background: #215147; color: #fff; border-color: #215147; }
+@media (prefers-color-scheme: dark) { .hew-app button[type=submit], .hew-app form button:last-child { background: #b7e0d1; color: #143127; border-color: #b7e0d1; } }
