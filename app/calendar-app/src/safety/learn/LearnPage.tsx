@@ -4,6 +4,7 @@ import pathsJson from '../../../../content/learn/paths.json';
 import sourcesJson from '../../../../content/learn/sources.json';
 import { getLang, t } from '../../i18n/t';
 import { LessonArt, StoryArt } from './LessonArt';
+import { ShareCard, type ShareTarget } from './ShareCard';
 
 interface Lesson { id: string; minutes: number; longRun: false | string }
 interface Path { id: string; icon: string; audience: 'her' | 'helper'; lessons: Lesson[] }
@@ -90,7 +91,7 @@ function SafeSources() {
   );
 }
 
-export function LearnPage({ session, quickCards }: { session: SafetySession; quickCards: ReactNode }) {
+export function LearnPage({ session, quickCards, onShare }: { session: SafetySession; quickCards: ReactNode; onShare?: (target: ShareTarget) => void }) {
   const [tab, setTab] = useState<'paths' | 'cards' | 'safe'>('paths');
   const [pathId, setPathId] = useState<string | null>(null);
   const [lessonId, setLessonId] = useState<string | null>(null);
@@ -123,6 +124,7 @@ export function LearnPage({ session, quickCards }: { session: SafetySession; qui
         <p>{lt('learn.yayCount', count).replace('{m}', String(path.lessons.length))}</p>
         <button type="button" onClick={() => { setCheer(false); setLessonId(null); }}>{lt('learn.back')}</button>
         {nextLesson && <button type="button" onClick={() => { setCheer(false); setLessonId(nextLesson.id); }}>{lt('learn.nextTopic')}</button>}
+        <ShareCard onShare={onShare} />
       </section>
     );
   }
@@ -156,6 +158,7 @@ export function LearnPage({ session, quickCards }: { session: SafetySession; qui
         <button type="button" onClick={() => setLessonId(null)}>{lt('learn.check.rest')}</button>
         <button type="button" aria-pressed={breathe} onClick={() => setBreathe((value) => !value)}>{lt('learn.breathe')}</button>
         {breathe && <Breathing />}
+        <ShareCard onShare={onShare} />
       </section>
     );
   }
@@ -177,6 +180,7 @@ export function LearnPage({ session, quickCards }: { session: SafetySession; qui
           ))}
         </ul>
         <p>{lt('learn.draft')}</p>
+        <ShareCard onShare={onShare} />
       </section>
     );
   }
@@ -190,6 +194,7 @@ export function LearnPage({ session, quickCards }: { session: SafetySession; qui
       </div>
       {tab === 'cards' && quickCards}
       {tab === 'safe' && <SafeSources />}
+      <ShareCard onShare={onShare} />
       {tab === 'paths' && (
         <ul>
           {paths.map((item) => (
