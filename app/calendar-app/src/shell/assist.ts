@@ -158,3 +158,38 @@ export function forgetAssist(): void {
   quietAssist();
   try { localStorage.removeItem(SETTINGS_KEY); } catch { /* storage blocked: nothing saved */ }
 }
+
+// Staff pages follow the bar's language setting (owner 5 Dec). The bar sends no event of its own and we do not change
+// its code, so we listen for changes to its language select inside its shadow root.
+export type PageLang = 'en' | 'am' | 'om' | 'ti' | 'so';
+const PAGE_LANGS: readonly string[] = ['en', 'am', 'om', 'ti', 'so'];
+const isPageLang = (v: unknown): v is PageLang => typeof v === 'string' && PAGE_LANGS.includes(v);
+
+/** The language saved in the bar's settings (a display choice only), if any. */
+export function savedAssistLang(): PageLang | null {
+  try {
+    const v: unknown = (JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? 'null') as { lang?: unknown } | null)?.lang;
+    return isPageLang(v) ? v : null;
+  } catch { return null; }
+}
+
+/** Calls back each time she picks a language in the bar. Returns a function that stops listening. */
+export function onAssistLang(callback: (lang: PageLang) => void): () => void {
+  const onChange = (e: Event) => {
+    const el = e.target as HTMLSelectElement | null;
+    if (el?.id === 'db-assist-lang' && isPageLang(el.value)) callback(el.value);
+  };
+  let root: ShadowRoot | null = null;
+  const attach = () => {
+    root = document.getElementById(HOST_ID)?.shadowRoot ?? null;
+    if (!root) return false;
+    root.addEventListener('change', onChange);
+    return true;
+  };
+  let watch: MutationObserver | null = null;
+  if (!attach()) {
+    watch = new MutationObserver(() => { if (attach()) { watch?.disconnect(); watch = null; } });
+    watch.observe(document.body, { childList: true });
+  }
+  return () => { watch?.disconnect(); root?.removeEventListener('change', onChange); };
+}

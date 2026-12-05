@@ -27,7 +27,8 @@ const menuPath = join(app, 'shared', 'ussd-menu.ts');
 
 function storageUnderReview({ path, text }: Source): string {
   if (path === 'calendar-app/src/shell/theme.ts') return text.replace(/\blocalStorage\b/g, '');
-  if (path === 'calendar-app/src/shell/assist.ts') return text.replace('localStorage.removeItem(SETTINGS_KEY)', '');
+  // assist.ts: forget the bar's display settings, and read its saved language so staff pages follow it (read only).
+  if (path === 'calendar-app/src/shell/assist.ts') return text.replace('localStorage.removeItem(SETTINGS_KEY)', '').replace('localStorage.getItem(SETTINGS_KEY)', '');
   if (path !== 'calendar-app/public/db-assist.js') return text;
   // Pinned vendor calls tracked separately in the Task 6 review. Each entry removes only one known occurrence.
   const knownCalls = [

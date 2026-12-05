@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { onAssistLang, savedAssistLang } from '../shell/assist';
 import { careClock, HEW_NEEDS, type HewCase, type HewChoice } from '../../../shared/hew';
 import { verifiedPhones, type ChatService } from '../../../shared/chat/retrieve';
 import type { NeedArea } from '../../../shared/types';
@@ -19,7 +20,8 @@ function date(value: number, lang: HewLang): string {
 }
 
 export function HewApp() {
-  const [lang, setLang] = useState<HewLang>('en');
+  const [lang, setLang] = useState<HewLang>(() => savedAssistLang() ?? 'en');
+  useEffect(() => onAssistLang((l) => setLang(l)), []); // follow the accessibility bar's language setting
   const [session, setSession] = useState<Session | null>(null);
   const [notice, setNotice] = useState<HewKey>();
   const active = useRef<string | null>(null);
