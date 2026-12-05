@@ -1,5 +1,6 @@
 const strings = {
   demo: 'Prototype. Use fictional information only.',
+  noRealService: 'Demo: this message reaches no real service.',
   report: 'Send a private message to a service',
   intro: 'Choose who receives your message. Only that service can open it. You choose what to include and whether you want a reply.',
   load: 'Choose a service', service: 'Service', select: 'Select a service', loadFailed: 'Services could not be loaded. Try again.',

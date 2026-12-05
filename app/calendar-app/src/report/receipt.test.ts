@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { generatePartnerKeys, sha256, wrapPrivateKey, type ReportPayload } from '../../../shared/report';
+import { generatePartnerKeys, wrapPrivateKey, type ReportPayload } from '../../../shared/report';
 import { createReportStore } from '../../../shared/report-store';
+import { hashStaffPassword } from '../../../shared/staff-password';
 import type { SafetyData, SafetySession } from '../../../shared/types';
 import { deliverReceipt, isPending, submitReport, type Recipient } from './receipt';
 
@@ -12,7 +13,7 @@ async function fixture() {
   const keys = await generatePartnerKeys();
   const recipient: Recipient = { id: 'demo', name: 'Fictional service', publicJwk: keys.publicJwk };
   const store = createReportStore([{ ...recipient, staff: [{
-    id: 'staff', passHash: await sha256('test'), wrapped: await wrapPrivateKey(keys.privateJwk, 'test', 1000),
+    id: 'staff', passHash: await hashStaffPassword('test'), wrapped: await wrapPrivateKey(keys.privateJwk, 'test', 1000),
   }] }]);
   let data: SafetyData = { version: 1, lang: 'en' };
   const write = vi.fn(async (next: SafetyData) => { data = structuredClone(next); });

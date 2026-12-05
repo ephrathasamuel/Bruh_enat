@@ -35,3 +35,9 @@ Owner review needed before marking the live privacy gate clear:
 - Include the shared `app/content` language packs, lesson packs, cards, guide and services in the Vercel function bundle and allow time for two 12-second provider attempts. Branch b lacks the data; missing data or rate limiting returns the closed-helper fallback without calling an AI provider.
 - Only directory numbers marked verified with a check date and source qualify for model output. The directory currently published on lane C lacked those fields during review. The client’s emergency actions use its separately vetted directory setup, never generated numbers.
 
+## Queue item 1 handoff
+
+- Staff login uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a per-staff salt. Verification compares equal-length derived bytes with Node's timing-safe comparison. Old SHA-256 fixture hashes are rejected.
+- Migrated the fictional fixtures in place, preserving the partner keys and strengthening the passphrase wrap. The same fictional service name is on main, and the report form explicitly says the demo reaches no real service.
+- Continue to use fictional submissions only. The demo credentials are published for rehearsal. Apply an attempt limit to staff login when exposing the Phase D routes.
+

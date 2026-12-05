@@ -1,4 +1,5 @@
 import { makeToken, sha256, type DeclineReason, type Envelope, type ReportState, type WrappedKey } from './report';
+import { verifyStaffPassword } from './staff-password';
 
 export const REPORT_TTL_MS = 24 * 3600_000;
 export const STATUS_TTL_MS = 7 * REPORT_TTL_MS;
@@ -117,7 +118,8 @@ export function createReportStore(partners: PartnerEntry[], now = Date.now) {
       if (typeof partnerId !== 'string' || typeof pass !== 'string' || pass.length > 256) return unauthorized;
       const partner = partnerById.get(partnerId);
       const staff = partner?.staff.find(({ id }) => id === staffId);
-      if (!partner || !staff || staff.passHash !== await sha256(pass)) return unauthorized;
+      const valid = await verifyStaffPassword(pass, staff?.passHash);
+      if (!valid || !partner || !staff) return unauthorized;
       const token = makeToken();
       const expiresAt = now() + SESSION_TTL_MS;
       sessions.set(token, { partnerId, staffId: staff.id, expires: expiresAt });

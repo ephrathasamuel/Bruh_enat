@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey } from './report';
 import { createReportStore, REPORT_TTL_MS, STATUS_TTL_MS } from './report-store';
+import { hashStaffPassword } from './staff-password';
+
+const pass = 'synthetic staff passphrase';
+const staffHash = hashStaffPassword(pass);
 
 async function fixture() {
   const keys = await generatePartnerKeys();
-  const pass = 'synthetic staff passphrase';
-  const staff = { id: 'staff', passHash: await sha256(pass), wrapped: await wrapPrivateKey(keys.privateJwk, pass, 1000) };
+  const staff = { id: 'staff', passHash: await staffHash, wrapped: await wrapPrivateKey(keys.privateJwk, pass, 1000) };
   let now = 1000;
   const store = createReportStore([
     { id: 'partner', name: 'Demo partner', publicJwk: keys.publicJwk, staff: [staff] },
