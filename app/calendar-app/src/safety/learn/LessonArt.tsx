@@ -4,7 +4,7 @@
 
 const WARM = 'var(--art-warm)';
 const LEAF = 'var(--art-leaf)';
-const INK = 'var(--primary)';
+const INK = 'var(--accent)'; // this build's main colour (there is no --primary here)
 
 function Sprout({ x, leaves }: { x: number; leaves: number }) {
   return (
@@ -87,18 +87,34 @@ function Scene({ path }: { path: string }) {
 }
 
 export type Pose = 'think' | 'calm' | 'hope' | 'talk';
+/** Owner 5 Dec: women with an afro, braids, and one with a hijab. */
+export type Look = 'afro' | 'braids' | 'hijab';
 const SKIN = '#8A5A3C';
+const HAIR = '#2B1D16';
+// One look per learning path; exactly one path shows a woman in a hijab.
+const LOOK_BY_PATH: Record<string, Look> = { a: 'afro', b: 'braids', c: 'hijab', d: 'afro', e: 'braids', f: 'afro', g: 'braids' };
 
 /** A calm, simple woman (no face details that could look hurt). Pose shows the feeling of the slide. */
-function Woman({ x, pose, scarf = 'var(--art-warm)', flip = false }: { x: number; pose: Pose; scarf?: string; flip?: boolean }) {
+function Woman({ x, pose, look = 'afro', scarf = 'var(--art-warm)', flip = false }: { x: number; pose: Pose; look?: Look; scarf?: string; flip?: boolean }) {
   const f = flip ? -1 : 1;
   const ink = { stroke: INK, strokeWidth: 2, strokeLinecap: 'round' as const, fill: 'none' };
   const arm = { stroke: SKIN, strokeWidth: 4.5, strokeLinecap: 'round' as const, fill: 'none' };
   return (
     <g transform={flip ? `translate(${2 * x} 0) scale(-1 1)` : undefined}>
       <path d={`M${x - 20} 132 Q${x - 17} 94 ${x} 90 Q${x + 17} 94 ${x + 20} 132 Z`} fill={INK} opacity="0.88" />
-      <path d={`M${x - 15} 96 Q${x - 17} 58 ${x} 56 Q${x + 17} 58 ${x + 15} 96 Q${x} 102 ${x - 15} 96 Z`} fill={scarf} />
+      {look === 'hijab' && <path d={`M${x - 15} 96 Q${x - 17} 58 ${x} 56 Q${x + 17} 58 ${x + 15} 96 Q${x} 102 ${x - 15} 96 Z`} fill={scarf} />}
+      {look === 'afro' && <g fill={HAIR}>
+        <circle cx={x} cy={68} r={16} />
+        {[-14, -7, 0, 7, 14].map((dx) => <circle key={dx} cx={x + dx} cy={56 + Math.abs(dx) / 2.2} r={6} />)}
+      </g>}
+      {look === 'braids' && <g fill={HAIR}>
+        {[-1, 1].map((side) => [76, 82, 88, 94].map((y) => <ellipse key={`${side}${y}`} cx={x + 10 * side} cy={y} rx={2.4} ry={3.3} />))}
+        {[-1, 1].map((side) => <circle key={`b${side}`} cx={x + 10 * side} cy={99.5} r={2.2} fill={WARM} />)}
+      </g>}
+      {look !== 'hijab' && <rect x={x - 3} y={80} width={6} height={11} rx={2} fill={SKIN} />}
       <circle cx={x} cy={73} r={9.5} fill={SKIN} />
+      {look === 'braids' && <path d={`M${x - 10.5} 74 Q${x - 11} 60 ${x} 59.5 Q${x + 11} 60 ${x + 10.5} 74 Q${x + 6} 66 ${x} 66 Q${x - 6} 66 ${x - 10.5} 74 Z`} fill={HAIR} />}
+      {look === 'afro' && <path d={`M${x - 9} 70 Q${x - 6} 63 ${x} 63.5 Q${x + 6} 63 ${x + 9} 70 Q${x + 4} 66 ${x} 66 Q${x - 4} 66 ${x - 9} 70 Z`} fill={HAIR} />}
       {pose === 'calm' && <path d={`M${x - 5} 72 q2 2 4 0 M${x + 1} 72 q2 2 4 0`} {...ink} strokeWidth={1.5} />}
       {pose === 'think' && <><circle cx={x - 2} cy={71} r={1.3} fill={INK} /><circle cx={x + 4} cy={71} r={1.3} fill={INK} /></>}
       {(pose === 'hope' || pose === 'talk') && <><circle cx={x - 3} cy={72} r={1.3} fill={INK} /><circle cx={x + 3} cy={72} r={1.3} fill={INK} /></>}
@@ -121,8 +137,8 @@ export function StoryArt() {
     <svg className="ui-art" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
       <rect x="0" y="0" width="240" height="140" rx="16" fill="var(--soft)" />
       <path d="M0 122 C60 114 180 114 240 122 V140 H0 Z" fill={LEAF} opacity="0.35" />
-      <Woman x={78} pose="talk" />
-      <Woman x={162} pose="talk" scarf={LEAF} flip />
+      <Woman x={78} pose="talk" look="afro" />
+      <Woman x={162} pose="talk" look="braids" flip />
       <g stroke={INK} strokeWidth="2" fill="var(--surface)">
         <path d="M108 112 h10 v6 q-5 4 -10 0 z M122 112 h10 v6 q-5 4 -10 0 z" />
       </g>
@@ -140,7 +156,7 @@ export function LessonArt({ path, step }: { path: string; step: number }) {
       <circle cx="214" cy={sunY} r="12" fill={WARM} opacity="0.9" />
       <path d="M0 122 C60 114 180 114 240 122 V140 H0 Z" fill={LEAF} opacity="0.35" />
       <g transform="translate(22 0)"><Scene path={path} /></g>
-      <Woman x={44} pose={POSES[step % POSES.length]} />
+      <Woman x={44} pose={POSES[step % POSES.length]} look={LOOK_BY_PATH[path] ?? 'afro'} />
       <Sprout x={222} leaves={Math.min(step + 1, 4)} />
     </svg>
   );

@@ -1,0 +1,45 @@
+/* Learn page, layout from the first build (owner 5 Dec): one card per slide, picture and words together. */
+.ui-lesson { max-width: 900px; display: grid; gap: 1rem; }
+.ui-lesson-title { margin: .25rem 0 0; font-size: 1.35rem; }
+.learn-back { justify-self: start; }
+.ui-art { display: block; width: 100%; height: auto; border-radius: 16px; }
+.ui-slides { display: flex; flex-direction: column; gap: 1rem; }
+.ui-slide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem; align-items: center; margin: 0;
+  padding: 1rem; border: 1px solid var(--line, #c9d6d2); border-radius: 18px; background: var(--surface, #fff); box-shadow: var(--shadow-1, none); }
+.ui-slide-text { display: flex; flex-direction: column; gap: .6rem; }
+.ui-lesson-text { margin: 0; font-size: 1.2rem; line-height: 1.6; font-weight: 600; }
+.ui-lesson-more { margin: 0; color: var(--muted, #4a5a56); line-height: 1.6; }
+.ui-story { background: var(--soft, #EAF4F1); border-color: var(--accent, #1F6F6B); }
+.ui-story-text { margin: 0; font-size: 1.05rem; line-height: 1.6; }
+.ui-tag { align-self: flex-start; display: inline-block; padding: 0 .6rem; border-radius: 999px; background: var(--warn-bg, #FFF6E0); color: var(--warn-text, #5C4400); font-size: .82rem; font-weight: 700; }
+.ui-reveal { display: flex; flex-direction: column; gap: .4rem; width: 100%; text-align: left; font: inherit; color: var(--fg, inherit); cursor: pointer;
+  padding: 1rem; border: 2px dashed var(--accent, #1F6F6B); border-radius: 16px; background: var(--surface, #fff); min-height: 44px; }
+.ui-reveal.is-open { border-style: solid; background: var(--soft, #EAF4F1); cursor: default; }
+.ui-reveal-head { font-weight: 700; }
+.learn-check { margin: .5rem 0 0; font-weight: 600; }
+.ui-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.ui-choices button { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; padding: .75rem .5rem; min-height: 44px; border-radius: 16px; }
+.ui-choices svg { width: 56px; height: 56px; }
+.learn-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.learn-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.learn-tabs button { border-radius: 999px; min-height: 44px; padding: .3rem 1rem; }
+.learn-tabs button[aria-pressed='true'] { background: var(--accent, #1F6F6B); color: var(--accent-fg, #fff); border-color: var(--accent, #1F6F6B); }
+.learn-paths { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.learn-paths button { width: 100%; height: 100%; display: flex; flex-direction: column; gap: .6rem; text-align: left; padding: .75rem; border-radius: 18px; font: inherit; }
+.learn-path-text { display: flex; flex-direction: column; gap: .3rem; }
+.learn-path-text strong { font-size: 1.05rem; }
+.learn-count { color: var(--muted, #4a5a56); font-size: .9rem; }
+.learn-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.learn-list button { width: 100%; display: flex; align-items: center; gap: .75rem; text-align: left; padding: .6rem .8rem; min-height: 52px; border-radius: 14px; font: inherit; }
+.learn-num { flex-shrink: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--soft, #EAF4F1); color: var(--accent, #1F6F6B); font-weight: 700; }
+.learn-list .is-done .learn-num { background: var(--accent, #1F6F6B); color: var(--accent-fg, #fff); }
+.learn-name { flex: 1; font-weight: 600; }
+.learn-min { color: var(--muted, #4a5a56); font-size: .88rem; }
+.learn-done { display: grid; gap: .75rem; justify-items: start; max-width: 40rem; }
+.learn-done svg { width: min(220px, 60vw); height: auto; }
+@media (max-width: 640px) {
+  .ui-slide { grid-template-columns: 1fr; gap: .75rem; padding: .75rem; }
+  .ui-lesson-text { font-size: 1.1rem; }
+  .ui-choices svg { width: 44px; height: 44px; }
+}
+:root[data-theme$='contrast'] :is(.ui-slide, .ui-reveal, .learn-paths button, .learn-list button) { border: 2px solid var(--line); box-shadow: none; }
