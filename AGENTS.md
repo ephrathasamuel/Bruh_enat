@@ -25,6 +25,13 @@ A disguised safety app for women in Ethiopia. It looks like an ordinary Ethiopia
 14. Alerts send once: mark an alert attempt "in progress" at once, before loading settings or asking for location; a second trigger while in progress sends nothing. Always release the marker when the attempt ends (sent, failed or no contacts). Each intentional alert carries an id so a server retry never sends twice.
 15. The no PIN alert settings (contacts' link codes, code phrase, location choice) are NOT protected like the PIN vault: they are readable without a PIN so the calendar trigger works. Say so in the deck ("hidden from a casual look, not from someone with the browser profile"). Keep them fictional in the demo. Turning alerts off clears the local settings and revokes the server side link, so an old setup can never send again.
 
+## Safe return, cover and contacts (Codex check of the old build, 5 Dec)
+16. Late PIN checks never open anything: every unlock attempt gets a number; lock, quick exit or a new attempt invalidates it; after the PIN check finishes, open a protected screen only if its number is still current.
+17. No time based "grace" that skips the lock. Before handing off to Call, SMS or the maps app, return to the calendar first. Confirmations use an in page dialog (never window.confirm), so hiding the tab still locks at once.
+18. The cover is a real everyday app: calendar reminders, cover notes and diary entries can be added, edited (same id, new text) and deleted, and survive closing and reopening. The Quiet PIN (B2) wiping the safety space is on purpose (duress); the setup screen says so plainly, and testers use fictional data only.
+19. Contact changes are saved or clearly failed: a removed or edited contact shows "Unsaved changes" until Save; Save writes the vault and the no PIN alert settings together, and if either write fails it shows the failure and keeps the old state consistent (never the calendar trigger using an old contact while the screen shows it gone).
+20. Telegram links can be revoked: each pairing gets a random link id stored on the server (Upstash). Removing a contact marks that link inactive on the server; the send handler refuses inactive links; linking again issues a new id. Until this is built, the button says "Remove from this phone's alerts", not "turn off".
+
 ## Accessibility gate (Digital Bridge approach, WCAG 2.2 AA)
 Every merged screen must pass, on the LIVE build:
 * axe: 0 critical, 0 serious (her screens, partner, HEW, register, USSD page).
