@@ -4,5 +4,7 @@ import './partner.css';
 import '../ui/look.css';
 import { applySavedTheme } from '../shell/theme';
 applySavedTheme();
+import { mountAbout } from '../ui/about';
+mountAbout('partner');
 
 createRoot(document.getElementById('root')!).render(<PartnerApp />);

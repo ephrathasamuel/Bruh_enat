@@ -1,0 +1,82 @@
+// "About this page" window for the staff pages (owner 5 Dec): what the page is, why it is part of the system, and what
+// a visitor can try. Opens once per visit, then from the "About this page" button. Never used on her calendar app:
+// an explanation there would give the disguise away.
+export interface AboutText { title: string; what: string; why: string; tryList: string[]; note: string }
+
+const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
+  partner: {
+    title: 'About this page: Partner inbox',
+    what: 'The inbox for staff at a service a woman chose: a legal aid service or a One Stop Centre.',
+    why: 'In the calendar app she writes a private message. It is encrypted on her phone, so only the service she picked can open it, using a key unlocked by the staff password in this browser. The server only ever holds locked text.',
+    tryList: [
+      'Choose a service, then sign in with a demo login from the bottom of this page.',
+      'Open a report and move it along: seen, accepted, in progress, done, or decline with a reason.',
+      'Forward a short summary to another service, only when she allowed forwarding.',
+      'Sign in as the One Stop Centre to see the shared case board: health, counselling, legal and safety desks, each working only on help she asked for.',
+    ],
+    note: 'Demo only: fictional reports and sample services, not real organisations.',
+  },
+  hew: {
+    title: 'About this page: Health extension worker',
+    what: 'A page for community health extension workers, who often are the first person a woman tells.',
+    why: 'The worker records a visit without names: only a random code and a follow up date. Nothing on the worker’s phone can point to her, and she keeps the code if she wants to come back.',
+    tryList: [
+      'Sign in with the demo login at the bottom of this page.',
+      'Record a visit held in a private room. Urgent visits get a follow up in 1 day, others in 3 days.',
+      'See the follow ups that are due, ordered by date. Records end after 7 days.',
+    ],
+    note: 'Demo only: fictional visits. Works in English and Amharic.',
+  },
+  register: {
+    title: 'About this page: Partner registration',
+    what: 'Where organisations join the directory: clinics, legal aid, One Stop Centres, shelters and safe points.',
+    why: 'Women should only see places that are checked. A place shows in her app only after an admin approves it and checks the phone number, and only if it agrees to confidentiality, consent before contact, and staff training.',
+    tryList: [
+      'Apply as a place: fill the form with fictional details.',
+      'Open the Admin tab with the demo login at the bottom of this page and approve or reject applications.',
+      'Our volunteers: an approved organisation adds vetted volunteers with its organisation code. Individuals never register directly.',
+    ],
+    note: 'Demo only: sample places, not real services.',
+  },
+  ussd: {
+    title: 'About this page: USSD prototype',
+    what: 'A phone menu for women with a basic phone and no internet, shown here as a phone on screen.',
+    why: 'Many phones in Ethiopia have no data. USSD works on any phone by dialing a short code, and leaves no app on the phone.',
+    tryList: [
+      'Type *123# and press Send to open the menu.',
+      'Pick a language: Amharic, Afaan Oromoo, Tigrinya, Somali or English.',
+      'Walk the menu to see help lines and get a referral code.',
+    ],
+    note: 'Prototype: a real short code needs an Ethio Telecom licence. Nothing is sent and no calls are made.',
+  },
+};
+
+const SEEN = (page: string) => 'about-seen-' + page;
+
+export function mountAbout(page: keyof typeof TEXT): void {
+  const text = TEXT[page];
+  const dialog = document.createElement('dialog');
+  dialog.className = 'about-dialog';
+  dialog.setAttribute('aria-labelledby', 'about-title');
+  const h = document.createElement('h2'); h.id = 'about-title'; h.textContent = text.title;
+  const para = (label: string, body: string) => {
+    const p = document.createElement('p'); const b = document.createElement('strong'); b.textContent = label + ' ';
+    p.append(b, body); return p;
+  };
+  const tryHead = document.createElement('p'); const tb = document.createElement('strong'); tb.textContent = 'What you can try:'; tryHead.append(tb);
+  const list = document.createElement('ul'); text.tryList.forEach((item) => { const li = document.createElement('li'); li.textContent = item; list.append(li); });
+  const note = document.createElement('p'); note.className = 'about-note'; note.textContent = text.note;
+  const close = document.createElement('button'); close.type = 'button'; close.className = 'about-close'; close.textContent = 'Start';
+  close.addEventListener('click', () => dialog.close());
+  dialog.append(h, para('What it is:', text.what), para('Why it is here:', text.why), tryHead, list, note, close);
+  document.body.append(dialog);
+
+  const open = document.createElement('button');
+  open.type = 'button'; open.className = 'about-open'; open.textContent = 'About this page';
+  open.addEventListener('click', () => dialog.showModal());
+  document.body.prepend(open);
+
+  let seen = false;
+  try { seen = sessionStorage.getItem(SEEN(page)) === '1'; sessionStorage.setItem(SEEN(page), '1'); } catch { /* private mode */ }
+  if (!seen) dialog.showModal();
+}

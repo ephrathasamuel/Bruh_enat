@@ -95,3 +95,26 @@ body:not(:has(.screen.calendar))::before {
 @media (max-width: 420px) { :is(.partner-shell, .hew-app, .ussd-demo, .screen) .page-tools .tool select { width: 100%; max-width: none; } }
 /* Calmer corner netela where pages carry more text */
 body:not(:has(.screen.calendar))::before { width: min(340px, 55vw); height: 55vh; opacity: .4; }
+/* "About this page" window on staff pages */
+.about-open { position: fixed; top: .5rem; right: .5rem; z-index: 30; min-height: 44px; padding: .3rem .9rem; border-radius: 999px;
+  border: 1px solid currentColor; background: var(--surface, #fff); color: var(--fg, #182823); font: inherit; font-weight: 600; cursor: pointer; }
+.about-dialog { max-width: min(36rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: 1.25rem 1.25rem 1rem;
+  border: 2px solid #1F6F6B; border-radius: 16px; background: var(--surface, #fff); color: var(--fg, #182823); font: 1rem/1.55 system-ui, sans-serif; }
+.about-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.about-dialog h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.about-dialog ul { padding-left: 1.2rem; margin: .25rem 0 .75rem; }
+.about-dialog li { margin: .3rem 0; }
+.about-note { padding: .5rem .75rem; border-radius: 8px; background: #FFF6E0; color: #5C4400; }
+.about-close { min-height: 44px; width: 100%; border: 0; border-radius: 10px; background: #1F6F6B; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.about-dialog :focus-visible, .about-open:focus-visible { outline: 3px solid #B45309; outline-offset: 2px; }
+:root[data-theme='dark'] :is(.about-dialog, .about-open) { background: #1B2427; color: #ECEFEE; }
+:root[data-theme='dark'] .about-note { background: #33291A; color: #FFE08A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) :is(.about-dialog, .about-open) { background: #1B2427; color: #ECEFEE; } :root:not([data-theme]) .about-note { background: #33291A; color: #FFE08A; } }
+:root[data-theme='contrast'] :is(.about-dialog, .about-open) { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .about-note { background: #fff; color: #000; border: 2px solid #000; }
+:root[data-theme='contrast'] .about-close { background: #00307A; }
+:root[data-theme='dark-contrast'] :is(.about-dialog, .about-open) { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme='dark-contrast'] .about-note { background: #000; color: #FFE600; border: 2px solid #fff; }
+:root[data-theme='dark-contrast'] .about-close { background: #FFE600; color: #000; }
+/* keep page titles clear of the About button */
+body:has(.about-open) #root { padding-top: 3rem; }
