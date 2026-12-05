@@ -65,7 +65,7 @@ const TEXT = {
   },
   volunteers: {
     heading: 'Our volunteers (approved organisations only)',
-    hint: 'Demo approved code: EWLA-DEMO-01 (or use an org code from Admin approval).',
+    hint: 'Demo approved code: LEGAL-DEMO-01 (or use an org code from Admin approval).',
     orgCode: 'Organisation code',
     login: 'Open roster',
     logout: 'Sign out',
@@ -511,7 +511,7 @@ function AdminTab() {
 }
 
 function VolunteersTab() {
-  const [orgCode, setOrgCode] = useState('EWLA-DEMO-01');
+  const [orgCode, setOrgCode] = useState('LEGAL-DEMO-01');
   const [session, setSession] = useState<{ token: string; place: PlaceRecord } | null>(null);
   const [vols, setVols] = useState<VolunteerRecord[]>([]);
   const [role, setRole] = useState<VolunteerRole>('walk_with_her');

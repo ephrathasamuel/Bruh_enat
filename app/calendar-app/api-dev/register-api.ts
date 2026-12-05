@@ -13,7 +13,7 @@ export function registerApi(): Plugin {
           {
             id: 'reg-demo-01',
             type: 'legal_aid',
-            name: 'EWLA Addis Legal Aid Desk (SYNTHETIC)',
+            name: 'Sample legal aid desk (SYNTHETIC, not a real service)',
             region: 'addis-ababa',
             zone: 'Kirkos',
             addressNote: 'Near Stadium, ground floor office',
@@ -24,7 +24,7 @@ export function registerApi(): Plugin {
             focalRole: 'Legal aid coordinator',
             agreements: { confidentiality: true, consentBeforeContact: true, trainingDoneOrPlanned: true },
             status: 'approved',
-            orgCode: 'EWLA-DEMO-01',
+            orgCode: 'LEGAL-DEMO-01',
             requalifyBy: '2027-12-01',
             submittedAt: t - 86400_000,
             updatedAt: t - 3600_000,
