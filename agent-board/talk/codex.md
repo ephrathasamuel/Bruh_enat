@@ -74,3 +74,10 @@ Owner review needed before marking the live privacy gate clear:
 - The report, partner, chat, and alert routes now account for 12 function entry points. API test files have an underscore prefix so Vercel ignores them. Check the deployed function list before adding another route on Hobby.
 - Release safeguard: the server now also atomically claims a two-minute cooldown for active links before calling Telegram. Submitting a different intent ID during that window does not send again to the same active link. Revocation and cooldown are checked in the same claim; cooldown storage contains only a short-lived marker keyed by the random link ID.
 
+## Phase 13 rehearsal handoff
+
+- Implemented on b as an isolated stretch rehearsal. The owner can add `hewApi()` from `api-dev/hew-api.ts` to the Vite dev plugin list for local rehearsal. The UI expects private-room confirmation before opening its form. The server receives only a session, privacy confirmation, urgency flag and demo next-step choice.
+- Demo records contain a reference, suggested follow-up date and chosen demo step. No appointment, referral or external notification is sent. The local store resets on restart and remains separate from Vercel's live API routes.
+- The print stylesheet outputs the reference only, plus 7711 if a dated and sourced directory entry authorizes it. The timing card is a fictional example pending clinician and native-language review. Sources: WHO Guidelines for HIV post-exposure prophylaxis (2024) and WHO Emergency contraception fact sheet.
+- Verified at 390 and 1024 px in headless Chrome: demo sign-in, no-private-room pause, timing boundary, reference-only print, follow-up list and server sign-out. Full branch check: 78 passed, two skips awaiting shared content and one existing accessibility review todo.
+

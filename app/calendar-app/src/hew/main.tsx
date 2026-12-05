@@ -1,2 +1,5 @@
-// Phase 0 stub: the phase that owns this page replaces it.
-export {};
+import { createRoot } from 'react-dom/client';
+import { HewApp } from './HewApp';
+import './hew.css';
+
+createRoot(document.getElementById('root')!).render(<HewApp />);
