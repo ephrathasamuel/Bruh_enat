@@ -1,0 +1,29 @@
+body.hew-page { margin: 0; background: #eff5f4; color: #192c29; font: 1rem/1.5 system-ui, sans-serif; }
+.hew-app { max-width: 44rem; margin: auto; padding: 1rem; overflow-wrap: anywhere; }
+.hew-header, .hew-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.hew-header { justify-content: space-between; }
+.hew-header h1, .hew-app h2 { line-height: 1.2; }
+.hew-card, .hew-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; min-width: 0; }
+.hew-card, .hew-follow-ups li { padding: 1rem; background: #fff; border: 1px solid #748781; border-radius: .4rem; }
+.hew-follow-ups { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.hew-app :is(input:not([type=checkbox]), select, button) {
+  color: inherit; background: inherit; border: 1px solid currentColor; border-radius: .3rem;
+  padding: .35rem .55rem; min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit;
+}
+.hew-card :is(input:not([type=checkbox]), select) { width: 100%; min-width: 0; }
+.hew-app button { color: #fff; background: #215147; cursor: pointer; }
+.hew-app button:disabled { opacity: .65; cursor: default; }
+.hew-app fieldset { min-width: 0; }
+.hew-app fieldset label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.hew-app :focus-visible { outline: 3px solid #94431c; outline-offset: 2px; }
+.hew-print { display: none; }
+@media (prefers-color-scheme: dark) {
+  body.hew-page { background: #142521; color: #e9f4ef; }
+  .hew-card, .hew-follow-ups li { background: #203b34; }
+  .hew-app button { color: #143127; background: #b7e0d1; }
+  .hew-app :focus-visible { outline-color: #ffc28c; }
+}
+@media print {
+  .hew-app > * { display: none !important; }
+  .hew-app .hew-print { display: block !important; color: #000; }
+}
