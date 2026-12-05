@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createVault } from './vault';
 import { memoryStore } from './store';
-import { createVoiceStore, newVoiceKey, VOICE_BLOCKS, VOICE_BYTES } from './voice';
+import { createEvidenceStore, createVoiceStore, newVoiceKey, VOICE_BLOCKS, VOICE_BYTES } from './voice';
 import type { SafetySession } from '../../../shared/types';
 
 const ITER = 1000;
@@ -46,5 +46,19 @@ describe('voice notes', () => {
       if (how === 'quiet') { await b.setDuress('3333'); await v.unlock('3333'); } else await b.deleteAll();
       await expect(vs.load(key, 0)).rejects.toThrow(); // block refilled, even the old key cannot read it
     }
+  });
+});
+
+describe('evidence blocks', () => {
+  it('exist from the first open and are wiped with everything', async () => {
+    const s = memoryStore(); const v = createVault(s, ITER);
+    await v.setPin('A', '1111'); await v.setPin('B', '2222');
+    expect([...s.dump().keys()].filter((k) => k.startsWith('eblock-')).length).toBe(8);
+    const b = (await v.unlock('2222')) as SafetySession;
+    const ev = createEvidenceStore(s); const key = newVoiceKey();
+    await ev.save(key, 3, fakeAudio(9000));
+    expect((await ev.load(key, 3)).length).toBe(9000);
+    await b.deleteAll();
+    await expect(ev.load(key, 3)).rejects.toThrow();
   });
 });

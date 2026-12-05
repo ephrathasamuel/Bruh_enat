@@ -10,7 +10,7 @@ import { PinPad } from './pin/PinPad';
 import { CoverScreen } from './cover/CoverScreen';
 import { DiaryScreen } from './decoy/DiaryScreen';
 import { SafetySpace } from './safety/SafetySpace';
-import { createVoiceStore } from './vault/voice';
+import { createEvidenceStore, createVoiceStore } from './vault/voice';
 import { AlarmStop } from './safety/AlarmStop';
 import { emergencySign, repeatCounter } from './safety/alarm';
 import { atLeast, installGuards, type Guards } from './shell/guards';
@@ -22,6 +22,7 @@ import { getLang, setLang as setTLang } from './i18n/t';
 const store = idbStore();
 const vault = createVault(store);
 const voice = createVoiceStore(store);
+const evidence = createEvidenceStore(store);
 const MIN_MS = 900;
 const REM_KEY = 'reminders';
 const enc = new TextEncoder();
@@ -130,7 +131,7 @@ export function App() {
       screen = <DiaryScreen session={view.session} onExit={lock} />;
       break;
     case 'safety':
-      screen = <SafetySpace session={view.session} voice={voice} onLock={lock} onQuickExit={quickExit} onWiped={lock}
+      screen = <SafetySpace session={view.session} voice={voice} evidence={evidence} onLock={lock} onQuickExit={quickExit} onWiped={lock}
         expectLeave={() => guards.current?.expectLeave()} />;
       break;
   }

@@ -5,17 +5,20 @@ import type { GuidePack, SafetyData, SafetySession, ServiceEntry } from '../../.
 import { createWalker } from '../../../shared/guide-engine';
 import guideJson from '../../../content/guide.json';
 import servicesJson from '../../../content/services.json';
-import type { VoiceStore } from '../vault/voice';
+import type { BlockStore, VoiceStore } from '../vault/voice';
 import { forgetAssist } from '../shell/assist';
 import { ReadAloud } from './ReadAloud';
 import { VoiceNotes } from './VoiceNotes';
+import { Evidence } from './Evidence';
+import { MoneyWork } from './MoneyWork';
+import { AreaDirectory } from '../directory/AreaDirectory';
 import { t } from '../i18n/t';
 
 const SERVICES = servicesJson as ServiceEntry[];
 const GUIDE = guideJson as GuidePack;
-type View = 'home' | 'guide' | 'services' | 'online' | 'voice' | 'wipe';
-const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', online: 'online.title', voice: 'voice.title', wipe: 'wipe.title' };
-const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', online: 'what.online', voice: 'what.voice', wipe: 'wipe.text' };
+type View = 'home' | 'guide' | 'services' | 'near' | 'online' | 'money' | 'evidence' | 'voice' | 'wipe';
+const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', near: 'safety.near', online: 'online.title', money: 'money.title', evidence: 'evidence.title', voice: 'voice.title', wipe: 'wipe.title' };
+const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', near: 'what.near', online: 'what.online', money: 'what.money', evidence: 'what.evidence', voice: 'what.voice', wipe: 'wipe.text' };
 
 function Card({ id }: { id: string }) {
   const s = SERVICES.find((x) => x.id === id);
@@ -28,11 +31,11 @@ function Card({ id }: { id: string }) {
 }
 
 interface Props {
-  session: SafetySession; voice: VoiceStore;
+  session: SafetySession; voice: VoiceStore; evidence: BlockStore;
   onLock(): void; onQuickExit(): void; onWiped(): void; expectLeave(): void;
 }
 
-export function SafetySpace({ session, voice, onLock, onQuickExit, onWiped, expectLeave }: Props) {
+export function SafetySpace({ session, voice, evidence, onLock, onQuickExit, onWiped, expectLeave }: Props) {
   const [data, setData] = useState<SafetyData | null>(null);
   const [view, setView] = useState<View>('home');
   const [sure, setSure] = useState(false);
@@ -57,7 +60,8 @@ export function SafetySpace({ session, voice, onLock, onQuickExit, onWiped, expe
     );
   }
 
-  const tiles: [View, string][] = [['guide', 'safety.guide'], ['services', 'safety.services'], ['online', 'online.title'], ['voice', 'voice.title'], ['wipe', 'wipe.title']];
+  const tiles: [View, string][] = [['guide', 'safety.guide'], ['services', 'safety.services'], ['near', 'safety.near'], ['online', 'online.title'], ['money', 'money.title'], ['evidence', 'evidence.title'], ['voice', 'voice.title'], ['wipe', 'wipe.title']];
+  const saveData = async (d: SafetyData) => { await session.write(d); setData(d); };
   return (
     <section className="screen" aria-labelledby="sp-h">
       <header className="bar">
@@ -98,6 +102,9 @@ export function SafetySpace({ session, voice, onLock, onQuickExit, onWiped, expe
             <p>{t('online.law')}</p><Card id="svc.ewla" />
           </>
         )}
+        {view === 'near' && <div onClickCapture={(e) => { if ((e.target as Element).closest('button')?.textContent === t('dir.useLocation')) expectLeave(); }}><AreaDirectory /></div>}
+        {view === 'money' && <MoneyWork Card={Card} />}
+        {view === 'evidence' && <Evidence session={session} data={data} onData={saveData} expectLeave={expectLeave} blocks={evidence} />}
         {view === 'voice' && <VoiceNotes session={session} voice={voice} data={data} onData={setData} expectLeave={expectLeave} />}
         {view === 'wipe' && (sure ? (
           <div role="alertdialog" aria-labelledby="wipe-q">

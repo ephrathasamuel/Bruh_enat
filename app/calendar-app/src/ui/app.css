@@ -47,3 +47,8 @@ button.danger { border-color: #a11; color: #a11; } @media (prefers-color-scheme:
 audio { width: 100%; }
 .screen { padding-bottom: 6rem; }
 .tiles li { border: 0; padding: 0; display: block; }
+.filebtn { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border-radius: 8px; background: var(--accent); color: var(--accent-fg); cursor: pointer; margin: .5rem 0; }
+.filebtn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.evimg { width: 100%; height: auto; border-radius: 8px; }
+label[for='ev-note'] { display: block; margin-top: .5rem; } #ev-note { width: 100%; }
+.screen select { max-width: 100%; width: 100%; } .bar select { width: auto; }

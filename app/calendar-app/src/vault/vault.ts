@@ -4,7 +4,7 @@
 // (same work for right and wrong PINs). The Quiet PIN opens the diary and wipes B first, on purpose (duress).
 import type { CoverData, DecoyData, SafetyData, SafetySession, Vault, VaultSession } from '../../../shared/types';
 import type { KvStore } from './store';
-import { createVoiceStore } from './voice';
+import { createEvidenceStore, createVoiceStore } from './voice';
 
 export const SLOT_BYTES = 64 * 1024;
 const SALT = 16;
@@ -64,6 +64,8 @@ function unpad<T>(b: Uint8Array): T {
 export function createVault(store: KvStore, fixedIterations?: number): Vault {
   let ready: Promise<number> | null = null;
   const voice = createVoiceStore(store);
+  const evidence = createEvidenceStore(store);
+  const wipeBlocks = async () => { await voice.wipe(); await evidence.wipe(); };
 
   const fill = (s: Slot) => store.put(SLOTS[s], randomBytes(RECORD));
   const meta = async () => copy((await store.get(META)) ?? new Uint8Array(5));
@@ -77,7 +79,8 @@ export function createVault(store: KvStore, fixedIterations?: number): Vault {
   function init(): Promise<number> {
     ready ??= (async () => {
       const m = await store.get(META);
-      await voice.init(); // voice note blocks exist from the first open too
+      await voice.init(); // voice note and evidence blocks exist from the first open too
+      await evidence.init();
       if (m && m.length === 5) return new DataView(copy(m).buffer).getUint32(1);
       const iters = fixedIterations ?? (await calibrate());
       const out = new Uint8Array(5);
@@ -146,7 +149,7 @@ export function createVault(store: KvStore, fixedIterations?: number): Vault {
     layer: 'safety',
     read: () => readData<SafetyData>('B', key),
     write: (d) => writeData('B', key, d),
-    deleteAll: async () => { await fill('B'); await fill('C'); await voice.wipe(); },
+    deleteAll: async () => { await fill('B'); await fill('C'); await wipeBlocks(); },
     setDuress: async (pin, diary) => {
       if (pin === null) { await fill('C'); return; }
       const hit = await tryAll(pin);
@@ -168,7 +171,7 @@ export function createVault(store: KvStore, fixedIterations?: number): Vault {
       const hit = await tryAll(pin);
       if (hit.C) {
         await fill('B'); // duress: the safety space is gone before the diary shows
-        await voice.wipe(); // and her voice notes
+        await wipeBlocks(); // and her voice notes and evidence
         const key = hit.C;
         return { layer: 'decoy', read: () => readData<DecoyData>('C', key), write: (d) => writeData('C', key, d) };
       }
@@ -187,7 +190,7 @@ export function createVault(store: KvStore, fixedIterations?: number): Vault {
     async wipeAll() {
       await init();
       for (const s of ALL) await fill(s);
-      await voice.wipe();
+      await wipeBlocks();
       await setA(false);
     },
   };

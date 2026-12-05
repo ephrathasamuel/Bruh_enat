@@ -57,6 +57,16 @@ export interface SafetyData {
   welcomed?: boolean;
   /** Voice notes (owner decision 5 Dec): audio stays on the phone in fixed size encrypted blocks (src/vault/voice.ts). */
   voice?: { key: string; notes: VoiceNote[] };
+  /** Evidence photos (owner decision 5 Dec): shrunk on the phone, kept in fixed size encrypted blocks. */
+  evidence?: { key: string; items: EvidenceItem[] };
+}
+
+export interface EvidenceItem {
+  id: string;
+  at: number;
+  block: number;
+  mime: string;
+  note: string;
 }
 
 /** One recorded voice note. The audio is in block `block`, encrypted with SafetyData.voice.key. */
