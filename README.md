@@ -102,6 +102,7 @@ All accounts below are fictional and public on purpose. They open demo data only
 **Works today:** calendar cover, PINs, decoy notes, Quiet PIN, quick exit, auto lock, loud alarm, safety plan, guide, help lines, places, money and work, learning, evidence, voice notes, incident log, accessibility bar, four page looks, five languages, offline use after the first visit, USSD menu (demo), Virtual One Stop Centre board.
 
 **Partly works:**
+* The health worker page and registration run on the live link without any keys.
 * Reports, partner inbox and the AI helper need the hosting keys set (see section 6). Without them those pages say the service is unavailable.
 * The health worker page and registration keep their demo data in server memory, which empties after the server sleeps.
 * Read aloud in Amharic needs a phone with an Amharic voice, or the voice server switched on.
