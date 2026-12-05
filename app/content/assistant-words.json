@@ -1,0 +1,637 @@
+{
+ "en": {
+  "home": [
+   "home",
+   "calendar",
+   "start",
+   "main"
+  ],
+  "breathe": [
+   "breathe",
+   "breathing",
+   "calm",
+   "relax",
+   "scared"
+  ],
+  "help": [
+   "help",
+   "talk",
+   "call",
+   "someone",
+   "phone",
+   "talk to someone",
+   "hotline",
+   "7711"
+  ],
+  "until": [
+   "wait",
+   "safe place",
+   "for now",
+   "stay calm"
+  ],
+  "near": [
+   "near me",
+   "nearby",
+   "places",
+   "near",
+   "clinic",
+   "hospital",
+   "police station",
+   "office near",
+   "help near"
+  ],
+  "guide": [
+   "what now",
+   "advice",
+   "what can I do",
+   "steps"
+  ],
+  "services": [
+   "phone lines",
+   "numbers",
+   "services",
+   "call"
+  ],
+  "reporting": [
+   "support",
+   "options",
+   "get help",
+   "talk"
+  ],
+  "learn": [
+   "learn",
+   "read",
+   "tips",
+   "information",
+   "rights",
+   "lesson",
+   "learn about"
+  ],
+  "plan": [
+   "my plan",
+   "trusted person",
+   "safe place",
+   "code word"
+  ],
+  "log": [
+   "notes",
+   "my notes",
+   "write",
+   "private",
+   "write down",
+   "diary"
+  ],
+  "report": [
+   "send message",
+   "message a service",
+   "write message",
+   "contact",
+   "message to a service",
+   "send to a service",
+   "tell a service",
+   "report",
+   "private message"
+  ],
+  "mine": [
+   "my messages",
+   "sent",
+   "messages",
+   "my sent messages",
+   "messages i sent",
+   "status",
+   "reply"
+  ],
+  "emergency": [
+   "quiet",
+   "PIN",
+   "delete",
+   "hide",
+   "quiet pin",
+   "delete everything",
+   "delete my space"
+  ],
+  "sms": [
+   "text",
+   "message",
+   "trusted person",
+   "send SMS",
+   "message my person",
+   "text my friend",
+   "text my sister",
+   "code word"
+  ],
+  "alarm": [
+   "sound",
+   "loud",
+   "alarm",
+   "make noise"
+  ],
+  "online": [
+   "photos",
+   "photo",
+   "pictures",
+   "leaked",
+   "online",
+   "telegram",
+   "facebook",
+   "tiktok",
+   "instagram",
+   "account",
+   "hacked"
+  ]
+ },
+ "am": {
+  "home": [
+   "መነሻ",
+   "ቤት",
+   "ቀን መቁጠሪያ",
+   "መጀመሪያ",
+   "menesha",
+   "bet"
+  ],
+  "breathe": [
+   "መተንፈስ",
+   "ተንፍሺ",
+   "እረፍት",
+   "ረጋ በይ",
+   "tenefes",
+   "erdata"
+  ],
+  "help": [
+   "እርዳታ",
+   "ማነጋገር",
+   "መደወል",
+   "ሰው",
+   "irdeta",
+   "dewel"
+  ],
+  "until": [
+   "መጠበቅ",
+   "ለአሁን",
+   "ቦታ",
+   "ቆይ",
+   "metebek",
+   "lenawun"
+  ],
+  "near": [
+   "በአቅራቢያ",
+   "አቅራቢያዬ",
+   "ቦታዎች",
+   "አጠገብ",
+   "aqirabiye",
+   "ategeb"
+  ],
+  "guide": [
+   "ምን ላድርግ",
+   "ምክር",
+   "ቀጣይ",
+   "እርምጃ",
+   "min laderg",
+   "mikir"
+  ],
+  "services": [
+   "የስልክ መስመሮች",
+   "ቁጥሮች",
+   "አገልግሎቶች",
+   "ስልክ",
+   "ye silik",
+   "kutir"
+  ],
+  "reporting": [
+   "ድጋፍ",
+   "አማራጮች",
+   "እርዳታ",
+   "ማነጋገር",
+   "digaf",
+   "amari"
+  ],
+  "learn": [
+   "ተማር",
+   "ማንበብ",
+   "ምክሮች",
+   "መረጃ",
+   "temari",
+   "melket"
+  ],
+  "plan": [
+   "እቅዴ",
+   "የምታምኚው ሰው",
+   "ደህና ቦታ",
+   "የምስጢር ቃል",
+   "eqede",
+   "dehna bet"
+  ],
+  "log": [
+   "ማስታወሻ",
+   "የግል ማስታወሻ",
+   "መጻፍ",
+   "ግላዊ",
+   "mastawesha",
+   "metsaf"
+  ],
+  "report": [
+   "መልእክት ላክ",
+   "መልእክት",
+   "ለአገልግሎት",
+   "መጻፍ",
+   "melikt lak",
+   "melikt"
+  ],
+  "mine": [
+   "መልእክቶቼ",
+   "የላክኳቸው",
+   "መልእክቶች",
+   "የእኔ",
+   "meliktoche",
+   "yelakut"
+  ],
+  "emergency": [
+   "ጸጥ",
+   "ፒን",
+   "ሰርዝ",
+   "ደብቅ",
+   "tsit",
+   "serz"
+  ],
+  "sms": [
+   "ጽሑፍ",
+   "መልእክት",
+   "የምታምኚው ሰው",
+   "ላክ",
+   "tsihuf",
+   "melikt"
+  ],
+  "alarm": [
+   "ድምፅ",
+   "ጮክ",
+   "ማንቂያ",
+   "ድምፅ አውጣ",
+   "dimts",
+   "manqiya"
+  ],
+  "online": [
+   "ፎቶ",
+   "ፎቶዎች",
+   "ፎቶዬ",
+   "ኦንላይን",
+   "ቴሌግራም",
+   "ፌስቡክ",
+   "አካውንት"
+  ]
+ },
+ "om": {
+  "home": [
+   "mana",
+   "kaalandarii",
+   "jalqaba",
+   "fuula duraa"
+  ],
+  "breathe": [
+   "hafuura baafadhu",
+   "hafuura",
+   "tasgabbaa'i",
+   "boqodhu"
+  ],
+  "help": [
+   "gargaarsa",
+   "haasa'uu",
+   "bilbili",
+   "nama"
+  ],
+  "until": [
+   "eegi",
+   "ammaaf",
+   "bakka",
+   "turii"
+  ],
+  "near": [
+   "naannoo koo",
+   "dhihoo",
+   "bakka",
+   "na bira"
+  ],
+  "guide": [
+   "maal godha",
+   "gorsa",
+   "amma maal",
+   "tarkaanfii"
+  ],
+  "services": [
+   "lakkoofsa bilbilaa",
+   "tajaajila",
+   "bilbila",
+   "lakkoofsa"
+  ],
+  "reporting": [
+   "deeggarsa",
+   "filannoo",
+   "gargaarsa",
+   "haasa'uu"
+  ],
+  "learn": [
+   "baradhu",
+   "dubbisi",
+   "gorsa",
+   "odeeffannoo"
+  ],
+  "plan": [
+   "karoora koo",
+   "nama amanamu",
+   "bakka nagaa",
+   "jecha iccitii"
+  ],
+  "log": [
+   "yaadannoo",
+   "yaadannoo koo",
+   "barreessi",
+   "dhoksaa"
+  ],
+  "report": [
+   "ergaa ergi",
+   "ergaa",
+   "tajaajilaaf",
+   "barreessi"
+  ],
+  "mine": [
+   "ergaa koo",
+   "ergame",
+   "ergaawwan",
+   "kan ani erge"
+  ],
+  "emergency": [
+   "callisaa",
+   "PIN",
+   "haqi",
+   "dhoksi"
+  ],
+  "sms": [
+   "ergaa",
+   "barreeffama",
+   "nama amanamu",
+   "ergi"
+  ],
+  "alarm": [
+   "sagalee",
+   "sagalee guddaa",
+   "akeekkachiisa",
+   "sagalee baasi"
+  ],
+  "online": [
+   "suuraa",
+   "suuraalee",
+   "interneetii",
+   "telegram",
+   "facebook",
+   "akkaawuntii"
+  ]
+ },
+ "ti": {
+  "home": [
+   "መበገሲ",
+   "ገዛ",
+   "ካላንደር",
+   "መጀመርታ"
+  ],
+  "breathe": [
+   "ምስትንፋስ",
+   "ተንፍሲ",
+   "ህድእ",
+   "ዕረፍቲ"
+  ],
+  "help": [
+   "ሓገዝ",
+   "ምዝርራብ",
+   "ደውሊ",
+   "ሰብ"
+  ],
+  "until": [
+   "ተጸበ",
+   "ንሕጂ",
+   "ቦታ",
+   "ጽንሒ"
+  ],
+  "near": [
+   "ኣብ ጥቓይ",
+   "ቀረባ",
+   "ቦታታት",
+   "ጥቓ"
+  ],
+  "guide": [
+   "እንታይ ክገብር",
+   "ምኽሪ",
+   "እንታይ ሕጂ",
+   "ስጉምቲ"
+  ],
+  "services": [
+   "ቁጽሪ ተሌፎን",
+   "ኣገልግሎት",
+   "ቁጽሪ",
+   "ተሌፎን"
+  ],
+  "reporting": [
+   "ደገፍ",
+   "ኣማራጺ",
+   "ሓገዝ",
+   "ምዝርራብ"
+  ],
+  "learn": [
+   "ተማሃር",
+   "ኣንብብ",
+   "ምኽሪ",
+   "ሓበሬታ"
+  ],
+  "plan": [
+   "መደበይ",
+   "ዝኣምኖ ሰብ",
+   "ውሑስ ቦታ",
+   "ምስጢራዊ ቃል"
+  ],
+  "log": [
+   "መዘኻኸሪ",
+   "ናተይ መዘኻኸሪ",
+   "ጽሓፍ",
+   "ግሊ"
+  ],
+  "report": [
+   "መልእኽቲ ስደድ",
+   "መልእኽቲ",
+   "ንኣገልግሎት",
+   "ጽሓፍ"
+  ],
+  "mine": [
+   "መልእኽተይ",
+   "ዝሰደድክዎ",
+   "መልእኽቲ",
+   "ናተይ"
+  ],
+  "emergency": [
+   "ስቕ",
+   "ፒን",
+   "ደምስስ",
+   "ሕባእ"
+  ],
+  "sms": [
+   "ጽሑፍ",
+   "መልእኽቲ",
+   "ዝኣምኖ ሰብ",
+   "ስደድ"
+  ],
+  "alarm": [
+   "ድምጺ",
+   "ዓው ዝበለ",
+   "መጠንቀቕታ",
+   "ድምጺ ኣውጽእ"
+  ],
+  "online": [
+   "ስእሊ",
+   "ስእልታት",
+   "ኦንላይን",
+   "ቴሌግራም",
+   "ፌስቡክ",
+   "ኣካውንት"
+  ]
+ },
+ "so": {
+  "home": [
+   "guriga",
+   "jadwal",
+   "bilow",
+   "bogga hore"
+  ],
+  "breathe": [
+   "neefso",
+   "neefsasho",
+   "deggan",
+   "nasasho"
+  ],
+  "help": [
+   "caawimo",
+   "la hadal",
+   "wac",
+   "qof"
+  ],
+  "until": [
+   "sug",
+   "hadda",
+   "meel",
+   "joog"
+  ],
+  "near": [
+   "meel dhow",
+   "agtayda",
+   "meelo",
+   "dhow"
+  ],
+  "guide": [
+   "maxaan sameeyaa",
+   "talo",
+   "maxaa xiga",
+   "tallaabo"
+  ],
+  "services": [
+   "khadadka telefoonka",
+   "lambarro",
+   "adeegyo",
+   "telefoon"
+  ],
+  "reporting": [
+   "taageero",
+   "ikhtiyaar",
+   "caawimo",
+   "la hadal"
+  ],
+  "learn": [
+   "baro",
+   "akhri",
+   "talooyin",
+   "macluumaad"
+  ],
+  "plan": [
+   "qorshahayga",
+   "qof aan aaminsanahay",
+   "meel fiican",
+   "eray sir ah"
+  ],
+  "log": [
+   "qoraallo",
+   "qoraalladayda",
+   "qor",
+   "gaar ah"
+  ],
+  "report": [
+   "dir fariin",
+   "fariin",
+   "adeeg",
+   "qor"
+  ],
+  "mine": [
+   "fariimahayga",
+   "la diray",
+   "fariimo",
+   "kuwa aan diray"
+  ],
+  "emergency": [
+   "aamus",
+   "PIN",
+   "tirtir",
+   "qari"
+  ],
+  "sms": [
+   "fariin",
+   "qoraal",
+   "qof aan aaminsanahay",
+   "dir SMS"
+  ],
+  "alarm": [
+   "cod",
+   "cod dheer",
+   "alaarm",
+   "samee cod"
+  ],
+  "online": [
+   "sawir",
+   "sawirro",
+   "sawiradayda",
+   "khadka",
+   "telegram",
+   "facebook",
+   "akoon"
+  ]
+ },
+ "_note": "DRAFT by Codex 4 Dec night: words she might type per screen (shared/intent.ts). Needs a native check.",
+ "_urgent": {
+  "en": [
+   "not safe",
+   "unsafe",
+   "right now",
+   "emergency",
+   "help me now",
+   "hurting me",
+   "someone is here"
+  ],
+  "am": [
+   "አሁን እርዱኝ",
+   "ደህና አይደለሁም",
+   "ድንገተኛ",
+   "አሁኑኑ"
+  ],
+  "om": [
+   "amma na gargaaraa",
+   "nagaa miti",
+   "ariifachiisaa",
+   "ammuma"
+  ],
+  "ti": [
+   "ሕጂ ሓግዙኒ",
+   "ውሑስ ኣይኮንኩን",
+   "ህጹጽ",
+   "ሕጂ ሕጂ"
+  ],
+  "so": [
+   "hadda i caawi",
+   "ammaan ma ihi",
+   "degdeg",
+   "hadda hadda"
+  ]
+ }
+}
