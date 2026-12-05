@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { registerApi } from './api-dev/register-api';
+import { hewApi } from './api-dev/hew-api';
 import { createReportStore, type PartnerEntry } from '../shared/report-store';
 
 function reportApi(): Plugin {
@@ -47,7 +48,7 @@ function reportApi(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), reportApi(), registerApi()],
+  plugins: [react(), reportApi(), registerApi(), hewApi()],
   build: {
     target: 'es2020',
     rollupOptions: {
