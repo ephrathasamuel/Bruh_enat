@@ -22,6 +22,10 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
     'cover.delete': 'አጥፋ', 'cover.close': 'ዝጋ', 'cover.empty': 'ዝርዝሩ ባዶ ነው', 'cover.bought': 'ተገዝቷል', 'cover.editing': '{item} በማስተካከል ላይ',
     'diary.title': 'ማስታወሻ ደብተር', 'diary.new': 'አዲስ ጽሑፍ', 'diary.empty': 'እስካሁን ምንም የለም',
     'safety.title': 'የእኔ ቦታ', 'safety.soon': 'ይህ ቦታ በሚቀጥለው ደረጃ ይሞላል።', 'shell.lock': 'ቆልፍ', 'shell.exit': 'ውጣ',
+    'voice.title': 'የድምፅ ማስታወሻ', 'what.voice': 'ድምፅዎን ይቅዱ። የሚቀመጠው በዚህ ስልክ ላይ ብቻ ነው፣ ተቆልፎ። እስከ 1 ደቂቃ።',
+    'voice.record': 'መቅዳት ጀምር', 'voice.stop': 'መቅዳት አቁም', 'voice.recording': 'እየቀዳ ነው…', 'voice.saved': 'ተቀምጧል',
+    'voice.play': 'አጫውት', 'voice.delete': 'አጥፋ', 'voice.full': 'ቦታው ሞልቷል። መጀመሪያ አንዱን ያጥፉ።', 'voice.noMic': 'ይህ ስልክ መቅዳት አልቻለም።',
+    'voice.empty': 'እስካሁን የድምፅ ማስታወሻ የለም', 'voice.item': 'ማስታወሻ {n}፣ {s} ሰከንድ',
     'alarm.title': 'ድምፅ እየጮኸ ነው', 'alarm.stop': 'ድምፁን አቁም', 'alarm.pin': 'ድምፁን ለማቆም ፒን ያስገቡ',
   },
   en: {
@@ -39,6 +43,10 @@ export const SHELL_WORDS: Record<'am' | 'en', Record<string, string>> = {
     'cover.delete': 'Delete', 'cover.close': 'Close', 'cover.empty': 'The list is empty', 'cover.bought': 'Bought', 'cover.editing': 'Editing {item}',
     'diary.title': 'Diary', 'diary.new': 'New entry', 'diary.empty': 'Nothing yet',
     'safety.title': 'My space', 'safety.soon': 'This space is filled in the next phase.', 'shell.lock': 'Lock', 'shell.exit': 'Exit',
+    'voice.title': 'Voice notes', 'what.voice': 'Record your voice. It is kept only on this phone, locked. Up to 1 minute.',
+    'voice.record': 'Start recording', 'voice.stop': 'Stop recording', 'voice.recording': 'Recording…', 'voice.saved': 'Saved',
+    'voice.play': 'Play', 'voice.delete': 'Delete', 'voice.full': 'Space is full. Delete one first.', 'voice.noMic': 'This phone could not record.',
+    'voice.empty': 'No voice notes yet', 'voice.item': 'Note {n}, {s} seconds',
     'alarm.title': 'Sound is playing', 'alarm.stop': 'Stop the sound', 'alarm.pin': 'Enter a PIN to stop the sound',
   },
 };

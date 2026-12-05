@@ -1,0 +1,115 @@
+// PIN B: the hidden safety space (Phase 3 + 3b). Every screen: one h1, a plain "what" line, Read aloud,
+// Quick exit always visible. The URL never changes. Phones only from services.json, verified ones only.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { GuidePack, SafetyData, SafetySession, ServiceEntry } from '../../../shared/types';
+import { createWalker } from '../../../shared/guide-engine';
+import guideJson from '../../../content/guide.json';
+import servicesJson from '../../../content/services.json';
+import type { VoiceStore } from '../vault/voice';
+import { forgetAssist } from '../shell/assist';
+import { ReadAloud } from './ReadAloud';
+import { VoiceNotes } from './VoiceNotes';
+import { t } from '../i18n/t';
+
+const SERVICES = servicesJson as ServiceEntry[];
+const GUIDE = guideJson as GuidePack;
+type View = 'home' | 'guide' | 'services' | 'online' | 'voice' | 'wipe';
+const TITLE: Record<View, string> = { home: 'safety.title', guide: 'safety.guide', services: 'safety.services', online: 'online.title', voice: 'voice.title', wipe: 'wipe.title' };
+const WHAT: Record<View, string> = { home: 'what.home', guide: 'what.guide', services: 'what.services', online: 'what.online', voice: 'what.voice', wipe: 'wipe.text' };
+
+function Card({ id }: { id: string }) {
+  const s = SERVICES.find((x) => x.id === id);
+  if (!s) return <p className="card">{t(id)}</p>;
+  return (
+    <p className="card"><span>{t(s.nameKey)}</span>{' '}
+      {s.verified && s.phone ? <a className="call" href={`tel:${s.phone}`}>{t('safety.call')} {s.phone}</a> : <em>{t('safety.notChecked')}</em>}
+    </p>
+  );
+}
+
+interface Props {
+  session: SafetySession; voice: VoiceStore;
+  onLock(): void; onQuickExit(): void; onWiped(): void; expectLeave(): void;
+}
+
+export function SafetySpace({ session, voice, onLock, onQuickExit, onWiped, expectLeave }: Props) {
+  const [data, setData] = useState<SafetyData | null>(null);
+  const [view, setView] = useState<View>('home');
+  const [sure, setSure] = useState(false);
+  const walker = useMemo(() => createWalker(GUIDE), []);
+  const [node, setNode] = useState(walker.current());
+  const h1 = useRef<HTMLHeadingElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { void session.read().then(setData); }, [session]);
+  useEffect(() => { h1.current?.focus(); }, [view, data === null, data?.welcomed]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!data) return <p role="status">…</p>;
+
+  const go = (v: View) => { setSure(false); setView(v); };
+  const exit = <button type="button" className="exit" onClick={onQuickExit}>{t('safety.quickExit')}</button>;
+
+  if (!data.welcomed) {
+    return (
+      <section className="screen" aria-labelledby="sp-h">
+        <header className="bar"><h1 id="sp-h" ref={h1} tabIndex={-1}>{t('welcome.title')}</h1>{exit}</header>
+        <p>{t('welcome.text')}</p><p><strong>{t('welcome.demo')}</strong></p>
+        <button type="button" className="primary" onClick={() => { const d = { ...data, welcomed: true }; void session.write(d); setData(d); }}>{t('welcome.ok')}</button>
+      </section>
+    );
+  }
+
+  const tiles: [View, string][] = [['guide', 'safety.guide'], ['services', 'safety.services'], ['online', 'online.title'], ['voice', 'voice.title'], ['wipe', 'wipe.title']];
+  return (
+    <section className="screen" aria-labelledby="sp-h">
+      <header className="bar">
+        <h1 id="sp-h" ref={h1} tabIndex={-1}>{t(TITLE[view])}</h1>
+        {exit}
+      </header>
+      <p className="what">{t(WHAT[view])} <ReadAloud text={() => body.current?.innerText ?? ''} /></p>
+      <div ref={body}>
+        {view === 'home' && (
+          <>
+            <p>{t('home.welcome')}</p>
+            <p className="breathe">{t('home.breathe')}</p>
+            <h2>{t('safety.helpNow')}</h2>
+            <p>{t('safety.helpNowNote')}</p>
+            <Card id="svc.991" /><Card id="svc.7711" />
+            <nav aria-label={t('nav.find')}><ul className="tiles">
+              {tiles.map(([v, k]) => <li key={v}><button type="button" onClick={() => go(v)}>{t(k)}</button></li>)}
+            </ul></nav>
+            <button type="button" onClick={onLock}>{t('shell.lock')}</button>
+          </>
+        )}
+        {view === 'guide' && (
+          <>
+            {node.urgent && <><Card id="svc.991" /><Card id="svc.7711" /></>}
+            <p>{t(node.textKey)}</p>
+            {node.choices.map((c, i) => <button key={c.labelKey} type="button" className="choice" onClick={() => setNode(walker.choose(i))}>{t(c.labelKey)}</button>)}
+            {node.cards.filter((c) => !(node.urgent && (c === 'svc.991' || c === 'svc.7711'))).map((c) => <Card key={c} id={c} />)}
+            {walker.path().length > 1 && <button type="button" onClick={() => setNode(walker.back())}>{t('safety.back')}</button>}
+          </>
+        )}
+        {view === 'services' && SERVICES.map((s) => <Card key={s.id} id={s.id} />)}
+        {view === 'online' && (
+          <>
+            <p><strong>{t('online.notFault')}</strong></p>
+            <p>{t('online.unsafe')}</p><Card id="svc.991" /><Card id="svc.7711" />
+            <h2>{t('online.steps')}</h2>
+            <ol>{[1, 2, 3, 4, 5, 6].map((i) => <li key={i}>{t(`online.s${i}`)}</li>)}</ol>
+            <p>{t('online.law')}</p><Card id="svc.ewla" />
+          </>
+        )}
+        {view === 'voice' && <VoiceNotes session={session} voice={voice} data={data} onData={setData} expectLeave={expectLeave} />}
+        {view === 'wipe' && (sure ? (
+          <div role="alertdialog" aria-labelledby="wipe-q">
+            <p id="wipe-q"><strong>{t('wipe.confirm')}</strong></p>
+            <div className="row">
+              <button type="button" onClick={() => setSure(false)}>{t('wipe.cancel')}</button>
+              <button type="button" className="danger" onClick={() => void session.deleteAll().then(() => { forgetAssist(); onWiped(); })}>{t('wipe.yes')}</button>
+            </div>
+          </div>
+        ) : <button type="button" className="danger" onClick={() => setSure(true)}>{t('wipe.button')}</button>)}
+      </div>
+      {view !== 'home' && <button type="button" className="home" onClick={() => go('home')}>{t('home.title')}</button>}
+    </section>
+  );
+}

@@ -36,3 +36,14 @@ li > span:first-child, .check { flex: 1 1 8rem; } .acts { display: flex; gap: .4
 .big { font-size: 1.6rem; padding: 1rem 2rem; min-height: 80px; }
 .alarm .primary { background: #fff; color: #8a0b0b; border-color: #fff; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.exit { background: var(--fg); color: var(--bg); border-color: var(--fg); position: sticky; top: .5rem; }
+.what { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; overflow-wrap: anywhere; }
+.call { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .8rem; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; }
+.tiles button, .choice { width: 100%; text-align: start; padding: .7rem; display: block; margin: .3rem 0; }
+.breathe { font-size: 1.1rem; }
+button.danger { border-color: #a11; color: #a11; } @media (prefers-color-scheme: dark) { button.danger { border-color: #f88; color: #f88; } }
+audio { width: 100%; }
+.screen { padding-bottom: 6rem; }
+.tiles li { border: 0; padding: 0; display: block; }

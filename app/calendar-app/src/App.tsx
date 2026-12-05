@@ -9,16 +9,19 @@ import { CalendarHome } from './calendar/CalendarHome';
 import { PinPad } from './pin/PinPad';
 import { CoverScreen } from './cover/CoverScreen';
 import { DiaryScreen } from './decoy/DiaryScreen';
+import { SafetySpace } from './safety/SafetySpace';
+import { createVoiceStore } from './vault/voice';
 import { AlarmStop } from './safety/AlarmStop';
 import { emergencySign, repeatCounter } from './safety/alarm';
 import { atLeast, installGuards, type Guards } from './shell/guards';
 import { validPin } from './shell/second-pin';
 import { quietAssist } from './shell/assist';
 import { newId } from './shell/id';
-import { getLang, setLang as setTLang, t } from './i18n/t';
+import { getLang, setLang as setTLang } from './i18n/t';
 
 const store = idbStore();
 const vault = createVault(store);
+const voice = createVoiceStore(store);
 const MIN_MS = 900;
 const REM_KEY = 'reminders';
 const enc = new TextEncoder();
@@ -127,16 +130,8 @@ export function App() {
       screen = <DiaryScreen session={view.session} onExit={lock} />;
       break;
     case 'safety':
-      screen = (
-        <section className="screen" aria-labelledby="safe-h">
-          <header className="bar">
-            <h1 id="safe-h" tabIndex={-1} ref={(h) => h?.focus()}>{t('safety.title')}</h1>
-            <button type="button" className="exit" onClick={quickExit}>{t('shell.exit')}</button>
-          </header>
-          <p>{t('safety.soon')}</p>
-          <button type="button" onClick={lock}>{t('shell.lock')}</button>
-        </section>
-      );
+      screen = <SafetySpace session={view.session} voice={voice} onLock={lock} onQuickExit={quickExit} onWiped={lock}
+        expectLeave={() => guards.current?.expectLeave()} />;
       break;
   }
   return <>{screen}<AlarmStop vault={vault} /></>;
