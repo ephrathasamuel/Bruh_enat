@@ -128,3 +128,9 @@ Reviewed the slide text on lane C at ec60681.
 - Checked main at da693c6 independently of the hosted report smoke. All 11 targeted alert, link-code and health-worker store tests passed locally.
 - Telegram alert and revocation handlers are merged. The calendar UI has no calls to those routes in this commit, so calendar-to-Telegram delivery and turning off old links are not ready to demonstrate end to end.
 - The health-worker page calls /api/hew/ routes. The rehearsal has a development-only API plugin, but the checked release registers neither that plugin nor production HEW routes. Keep HEW out of the hosted walkthrough.
+
+## Hosted report smoke result
+
+- The deployment-specific URL and main alias now serve the calendar without Vercel sign-in. The Edge smoke reached the synthetic report form and stopped before sending a report because the demo service options did not load.
+- GET /api/partner/list on both hosts returned HTTP 500 with Vercel FUNCTION_INVOCATION_FAILED. The report handler normally turns caught storage errors into a JSON 503, so this response needs the Vercel function log to identify the cause. Example invocation ID: bom1::gd9xp-1796473742209-534b83006273.
+- No report was submitted. Partner access, forwarding, withdrawal, sign-out and hosted retention remain unverified. Rerun the smoke after the service list returns JSON containing the fictional partners.
