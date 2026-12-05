@@ -1,0 +1,60 @@
+[
+  {
+    "id": "svc.ewla",
+    "name": "EWLA legal aid (DEMO KEY)",
+    "publicJwk": {
+      "key_ops": [],
+      "ext": true,
+      "kty": "EC",
+      "x": "uQ4uaQoIcPYIeDgSjQxvu-uBYSxNfTUbMUjQ1QEbfNw",
+      "y": "akdWRNLxMvYG0E53ivOr8BDhrpC21fiwHyV1wBSm7jA",
+      "crv": "P-256"
+    },
+    "staff": [
+      {
+        "id": "ewla.staff01",
+        "passHash": "FcIs+Trt+nC20NkhXN9CkADqLWIZ5Ce+KAq9kiDQur0=",
+        "wrapped": {
+          "salt": "ecUL7HPFqyDlCrhDctrtyw==",
+          "iv": "3ZYumBblvaVDNNAm",
+          "ct": "YNizR3YX+1Q3vwMUNxmru45Fx8o1qo+ktVK6VH5c1b8GcqdNWV2IBz8pn3GoqrNpGFEFJXDp3kgio98gyV7Cu0QzmB9OIIv7vuu4kq1HNzg2dWbbcefdtfm8Cd8n4iB5uvEfmW+cYwJhGN/O1BzI+ErYHSTqMPmRJ0AD3QsQH5hpHsvTuZEt7qaC+MoRJ7+K3ojM2MMCHmtvRvQ+d/c+GmG6FH51hSUPeVU8V7F/MfCfUmdcylfldWUqqNGrtWP3EmtpMkPLSqbBxJ4k/CDowamU00JkPuX87DcX5k6GN0Rg3+o3",
+          "iterations": 200000
+        }
+      },
+      {
+        "id": "ewla.staff02",
+        "passHash": "nl6XOXWEVH6Hh6iGNPAswygLZ7WJfMznCkl/5uF0icU=",
+        "wrapped": {
+          "salt": "d8ERO7XzRU3cRChC/qaK6A==",
+          "iv": "9YUwA3lTEw5qIivJ",
+          "ct": "Zh7VBQGRV1fviTkaOKfxmKiHZLW48qJ9nXJxelmK3NG/Zx/aXMjLOnTA3lsWM01zLdpbpbQ+H2FuA1F0IaEnJvFy82zBjCCqr2SyGt1kikURgNZpWewPfkad59lJ6uVqdq/rLcvsIlmzcatagegd1M3I1rb/ljTMjNQ6Ak7jz7sS5cgwYoFSldYN/e8wYGOeG+dT3gMlcl52+mXgXBNEEKbHzIArOaRE4fby/knSMrPiZoITNZmVSHVQv4+TUVaR63h5VUOi/XAVwFgUEDF9pVIq9vdHuV+5vhRwSjcClfDcAOHL",
+          "iterations": 200000
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo.osc",
+    "name": "Sample Zone One Stop Centre (SYNTHETIC)",
+    "publicJwk": {
+      "key_ops": [],
+      "ext": true,
+      "kty": "EC",
+      "x": "Li8k_BLavTKie0A1rsOBoG99wg_GfA4dOiPnaqVl1n4",
+      "y": "uLVo7kg7t-qgQnf26U2HYUkEASMu42uYyavP91FwbzQ",
+      "crv": "P-256"
+    },
+    "staff": [
+      {
+        "id": "osc.staff01",
+        "passHash": "L71ieFaitbxTsvI8bHUant9rvmwG0PwgTHhDh7Br+LM=",
+        "wrapped": {
+          "salt": "SvW6suY/lL57A6A5sDxu0g==",
+          "iv": "gUif4bU6SWH8fkEG",
+          "ct": "eQQNINqhmnsJqY9dS1pOpA3AH0hRyKZcQIVpisLVMAFabJghW77rX1B81z9GIgZQblFSsWTn9tvxTyg6fchrnxcQSemRPhd9UJZtJfJiElcj26FJj1Cs7VwBuqTARXDBio5jQLbiZ53diHp483gR88HUQl0xA8GvYF/qLwzqTJmtVJIYh+q4oW3HlGXnyftfmRpPu/CYVpScPgUozeIEQjzPuTPo9mYVkiQgwOYFoB9yZuxGKo6YbX0R69UwtF3Y26cw1EHWN+wnbQY2iEuwHRMdmJNHZ7564oEbQe0jRHt90ouD",
+          "iterations": 200000
+        }
+      }
+    ]
+  }
+]
