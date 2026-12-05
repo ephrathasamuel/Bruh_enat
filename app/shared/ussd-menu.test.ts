@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { USSD, type UssdNode } from './ussd-menu';
+import { USSD, type UssdNode } from './ussd-menu.js';
 
 const LANGS = ['en', 'am', 'om', 'ti', 'so'] as const;
 const HARSH = /\b(violence|abuse|victim|sexual|rape|attack|danger)\b/i;

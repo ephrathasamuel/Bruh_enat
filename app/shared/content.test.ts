@@ -1,12 +1,12 @@
 // The real content must always pass the guide engine's checks. A broken link, an unknown
 // service or a missing English text fails the build before it can reach a phone.
 import { describe, expect, it } from 'vitest';
-import type { GuidePack, ServiceEntry } from './types';
-import { validatePack } from './guide-engine';
-import guide from '../content/guide.json';
-import services from '../content/services.json';
-import cards from '../content/cards.json';
-import en from '../content/en.json';
+import type { GuidePack, ServiceEntry } from './types.js';
+import { validatePack } from './guide-engine.js';
+import guide from '../content/guide.json' with { type: 'json' };
+import services from '../content/services.json' with { type: 'json' };
+import cards from '../content/cards.json' with { type: 'json' };
+import en from '../content/en.json' with { type: 'json' };
 
 const svc = services as ServiceEntry[];
 

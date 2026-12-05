@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeLinkCode, readLinkCode, readTelegramLink } from './link-code';
+import { makeLinkCode, readLinkCode, readTelegramLink } from './link-code.js';
 
 const secret = 'fictional telegram link secret used only in tests';
 

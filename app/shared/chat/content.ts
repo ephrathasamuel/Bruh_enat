@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import type { Lang } from '../types';
-import type { ChatContent } from './retrieve';
+import type { Lang } from '../types.js';
+import type { ChatContent } from './retrieve.js';
 
 const wordsByLanguage = {
   en: new URL('../../content/en.json', import.meta.url),

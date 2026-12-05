@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import route from './hew/[route]';
+import route from './hew/[route].js';
 
 // Demo worker account (public on purpose, fictional): hew.demo01 / hew-demo-01.
 const call = (path: string, body: unknown, type = 'application/json') =>

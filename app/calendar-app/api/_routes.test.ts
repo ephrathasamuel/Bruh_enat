@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import partner from './partner/[route]';
-import report from './report/[route]';
+import partner from './partner/[route].js';
+import report from './report/[route].js';
 
 // Vercel Hobby allows 12 functions per deployment; every api file not starting with _ is one function.
 const functions = (dir: string): string[] => readdirSync(dir).flatMap((name) => {

@@ -1,6 +1,6 @@
-import { hewFollowUp, HEW_DAY_MS, type HewCase } from './hew';
-import { makeCode, makeToken, sha256 } from './report';
-import { hashStaffPassword, verifyStaffPassword } from './staff-password';
+import { hewFollowUp, HEW_DAY_MS, type HewCase } from './hew.js';
+import { makeCode, makeToken, sha256 } from './report.js';
+import { hashStaffPassword, verifyStaffPassword } from './staff-password.js';
 
 export const HEW_SESSION_MS = 8 * 3600_000;
 

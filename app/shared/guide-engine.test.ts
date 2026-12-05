@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createWalker, validatePack } from './guide-engine';
-import type { GuidePack } from './types';
+import { createWalker, validatePack } from './guide-engine.js';
+import type { GuidePack } from './types.js';
 
 const pack: GuidePack = { version: 1, start: 'q1', nodes: [
   { id: 'q1', textKey: 't.q1', choices: [{ labelKey: 't.a', next: 'end' }], cards: [] },

@@ -1,4 +1,4 @@
-import type { Lang } from '../types';
+import type { Lang } from '../types.js';
 
 export interface ChatProvider {
   id: 'groq' | 'addis';

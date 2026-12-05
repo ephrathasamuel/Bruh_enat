@@ -1,4 +1,4 @@
-import { createHewStore } from '../../../shared/hew-store';
+import { createHewStore } from '../../../shared/hew-store.js';
 
 // Health extension worker routes on Vercel (/api/hew/login, logout, visit, cases). Demo rehearsal: the store is in
 // memory, so it lasts while this function stays warm and is empty after a cold start. It holds only random case

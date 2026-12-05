@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createRegistryStore, type PlaceApplicationInput } from './registry-store';
+import { createRegistryStore, type PlaceApplicationInput } from './registry-store.js';
 
 const BASE_APP: PlaceApplicationInput = {
   type: 'one_stop_centre',

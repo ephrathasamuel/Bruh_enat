@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { decryptReport, encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey, type Envelope, type ReportPayload } from './report';
-import { createReportStore, REPORT_TTL_MS } from './report-store';
-import { referralSummary, referralTargets } from './partner-workflow';
-import { hashStaffPassword } from './staff-password';
+import { decryptReport, encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey, type Envelope, type ReportPayload } from './report.js';
+import { createReportStore, REPORT_TTL_MS } from './report-store.js';
+import { referralSummary, referralTargets } from './partner-workflow.js';
+import { hashStaffPassword } from './staff-password.js';
 
 const pass = 'Fictional staff demo passphrase';
 const passHash = hashStaffPassword(pass);

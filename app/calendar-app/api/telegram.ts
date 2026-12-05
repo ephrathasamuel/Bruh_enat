@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { makeLinkCode } from './_lib/link-code';
-import { readTelegramRequest, telegramReply, telegramSender, type TelegramSend } from './_lib/telegram-api';
+import { makeLinkCode } from './_lib/link-code.js';
+import { readTelegramRequest, telegramReply, telegramSender, type TelegramSend } from './_lib/telegram-api.js';
 
 const digest = (value: string) => createHash('sha256').update(value).digest();
 

@@ -1,4 +1,4 @@
-import type { Lang, NeedArea } from './types';
+import type { Lang, NeedArea } from './types.js';
 
 export type HarmType = 'physical' | 'sexual' | 'emotional' | 'economic' | 'online' | 'practice' | 'other' | 'unsaid';
 export type AgeRange = 'u18' | '18-29' | '30-44' | '45+';

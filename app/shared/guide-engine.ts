@@ -1,6 +1,6 @@
 // Guide engine. Chosen 1 Dec from 3 candidates (Claude, Codex, Antigravity): all passed 14 acceptance
 // + 8 hidden tests; Antigravity won on the clearest error messages. Candidates kept in app/candidates/.
-import type { GuideNode, GuidePack, GuideWalker } from './types';
+import type { GuideNode, GuidePack, GuideWalker } from './types.js';
 
 export function validatePack(
   pack: GuidePack,

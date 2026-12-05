@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { memoryKv } from './kv';
-import { encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey } from './report';
-import { reportHandler } from './report-http';
-import { createReportStore, REPORT_TTL_MS, STATUS_TTL_MS } from './report-store';
-import { hashStaffPassword } from './staff-password';
+import { memoryKv } from './kv.js';
+import { encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey } from './report.js';
+import { reportHandler } from './report-http.js';
+import { createReportStore, REPORT_TTL_MS, STATUS_TTL_MS } from './report-store.js';
+import { hashStaffPassword } from './staff-password.js';
 
 const pass = 'Fictional staff passphrase';
 

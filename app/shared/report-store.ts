@@ -1,7 +1,7 @@
-import { makeToken, sha256, type CaseState, type DeclineReason, type Envelope, type StatusAnswer, type WrappedKey } from './report';
-import { verifyStaffPassword } from './staff-password';
-import { memoryKv, type Change, type Check, type Kv } from './kv';
-import { referralServices } from './partner-workflow';
+import { makeToken, sha256, type CaseState, type DeclineReason, type Envelope, type StatusAnswer, type WrappedKey } from './report.js';
+import { verifyStaffPassword } from './staff-password.js';
+import { memoryKv, type Change, type Check, type Kv } from './kv.js';
+import { referralServices } from './partner-workflow.js';
 
 export const REPORT_TTL_MS = 24 * 3600_000;
 export const STATUS_TTL_MS = 7 * REPORT_TTL_MS;

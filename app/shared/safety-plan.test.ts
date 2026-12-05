@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanPhone, planMessage, smsHref, toggleReady } from './safety-plan';
+import { cleanPhone, planMessage, smsHref, toggleReady } from './safety-plan.js';
 
 describe('safety plan', () => {
   it('cleans phone numbers', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { careClock, HEW_DAY_MS, hewFollowUp, orderNeeds } from './hew';
-import { createHewStore, HEW_SESSION_MS } from './hew-store';
+import { careClock, HEW_DAY_MS, hewFollowUp, orderNeeds } from './hew.js';
+import { createHewStore, HEW_SESSION_MS } from './hew-store.js';
 
 describe('HEW rehearsal', () => {
   it('maps example care timing and follow-up boundaries', () => {

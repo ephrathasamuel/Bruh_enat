@@ -1,4 +1,4 @@
-import type { IncidentLog, LogType } from './types';
+import type { IncidentLog, LogType } from './types.js';
 
 export const LOG_TYPES: LogType[] = ['physical', 'sexual', 'threats', 'money', 'phone', 'other'];
 export const MAX_TEXT = 600;

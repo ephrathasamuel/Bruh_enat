@@ -1,4 +1,4 @@
-import type { ReportPayload } from './report';
+import type { ReportPayload } from './report.js';
 
 export const referralServices = { health: 'demo.osc', legal: 'svc.ewla' } as const;
 

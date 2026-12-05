@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import partners from '../content/demo/partners.json';
-import { encryptReport, decryptReport, sha256, unwrapPrivateKey, type ReportPayload } from './report';
-import { createReportStore } from './report-store';
-import { hashStaffPassword, STAFF_PASSWORD_ITERATIONS, verifyStaffPassword } from './staff-password';
+import partners from '../content/demo/partners.json' with { type: 'json' };
+import { encryptReport, decryptReport, sha256, unwrapPrivateKey, type ReportPayload } from './report.js';
+import { createReportStore } from './report-store.js';
+import { hashStaffPassword, STAFF_PASSWORD_ITERATIONS, verifyStaffPassword } from './staff-password.js';
 
 describe('staff passphrase verification', () => {
   it('uses a different salt for each hash of the same passphrase', async () => {

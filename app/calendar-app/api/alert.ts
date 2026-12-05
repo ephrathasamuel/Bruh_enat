@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { upstashKv, type Change, type Kv } from '../../shared/kv';
-import { readTelegramLink, type TelegramLink } from './_lib/link-code';
-import { readTelegramRequest, telegramReply, telegramSender, type TelegramResult, type TelegramSend } from './_lib/telegram-api';
+import { upstashKv, type Change, type Kv } from '../../shared/kv.js';
+import { readTelegramLink, type TelegramLink } from './_lib/link-code.js';
+import { readTelegramRequest, telegramReply, telegramSender, type TelegramResult, type TelegramSend } from './_lib/telegram-api.js';
 
 const keyspace = 'bruh:{alert-v1}:';
 const revokedKey = (id: string) => keyspace + 'revoked:' + id;

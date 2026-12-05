@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { memoryKv } from '../../shared/kv';
-import { createAlertHandler } from './alert';
-import { makeLinkCode } from './_lib/link-code';
-import { telegramSender, type TelegramSend } from './_lib/telegram-api';
-import { createTelegramWebhook } from './telegram';
+import { memoryKv } from '../../shared/kv.js';
+import { createAlertHandler } from './alert.js';
+import { makeLinkCode } from './_lib/link-code.js';
+import { telegramSender, type TelegramSend } from './_lib/telegram-api.js';
+import { createTelegramWebhook } from './telegram.js';
 
 const secret = 'fictional telegram link secret used only in tests';
 const id = 'fictional-alert-0123456789';

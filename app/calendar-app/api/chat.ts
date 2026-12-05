@@ -1,10 +1,10 @@
-import type { Lang } from '../../shared/types';
-import { loadChatContent } from '../../shared/chat/content';
-import { filterNumbers } from '../../shared/chat/numbers';
-import { createProviders, type ChatProvider } from '../../shared/chat/providers';
-import { allowChatRequest } from '../../shared/chat/rate';
-import { retrieve, verifiedPhones, type ChatContent } from '../../shared/chat/retrieve';
-import { isUrgent } from '../../shared/chat/urgent';
+import type { Lang } from '../../shared/types.js';
+import { loadChatContent } from '../../shared/chat/content.js';
+import { filterNumbers } from '../../shared/chat/numbers.js';
+import { createProviders, type ChatProvider } from '../../shared/chat/providers.js';
+import { allowChatRequest } from '../../shared/chat/rate.js';
+import { retrieve, verifiedPhones, type ChatContent } from '../../shared/chat/retrieve.js';
+import { isUrgent } from '../../shared/chat/urgent.js';
 
 const languages = new Set<string>(['en', 'am', 'om', 'ti', 'so']);
 const noNumbers = new Set<string>();

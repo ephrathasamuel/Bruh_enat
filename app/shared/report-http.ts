@@ -1,8 +1,8 @@
 import { createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
-import demoPartners from '../content/demo/partners.json';
-import { upstashKv } from './kv';
-import { createReportStore } from './report-store';
+import demoPartners from '../content/demo/partners.json' with { type: 'json' };
+import { upstashKv } from './kv.js';
+import { createReportStore } from './report-store.js';
 
 const maxBody = 64_000;
 

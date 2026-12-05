@@ -1,4 +1,4 @@
-import type { Lang } from '../types';
+import type { Lang } from '../types.js';
 
 // Seed phrases are provisional. Lane C reviews all five languages before enabling the live flow.
 const phrases: Record<Lang, string[]> = {

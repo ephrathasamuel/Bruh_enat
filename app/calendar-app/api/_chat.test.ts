@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createChatHandler } from './chat';
-import { filterNumbers } from '../../shared/chat/numbers';
-import { retrieve, verifiedPhones, type ChatContent } from '../../shared/chat/retrieve';
-import { isUrgent } from '../../shared/chat/urgent';
-import { allowChatRequest } from '../../shared/chat/rate';
-import type { ChatProvider } from '../../shared/chat/providers';
+import { createChatHandler } from './chat.js';
+import { filterNumbers } from '../../shared/chat/numbers.js';
+import { retrieve, verifiedPhones, type ChatContent } from '../../shared/chat/retrieve.js';
+import { isUrgent } from '../../shared/chat/urgent.js';
+import { allowChatRequest } from '../../shared/chat/rate.js';
+import type { ChatProvider } from '../../shared/chat/providers.js';
 
 const content: ChatContent = {
   words: {

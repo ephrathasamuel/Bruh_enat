@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey } from './report';
-import { createReportStore, REPORT_TTL_MS, STATUS_TTL_MS } from './report-store';
-import { hashStaffPassword } from './staff-password';
+import { encryptReport, generatePartnerKeys, makeToken, sha256, wrapPrivateKey } from './report.js';
+import { createReportStore, REPORT_TTL_MS, STATUS_TTL_MS } from './report-store.js';
+import { hashStaffPassword } from './staff-password.js';
 
 const pass = 'synthetic staff passphrase';
 const staffHash = hashStaffPassword(pass);

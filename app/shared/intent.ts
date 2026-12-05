@@ -1,7 +1,7 @@
 // Offline keyword helper (overnight step 7, first step of SPEC 23): she types or taps words, we match them
 // against a FIXED list of screens (views registry). It only opens screens; it never writes advice (SPEC 20).
 // No network, no storage, nothing logged. Words per language: content/assistant-words.json (draft, native check).
-import type { Lang } from './types';
+import type { Lang } from './types.js';
 
 export const VIEW_IDS = ['home', 'breathe', 'help', 'until', 'near', 'guide', 'services', 'reporting', 'learn', 'plan', 'log',
   'report', 'mine', 'emergency', 'sms', 'alarm', 'online'] as const;

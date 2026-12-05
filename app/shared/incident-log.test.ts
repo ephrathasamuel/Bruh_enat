@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addEntry, emptyLog, MAX_TEXT, prune, removeEntries, turnOff } from './incident-log';
+import { addEntry, emptyLog, MAX_TEXT, prune, removeEntries, turnOff } from './incident-log.js';
 
 describe('private notes', () => {
   it('starts disabled and ignores additions until enabled', () => {

@@ -1,4 +1,4 @@
-import { reportVercelRoute } from '../../../shared/report-http';
+import { reportVercelRoute } from '../../../shared/report-http.js';
 
 // One function for every report route (Vercel Hobby allows 12 functions per deployment). Same handlers as before.
 const routes: Record<string, { fetch(request: Request): Promise<Response> }> = {

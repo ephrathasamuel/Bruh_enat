@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { matchViews, normalize, VIEW_IDS, type Words } from './intent';
-import wordsJson from '../content/assistant-words.json';
+import { matchViews, normalize, VIEW_IDS, type Words } from './intent.js';
+import wordsJson from '../content/assistant-words.json' with { type: 'json' };
 
 const words = wordsJson as Words;
 

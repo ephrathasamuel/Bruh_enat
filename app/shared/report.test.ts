@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   b64, decryptReport, encryptReport, generatePartnerKeys, makeCode, makeToken, sha256,
   unb64, unwrapPrivateKey, wrapPrivateKey, type ReportPayload,
-} from './report';
+} from './report.js';
 
 const report: ReportPayload = {
   v: 1, synthetic: true, code: 'ABCD-EFGH', harm: [], needs: ['legal'],

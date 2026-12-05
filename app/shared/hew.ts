@@ -1,4 +1,4 @@
-import type { NeedArea } from './types';
+import type { NeedArea } from './types.js';
 
 export const HEW_NEEDS: NeedArea[] = ['health', 'psychosocial', 'legal', 'safety'];
 export const HEW_DAY_MS = 86_400_000;

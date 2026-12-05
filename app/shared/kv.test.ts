@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { upstashKv } from './kv';
+import { upstashKv } from './kv.js';
 
 const env = { UPSTASH_REDIS_REST_URL: 'https://redis.invalid', UPSTASH_REDIS_REST_TOKEN: 'fictional' };
 
