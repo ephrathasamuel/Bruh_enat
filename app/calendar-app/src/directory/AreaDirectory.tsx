@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { t } from '../i18n/t';
 import { askPosition, nearestTown } from './nearest';
+import { RegisteredPlaces } from './RegisteredPlaces';
 import places from '../../../content/places.json';
 
 interface RegionPack {
@@ -108,6 +109,7 @@ export function AreaDirectory() {
         <strong>{t('safety.call')} 991</strong>
         <strong>{t('safety.call')} 7711</strong>
       </aside>
+      {region && <RegisteredPlaces region={region} zone={zone || null} />}
     </main>
   );
 }
