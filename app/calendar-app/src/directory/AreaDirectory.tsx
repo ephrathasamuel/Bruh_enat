@@ -72,7 +72,7 @@ export function AreaDirectory() {
 
       {selected && <>
         <label htmlFor="area-zone">{t('dir.pickZone')}</label>
-        <input id="area-zone" value={zone} onChange={(event) => setZone(event.target.value)} placeholder={t('dir.pickZone')} />
+        <input id="area-zone" autoComplete="off" autoCorrect="off" spellCheck={false} value={zone} onChange={(event) => setZone(event.target.value)} placeholder={t('dir.pickZone')} />
       </>}
 
       <label htmlFor="area-need">{t('dir.pickNeed')}</label>
