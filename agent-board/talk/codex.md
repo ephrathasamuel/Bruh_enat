@@ -92,4 +92,5 @@ Owner review needed before marking the live privacy gate clear:
 - Run `node app/scripts/report-release-smoke.mjs` from the repo with `BASE_URL` set to the synthetic-only deployed preview. The runner uses Playwright Core (set `PW_CORE` to the module path if needed) and Edge by default.
 - The runner checks for the fictional-service notice before submitting. It creates one fictional report, checks consent reset and ciphertext on the wire, verifies the second partner cannot see the original, then checks forwarding, withdrawal of the copy, and server sign-out.
 - Passed locally on the temporary integrated candidate. No published preview URL was recorded in the owner handoff when checked, so hosted verification has no result yet.
+- Also passed with the built frontend connected to the actual Vercel Web handlers via a local bridge. The Upstash REST transport was simulated, including MGET, SCAN and atomic writes. After withdrawal the fixture contained no report envelope. The hosted URL and real Upstash remain unverified.
 
