@@ -8,7 +8,7 @@ A disguised safety app for women in Ethiopia. It looks like an ordinary Ethiopia
 
 ## Safety rules (never break)
 1. Synthetic data only. Never real names, stories, survivor phone numbers or case files, not in code, tests, comments, prompts or the live demo.
-2. No network request except the allow list in CONTRACTS section 8, and only after her tap. Voice: on device recognition only, never cloud.
+2. No network request except the allow list in CONTRACTS section 8, and only after her tap. Voice: on device recognition only, never cloud. One exception (owner, 5 Dec): voice typing in the accessibility bar, only after an in page dialog says her voice goes to Google and she says yes (src/shell/assist.ts). Voice notes are recorded and kept on the phone only, encrypted (src/vault/voice.ts).
 3. No localStorage or sessionStorage for anything about her (the plain theme setting is the only exception). Secret data only through the vault (src/vault). No plaintext fallback.
 4. The URL never changes for hidden screens. No router.
 5. Never show a phone number that is not in app/content/services.json, marked verified, with a checkedOn date and a source.

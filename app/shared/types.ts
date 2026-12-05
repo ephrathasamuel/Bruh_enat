@@ -55,6 +55,17 @@ export interface SafetyData {
   plan?: import('./safety-plan').SafetyPlan;
   /** First open note seen (SPEC 20: general help not a doctor or lawyer, synthetic demo). */
   welcomed?: boolean;
+  /** Voice notes (owner decision 5 Dec): audio stays on the phone in fixed size encrypted blocks (src/vault/voice.ts). */
+  voice?: { key: string; notes: VoiceNote[] };
+}
+
+/** One recorded voice note. The audio is in block `block`, encrypted with SafetyData.voice.key. */
+export interface VoiceNote {
+  id: string;
+  at: number;
+  block: number;
+  ms: number;
+  mime: string;
 }
 
 /** Slot C: what the emergency PIN (B2) opens. An ordinary looking diary she prepared (SPEC 13). */
