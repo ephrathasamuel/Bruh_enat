@@ -1,7 +1,7 @@
 // "About this page" window for the staff pages (owner 5 Dec): what the page is, why it is part of the system, and what
 // a visitor can try. Opens on each visit, then from the "About this page" button. Never used on her calendar app:
 // an explanation there would give the disguise away.
-export interface AboutText { title: string; what: string; why: string; tryList: string[]; note: string }
+export interface AboutText { title: string; what: string; why: string; tryList: string[]; model: string; note: string }
 
 const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
   partner: {
@@ -14,6 +14,7 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
       'Forward a short summary to another service, only when she allowed forwarding.',
       'Sign in as the One Stop Centre to see the shared case board: health, counselling, legal and safety desks, each working only on help she asked for.',
     ],
+    model: 'Like a ride app. She sends one request, a service accepts it, and she sees each step (seen, accepted, in progress, done) in “Messages I sent”, the way a rider sees a driver accept and arrive. The One Stop Centre board follows Ethiopia’s One Stop Centre model: health, counselling, legal and police help in one place, around one case.',
     note: 'Demo only: fictional reports and sample services, not real organisations.',
   },
   hew: {
@@ -25,6 +26,7 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
       'Record a visit held in a private room. Urgent visits get a follow up in 1 day, others in 3 days.',
       'See the follow ups that are due, ordered by date. Records end after 7 days.',
     ],
+    model: 'WHO first line support (LIVES: Listen, Inquire about needs, Validate, Enhance safety, Support) and Ethiopia’s Health Extension Programme, where trusted community workers visit homes. Like a ride app, every visit has a clear next step and a due time.',
     note: 'Demo only: fictional visits. Works in English and Amharic.',
   },
   register: {
@@ -36,6 +38,7 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
       'Open the Admin tab with the demo login at the bottom of this page and approve or reject applications.',
       'Our volunteers: an approved organisation adds vetted volunteers with its organisation code. Individuals never register directly.',
     ],
+    model: 'Like a ride app signing up drivers: a place applies, an admin checks it, and only approved places reach riders, here women. Volunteers join only through an approved organisation, the way a fleet vouches for its drivers.',
     note: 'Demo only: sample places, not real services.',
   },
   ussd: {
@@ -47,6 +50,7 @@ const TEXT: Record<'partner' | 'hew' | 'register' | 'ussd', AboutText> = {
       'Pick a language: Amharic, Afaan Oromoo, Tigrinya, Somali or English.',
       'Walk the menu to see help lines and get a referral code.',
     ],
+    model: 'Like the mobile money menus people already use every day: dial a short code, pick numbers, nothing to install and nothing left on the phone.',
     note: 'Prototype: a real short code needs an Ethio Telecom licence. Nothing is sent and no calls are made.',
   },
 };
@@ -66,7 +70,7 @@ export function mountAbout(page: keyof typeof TEXT): void {
   const note = document.createElement('p'); note.className = 'about-note'; note.textContent = text.note;
   const close = document.createElement('button'); close.type = 'button'; close.className = 'about-close'; close.textContent = 'Start';
   close.addEventListener('click', () => dialog.close());
-  dialog.append(h, para('What it is:', text.what), para('Why it is here:', text.why), tryHead, list, note, close);
+  dialog.append(h, para('What it is:', text.what), para('Why it is here:', text.why), para('Model we followed:', text.model), tryHead, list, note, close);
   document.body.append(dialog);
 
   const open = document.createElement('button');

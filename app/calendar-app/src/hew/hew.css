@@ -52,3 +52,6 @@ body.hew-page { margin: 0; background: #eff5f4; color: #192c29; font: 1rem/1.5 s
 }
 :root[data-theme="dark"] .hew-app button[type=submit], :root[data-theme="dark"] .hew-app form button:last-child { background: #b7e0d1; color: #143127; border-color: #b7e0d1; }
 
+/* Pickers sit on their own row with clear space above the sign in box (owner 5 Dec) */
+.hew-actions { margin: .5rem 0 1.25rem; }
+.hew-actions + .hew-card, .hew-app > .hew-card { margin-top: 1rem; }
