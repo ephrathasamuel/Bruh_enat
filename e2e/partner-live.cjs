@@ -1,0 +1,31 @@
+const { chromium } = require(process.env.PW_CORE || 'playwright-core');
+const BASE = (process.env.BASE_URL || 'http://localhost:5180').replace(/\/$/, '');
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge' });
+  const results = []; const ok = (m, c, x = '') => { results.push([m, c]); console.log(c ? 'PASS' : 'FAIL', m, x); };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage(); page.on('pageerror', (e) => console.log('ERR', e.message)); page.on('dialog', (d) => d.accept());
+  const login = async (org, staff, pass) => {
+    await page.goto(`${BASE}/partner.html`); await page.waitForTimeout(1000);
+    await page.selectOption('#pt-org', org); await page.fill('#pt-staff', staff); await page.fill('#pt-pass', pass);
+    await page.click('button:has-text("Log in")'); await page.waitForTimeout(1500);
+  };
+  await login('svc.ewla', 'ewla.staff01', 'ewla-demo-01');
+  const cases = page.locator('section.pt-case'); const n = await cases.count();
+  ok('EWLA inbox has cases', n > 0, String(n));
+  const card = cases.first();
+  await card.locator('button:has-text("Open and decrypt")').click(); await page.waitForTimeout(800);
+  const txt = await card.innerText();
+  ok('her pass on tick reaches the partner', txt.includes('She ticked'), txt.split('\n').find((l) => /ticked|Ask her/.test(l)));
+  await card.locator('button:has-text("Accept")').first().click(); await page.waitForTimeout(500);
+  await card.locator('button:has-text("Start work")').click(); await page.waitForTimeout(500);
+  const route = card.locator('button:has-text("Health (One Stop Centre)")');
+  ok('route button enabled', await route.isEnabled());
+  await route.click(); await page.waitForTimeout(2000);
+  ok('route confirmed', /Passed on to/.test(await page.locator('body').innerText()));
+  ok('no overflow 390', !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
+  await login('demo.osc', 'osc.staff01', 'osc-demo-01');
+  ok('OSC sees the passed on case', /Passed on to you by/.test(await page.locator('body').innerText()));
+  console.log('TOTAL', results.filter((r) => r[1]).length, '/', results.length);
+  await browser.close();
+})().catch((e) => { console.error('SCRIPT', e.message.split('\n')[0]); process.exit(1); });
