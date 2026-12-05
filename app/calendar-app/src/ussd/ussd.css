@@ -1,0 +1,38 @@
+body.ussd-page {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #f1f5f4;
+  color: #172c28;
+}
+.ussd-demo { max-width: 30rem; margin: auto; padding: 1rem; overflow-wrap: anywhere; }
+.ussd-demo h1 { line-height: 1.2; }
+.ussd-demo label { display: block; margin-block: .4rem; }
+.ussd-demo :is(button, input, select) {
+  box-sizing: border-box;
+  border: 1px solid #687e78;
+  border-radius: .3rem;
+  background: #fff;
+  color: #172c28;
+  font: inherit;
+  min-height: 44px;
+  padding: .3rem .5rem;
+  max-width: 100%;
+}
+.ussd-demo :focus-visible { outline: 3px solid #f29445; outline-offset: 2px; }
+.ussd-phone { margin-block: 1rem; border-radius: 1.5rem; padding: 1rem; background: #263c37; color: #fff; }
+.ussd-phone input { width: 100%; }
+.ussd-screen {
+  margin-top: 0;
+  min-height: 7rem;
+  border-radius: .4rem;
+  padding: .7rem;
+  background: #e0ead2;
+  color: #1d2d24;
+  white-space: pre-wrap;
+}
+.ussd-notice { white-space: normal; }
+.ussd-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-block: .7rem; }
+.ussd-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (prefers-color-scheme: dark) {
+  body.ussd-page { background: #12241f; color: #e6f1ed; }
+}

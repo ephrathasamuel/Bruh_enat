@@ -1,2 +1,4 @@
-// Phase 0 stub: the phase that owns this page replaces it.
-export {};
+import { createRoot } from 'react-dom/client';
+import { UssdDemo } from './UssdPhone';
+
+createRoot(document.getElementById('root')!).render(<UssdDemo />);

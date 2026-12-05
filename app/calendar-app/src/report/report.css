@@ -1,0 +1,10 @@
+.private-form { display: grid; gap: .7rem; max-width: 44rem; overflow-wrap: anywhere; }
+.private-form fieldset { display: grid; gap: .4rem; min-width: 0; }
+.private-form label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.private-form :is(button, select, textarea, input:not([type=radio]):not([type=checkbox])) { font: inherit; min-height: 44px; max-width: 100%; }
+.private-form button { justify-self: start; }
+.private-form :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.private-form article { padding-block: .5rem; border-block-start: 1px solid currentColor; }
+.private-form .private-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.private-form dialog { max-width: min(28rem, calc(100vw - 3rem)); }
+.private-form .private-note { white-space: pre-wrap; }
