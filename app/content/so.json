@@ -489,5 +489,13 @@
   "online.s6": "Ma ka yar tahay 18? U sheeg qof weyn oo aad aaminto ama wac 7711.",
   "online.law": "Wadaagidda sawirrada gaarka ah ee qof kale, ama hanjabaadda khadka tooska ah, waxay dambi noqon kartaa Itoobiya. EWLA waxay haweenka siisaa talo sharci oo bilaash ah.",
   "online.send": "U dir fariin gaar ah adeeg",
-  "online.note": "Ku qor qoraalladayda"
+  "online.note": "Ku qor qoraalladayda",
+  "dir.useLocation": "Isticmaal goobtayda",
+  "dir.locationUsed": "Meel u dhow ayaa la doortay. Goobta lama kaydin ama lama dirin.",
+  "dir.loading": "Waxa la soo dejinayaa meelaha deegaanka...",
+  "dir.officialNameHidden": "Magaca rasmiga ah waa la qariyay si badbaadadaada loo ilaaliyo",
+  "dir.need.health": "Daryeel caafimaad",
+  "dir.need.psychosocial": "Qof lala hadlo",
+  "dir.need.legal": "Caawin sharci",
+  "dir.need.safety": "Meel ammaan ah"
 }

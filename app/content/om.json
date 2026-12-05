@@ -489,5 +489,13 @@
   "online.s6": "Umuriin kee 18 gadi? Nama guddaa amantuuf himi ykn 7711 bilbili.",
   "online.law": "Suuraalee dhuunfaa nama biraa qooduun ykn interneetii irratti doorsisuun Itoophiyaa keessatti yakka ta'uu danda'a. EWLA dubartootaaf gorsa seeraa bilisaa kenna.",
   "online.send": "Tajaajilaaf ergaa dhuunfaa ergi",
-  "online.note": "Yaadannoo koo keessatti barreessi"
+  "online.note": "Yaadannoo koo keessatti barreessi",
+  "dir.useLocation": "Bakka koo fayyadami",
+  "dir.locationUsed": "Bakka dhihoo filatameera. Bakka keessan hin olkaa’amne ykn hin ergamne.",
+  "dir.loading": "Bakkee dhihoo fe’aa jira...",
+  "dir.officialNameHidden": "Maqaa ofiisaa eegumsaaf dhoksaate",
+  "dir.need.health": "Tajaajila fayyaa",
+  "dir.need.psychosocial": "Nama waa itti himtuu",
+  "dir.need.legal": "Gargaarsa seeraa",
+  "dir.need.safety": "Iddoo nageenya"
 }

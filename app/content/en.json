@@ -488,5 +488,13 @@
   "safety.helpNowNote": "If you can, get to people or a safe place. Calls show in your call log.",
   "holiday.eidFitr": "Eid al-Fitr (expected)",
   "holiday.eidAdha": "Eid al-Adha (expected)",
-  "holiday.mawlid": "Mawlid (expected)"
+  "holiday.mawlid": "Mawlid (expected)",
+  "dir.useLocation": "Use my location",
+  "dir.locationUsed": "Nearest place selected. Location was not saved or sent.",
+  "dir.loading": "Loading local places...",
+  "dir.officialNameHidden": "Official name hidden for your safety",
+  "dir.need.health": "Health care",
+  "dir.need.psychosocial": "Someone to talk to",
+  "dir.need.legal": "Legal help",
+  "dir.need.safety": "A safe place"
 }
