@@ -79,6 +79,7 @@ describe('persistent report routes', () => {
     const login = await request('partner/login', { partnerId: 'fixture', staffId: 'staff', pass });
     const { token: session } = await login.json() as { token: string };
     await request('partner/action', { session, id: codeHash, action: 'accepted' });
+    await request('partner/action', { session, id: codeHash, action: 'in-progress' });
     const [completion, withdrawal] = await Promise.all([
       request('partner/action', { session, id: codeHash, action: 'done' }),
       request('report/withdraw', { codeHash, token }),

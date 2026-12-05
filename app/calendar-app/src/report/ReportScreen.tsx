@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { IncidentLog, Lang, NeedArea, SafetySession, SentReport } from '../../../shared/types';
 import { prune } from '../../../shared/incident-log';
-import { sha256, type AgeRange, type ContactRule, type HarmType, type ReportState, type Urgency } from '../../../shared/report';
+import { sha256, type AgeRange, type ContactRule, type HarmType, type StatusAnswer, type Urgency } from '../../../shared/report';
 import { deliverReceipt, finishReceipt, isPending, removeAttached, reportRequest, ReportTooLarge, submitReport, type PendingReceipt, type Recipient } from './receipt';
 import { t } from './strings';
 import './report.css';
@@ -11,7 +11,7 @@ const experiences: HarmType[] = ['physical', 'sexual', 'emotional', 'economic', 
 const ages: AgeRange[] = ['u18', '18-29', '30-44', '45+'];
 const times: Urgency[] = ['now', 'days', 'later'];
 const contacts: ContactRule[] = ['i-call', 'safe-number', 'in-person'];
-const statusLabels = { sent: 'sent', seen: 'seen', accepted: 'acceptedState', declined: 'declined', done: 'done', withdrawn: 'withdrawn', expired: 'expired' } as const;
+const statusLabels = { sent: 'sent', seen: 'seen', accepted: 'acceptedState', 'in-progress': 'working', referred: 'referred', declined: 'declined', done: 'done', withdrawn: 'withdrawn', expired: 'expired' } as const;
 const deliveryLabels = { unconfirmed: 'unconfirmed', 'receipt-failed': 'receiptFailed', rejected: 'rejected' } as const;
 const privateInput = { autoComplete: 'off', autoCorrect: 'off', spellCheck: false };
 
@@ -39,6 +39,7 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
   const [note, setNote] = useState('');
   const [include, setInclude] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [allowForwarding, setAllowForwarding] = useState(false);
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState('');
@@ -91,7 +92,7 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
         ...(contact === 'safe-number' && { safeNumber, safeTime: time.trim() }),
         ...(note.trim() && { note: note.trim() }),
         ...(attached.length > 0 && { log: attached.map(({ at, types, text }) => ({ at, types, text })) }),
-      }, false, ids, () => {
+      }, allowForwarding, ids, () => {
         setSubmitted(true);
         setNumber('');
         setTime('');
@@ -145,6 +146,7 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
         <select id="private-recipient" value={partnerId} onChange={(event) => {
           setPartnerId(event.target.value);
           setConsent(false);
+          setAllowForwarding(false);
         }}>
           <option value="">{t('select')}</option>
           {partners.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
@@ -196,6 +198,7 @@ export function ReportForm({ session, onSent }: { session: SafetySession; onSent
       {log?.enabled && log.entries.length > 0 && <label><input type="checkbox" checked={include} onChange={(event) => setInclude(event.target.checked)} />{t('attach')}</label>}
       {partner && <>
         <label><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />{t('consent')} {partner.name}</label>
+        <label><input type="checkbox" checked={allowForwarding} onChange={(event) => setAllowForwarding(event.target.checked)} />{t('forward')}</label>
       </>}
       {message && <p role="status">{message}</p>}
       <button disabled={!ready || busy}>{t(busy ? 'wait' : 'send')}</button>
@@ -214,7 +217,7 @@ export function SentConfirm({ report, onMyReports }: { report: SentReport; onMyR
 export function MyReports({ session, onNewReport }: { session: SafetySession; onNewReport: () => void }) {
   const controller = useRef<AbortController | null>(null);
   const [reports, setReports] = useState<SentReport[]>();
-  const [states, setStates] = useState<Record<string, ReportState>>({});
+  const [states, setStates] = useState<Record<string, StatusAnswer>>({});
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [withdraw, setWithdraw] = useState<SentReport | null>(null);
@@ -272,11 +275,11 @@ export function MyReports({ session, onNewReport }: { session: SafetySession; on
     setNotice('');
     setWithdraw(null);
     try {
-      const response = await reportRequest(action, { codeHash: await sha256(report.code), token: report.token }, signal);
+      const response = await reportRequest(action, { codeHash: await sha256(report.code), token: report.token, details: true }, signal);
       if (!response.ok) throw new Error('Unknown status');
-      const { state } = await response.json() as { state: ReportState };
+      const status = await response.json() as StatusAnswer;
       if (signal.aborted) return;
-      setStates((current) => ({ ...current, [report.code]: state }));
+      setStates((current) => ({ ...current, [report.code]: status }));
       if (isPending(report)) {
         try { recover(report, await finishReceipt(session, report)); }
         catch { setNotice(t('receiptFailed')); }
@@ -303,7 +306,7 @@ export function MyReports({ session, onNewReport }: { session: SafetySession; on
     {[...(reports ?? [])].reverse().map((report) => <article key={report.token}>
       <h2>{report.partnerName}</h2>
       <p>{t('reference')}: {report.code}</p>
-      {states[report.code] ? <p role="status">{t(statusLabels[states[report.code]])}</p>
+      {states[report.code] ? <ReportStatus status={states[report.code]} />
         : isPending(report) && <p>{t('pending')}</p>}
       <div className="private-actions">
         <button disabled={busy} onClick={() => void check(report, 'status')}>{t('lookup')}</button>
@@ -319,4 +322,19 @@ export function MyReports({ session, onNewReport }: { session: SafetySession; on
       </div>}
     </article>)}
   </section>;
+}
+
+function ReportStatus({ status }: { status: StatusAnswer }) {
+  return <>
+    <p role="status">{t(statusLabels[status.state])}</p>
+    {!!status.steps?.length && <ol aria-label={t('messageHistory')}>
+      {status.steps.map((step) => <li key={step}>{t(statusLabels[step])}</li>)}
+    </ol>}
+    {status.referral && <>
+      <p>{t('referredTo')} {status.referral.to}</p>
+      <ol aria-label={t('referralHistory')}>
+        {status.referral.steps.map((step) => <li key={step}>{t(statusLabels[step])}</li>)}
+      </ol>
+    </>}
+  </>;
 }

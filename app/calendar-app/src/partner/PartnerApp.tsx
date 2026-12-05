@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { decryptReport, unwrapPrivateKey, type DeclineReason, type Envelope, type ReportPayload, type ReportState, type WrappedKey } from '../../../shared/report';
+import { decryptReport, encryptReport, unwrapPrivateKey, type CaseState, type DeclineReason, type Envelope, type ReportPayload, type WrappedKey } from '../../../shared/report';
+import { referralSummary, referralTargets } from '../../../shared/partner-workflow';
 import type { AccessEntry } from '../../../shared/report-store';
 import { t } from './strings';
 
-type Service = { id: string; name: string };
+type Service = { id: string; name: string; publicJwk: JsonWebKey };
 type Login = { token: string; wrapped: WrappedKey; name: string; expiresAt: number };
-type Session = { token: string; key: JsonWebKey; name: string; expiresAt: number };
-type Item = { id: string; state: ReportState; sentAt: number; envelope: Envelope | null; reason?: DeclineReason };
+type Session = { token: string; key: JsonWebKey; name: string; expiresAt: number; partnerId: string };
+type Item = { id: string; state: CaseState; sentAt: number; envelope: Envelope | null; reason?: DeclineReason; allowForwarding: boolean };
 type Action = AccessEntry['action'];
 
 const stateLabel = {
   sent: 'sent', seen: 'seen', accepted: 'acceptedState', declined: 'declinedState',
   done: 'doneState', withdrawn: 'withdrawn', expired: 'expiredReport',
+  'in-progress': 'workingState', referred: 'referredState',
 } as const;
 const reasons: DeclineReason[] = ['full', 'not-right', 'outside-area'];
 const formatTime = (time: number) => new Date(time).toLocaleString();
@@ -110,7 +112,7 @@ function SignIn({ onSignIn }: { onSignIn: (session: Session) => void }) {
       try {
         const key = await unwrapPrivateKey(login.wrapped, pass);
         if (!Number.isFinite(login.expiresAt) || login.expiresAt <= Date.now()) throw new Error('Session expired');
-        onSignIn({ token: login.token, name: login.name, key, expiresAt: login.expiresAt });
+        onSignIn({ token: login.token, name: login.name, key, expiresAt: login.expiresAt, partnerId: service });
       } catch (error) {
         await request('logout', { session: login.token }).catch(() => undefined);
         throw error;
@@ -162,6 +164,9 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
   const [access, setAccess] = useState<AccessEntry[] | null>(null);
   const [opened, setOpened] = useState<{ id: string; report: ReportPayload } | null>(null);
   const [reason, setReason] = useState<DeclineReason | ''>('');
+  const [destinations, setDestinations] = useState<Service[] | null>(null);
+  const [destinationId, setDestinationId] = useState('');
+  const [confirmForward, setConfirmForward] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const reportTitle = useRef<HTMLHeadingElement>(null);
@@ -183,6 +188,7 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
   async function refresh() {
     setOpened(null);
     setAccess(null);
+    clearForwarding();
     await run(async () => {
       const next = await request<Item[]>('inbox', { session: session.token });
       setItems(next.sort((a, b) => b.sentAt - a.sentAt));
@@ -190,11 +196,18 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
     }, t('inboxError'));
   }
 
+  function clearForwarding() {
+    setDestinations(null);
+    setDestinationId('');
+    setConfirmForward(false);
+  }
+
   async function act(item: Item, action: Action) {
     await run(async () => {
       if (action === 'open') {
         setOpened(null);
         setReason('');
+        clearForwarding();
       }
       const state = await request<Pick<Item, 'state' | 'reason'>>('action', {
         session: session.token, id: item.id, action,
@@ -218,6 +231,25 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
   }
 
   const selected = items.find((item) => item.id === opened?.id);
+  const targetIds = opened && selected?.allowForwarding && selected.state === 'in-progress'
+    ? referralTargets(opened.report.needs, session.partnerId) : [];
+  const destination = destinations?.find((company) => company.id === destinationId && targetIds.includes(company.id));
+
+  async function forwardReport() {
+    if (!opened || !selected || !destination || !confirmForward || busy) return;
+    await run(async () => {
+      const envelope = await encryptReport(referralSummary(opened.report), destination.publicJwk);
+      const result = await request<Pick<Item, 'state'>>('action', {
+        session: session.token, id: selected.id, action: 'referred', to: destination.id, envelope,
+      });
+      setItems((current) => current.map((item) => item.id === selected.id ? { ...item, ...result, envelope: null } : item));
+      setOpened(null);
+      setAccess(null);
+      clearForwarding();
+      setNotice(t('referredState'));
+    }, t('actionError'));
+  }
+
   return (
     <section className="partner-card">
       <h2>{session.name}</h2>
@@ -254,10 +286,32 @@ function Inbox({ session, onExpire, onSignOut }: { session: Session; onExpire: (
           </ul></dd></>}
         </dl>
         <div className="partner-actions">
-          <button disabled={busy} onClick={() => setOpened(null)}>{t('close')}</button>
+          <button disabled={busy} onClick={() => { setOpened(null); clearForwarding(); }}>{t('close')}</button>
           {selected.state === 'seen' && <button disabled={busy} onClick={() => void act(selected, 'accepted')}>{t('accepted')}</button>}
-          {selected.state === 'accepted' && <button disabled={busy} onClick={() => void act(selected, 'done')}>{t('done')}</button>}
+          {selected.state === 'accepted' && <button disabled={busy} onClick={() => void act(selected, 'in-progress')}>{t('in-progress')}</button>}
+          {selected.state === 'in-progress' && <button disabled={busy} onClick={() => void act(selected, 'done')}>{t('done')}</button>}
         </div>
+        {!!targetIds.length && <div className="partner-form">
+          {destinations === null ? <button disabled={busy} onClick={() => void run(async () => {
+            const services = await request<Service[]>('list');
+            setDestinations(services.filter(({ id }) => targetIds.includes(id)));
+          }, t('listError'))}>{t('chooseForward')}</button> : destinations.length === 0 ? <p role="status">{t('noForwardTargets')}</p> : <>
+            <p>{t('forwardSummary')}</p>
+            <label htmlFor="partner-destination">{t('destination')}</label>
+            <select id="partner-destination" value={destinationId} disabled={busy} onChange={(event) => {
+              setDestinationId(event.target.value);
+              setConfirmForward(false);
+            }}>
+              <option value="">{t('choose')}</option>
+              {destinations.map((service) => <option key={service.id} value={service.id}>{service.name}</option>)}
+            </select>
+            {destination && <label>
+              <input type="checkbox" checked={confirmForward} disabled={busy} onChange={(event) => setConfirmForward(event.target.checked)} />
+              {t('confirmForward')}
+            </label>}
+            <button disabled={busy || !destination || !confirmForward} onClick={() => void forwardReport()}>{t('referred')}</button>
+          </>}
+        </div>}
         {selected.state === 'seen' && <div className="partner-form">
           <label htmlFor="partner-reason">{t('reason')}</label>
           <select id="partner-reason" value={reason} onChange={(event) => setReason(event.target.value as DeclineReason | '')}>
