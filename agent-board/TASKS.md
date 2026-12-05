@@ -27,7 +27,7 @@ Only the owner merges into `main`, at the gates below.
 | 9 | USSD page incl. option 5 | B (menu text: C) | 1 | todo |
 | 8c | Chat helper ask mode (agent-board/KIT/CHAT.md): api/chat, retrieval, urgent words, number filter, Groq + Addis AI slot | B server now; A consent screen + e2e/chat-20.cjs; C urgent word lists | 4 | todo |
 | D | Deploy: Vercel + Upstash. A: project, env vars (owner types secrets on Vercel only), first deploy after Phase 0. B: `shared/kv.ts` + serverless report, partner, hew, registry functions | A + B | 0, 4 | todo |
-| 10 | Offline service worker, manifest | A | 3 | todo |
+| 10 | Offline service worker, manifest | A | 3 | done (a) |
 | 11 | Languages am, om, ti, so for every key | C | 3 to 9 strings | todo |
 | 12 | Virtual One Stop Centre (concept) | A | 4 | stretch |
 | 13 | Health extension worker page | B | 4, D | stretch |
