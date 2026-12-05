@@ -1,11 +1,12 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { registerApi } from './api-dev/register-api';
 
 // Phase 0 scaffold. API plugins (report, partner, hew, register) are added by their phases;
 // the live site runs the same handlers as Vercel functions (Phase D).
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), registerApi()],
   build: {
     target: 'es2020',
     rollupOptions: {
